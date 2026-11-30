@@ -1155,6 +1155,83 @@
         </div>
       </div>
     </details>
+
+    <details class="cs-details">
+      <summary>
+        <div class="cs-num" style="background: #2a3a1a; color: var(--accent);">CS 06</div>
+        <div class="cs-title">
+          <strong>Aconex ISO 19650 Model Ingest &amp; Automated QA Engine (Glider &mdash; Live):</strong> Engineered a zero-dependency Node.js CLI, Antigravity AI skill, and Glider-branded double-click desktop tool that ingests Oracle Aconex exports, consolidates per-originator IFC/RVT folders plus an <em>All models</em> federation pack, flags subcontractor naming defects, and renders executive 2-page PDF QA reports.
+        </div>
+        <div class="cs-toggle-badge">STAR Breakdown &#9662;</div>
+      </summary>
+      <div class="cs-body">
+        <div class="role-meta" style="margin-top: 0; margin-bottom: 12px;">
+          <div class="role-pill highlight">Live Production Proof: Project GOAT &mdash; HSBC Fit-Out (26 Models // ~16 GB)</div>
+          <div class="role-pill">Target: ConTech Solutions Architect (£85k–£110k+)</div>
+          <div class="role-pill">Stack: Node.js (Zero-Dependency ESM), Native ZIP/XML (.xlsx) &amp; CSV/TSV Parsing, ISO 19650-2 Regex Engine, Headless Edge/Chrome PDF, Windows Batch Wizard, Antigravity Skill</div>
+        </div>
+
+        <div class="cs-section-title">1. Situation (The Problem &amp; Operational Context)</div>
+        <ul class="cs-list">
+          <li><strong>The CDE Friction:</strong> Under ISO 19650-2, Oracle Aconex intentionally omits revision and suitability codes from downloaded model filenames (keeping them in CDE metadata). During S2 coordination cycles on Tier-1 projects (e.g., Project GOAT &mdash; HSBC Fit-Out), filing 26+ multi-gigabyte <code>.ifc</code> and <code>.rvt</code> models into dated revision folders required manual cross-referencing against Aconex registers or screenshots.</li>
+          <li><strong>Real-World Dirty Data &amp; IT Constraints:</strong>
+            <ul class="cs-list" style="margin-top: 4px;">
+              <li>Enterprise IT/tenant restrictions blocked direct Aconex REST API and SharePoint CLI access, stalling cloud middleware deployment.</li>
+              <li>Subcontractor uploads routinely contained subtle metadata defects: <code>M03</code> (digit zero) vs <code>MO3</code> (letter O), <code>MO3</code> vs <code>MRF</code> type-code mismatches, trailing periods in Document Numbers, baked-in <code>.rvt</code>/<code>.ifc</code> extensions, <code>-RVT</code>/<code>-IFC</code> suffixes, and swapped Aconex <code>Type</code> tags.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="cs-section-title">2. Task (The Engineering Objective)</div>
+        <ul class="cs-list">
+          <li><strong>Ship a Production-Safe Ingest &amp; QA Engine Today:</strong> Automate ISO 19650 model filing, IFC federation packaging, and naming/metadata QA auditing without waiting on cloud API approvals.</li>
+          <li><strong>Constraints &amp; Design Principles:</strong>
+            <ul class="cs-list" style="margin-top: 4px;">
+              <li><strong>Zero Dependencies &amp; Zero IT Friction:</strong> Pure Node.js standard library (including a custom ZIP Central Directory + XML parser for native Aconex <code>.xlsx</code> exports) so it runs on any locked-down Windows work laptop.</li>
+              <li><strong>Safety &amp; Auditability:</strong> Mandatory <code>--dry-run</code> preview before touching files, ambiguous multi-revision guardrails, and a JSON undo manifest (<code>--undo</code>) with Google Drive DriveFS <code>desktop.ini</code> cleanup.</li>
+              <li><strong>Team-Wide Adoption:</strong> Dual-mode delivery &mdash; an Antigravity AI skill (with multimodal screenshot fallback) plus a double-click <code>Run_Ingest.bat</code> wizard and Glider-branded HTML Quick Start guide for non-technical DDM colleagues.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="cs-section-title">3. Action (The Architectural Implementation)</div>
+        <div class="ascii-chart" style="margin-top: 6px; margin-bottom: 10px; background: var(--surface);">[ Oracle Aconex Download Folder + Search Export (.xlsx / .csv / .tsv) ]
+   │
+   ├─► scan_ingest.mjs + register_parser.mjs (Banner-skip + 6-tier ISO 19650 matching)
+   │   └─ Fallback: Multimodal Screenshot Vision (when run via Antigravity skill)
+   ▼
+[ Dry-Run Preview Gate &amp; Ambiguous Revision Guardrail ]
+   │
+   ├─► organize_ingest.mjs (--combine-originators --all-models --drop-rvt-for)
+   ▼
+[ Standardized Output Architecture ]
+   ├── All models/                         (Copies of all 15 .ifc models for federation)
+   ├── 30_11_26 CEL ifc S2 rvt S2 P31/     (Combined IFC + RVT — matching rev)
+   ├── 30_11_26 TCG ifc S2 P19 rvt S2 P20/ (Combined IFC + RVT — differing revs)
+   ├── 30_11_26 BPC S2 ifc P19 P20 P25/    (Multi-rev IFC consolidated; RVT scoped out)
+   ├── _ingest_manifest_DD_MM_YY.json      (Full audit trail + 1-click --undo)
+   └── _ingest_qa_report_DD_MM_YY.pdf      (2-page executive QA &amp; typo report)</div>
+        <ul class="cs-list">
+          <li><strong>6-Tier Resilient Register Matcher:</strong> Built <code>register_parser.mjs</code> to skip Aconex export banner rows, normalize verbose statuses (<code>"S2 - Suitable for Information"</code> &rarr; <code>S2</code>), enforce file-extension alignment, and deterministically resolve real-world typos while recording every discrepancy as a structured QA flag.</li>
+          <li><strong>Automated Executive QA Reporting:</strong> Built <code>generate_qa_report.mjs</code> to classify defects into High / Moderate / Low severity tables and auto-render a clean 2-page PDF via local headless Edge/Chrome.</li>
+          <li><strong>Portable Colleague Distribution:</strong> Packaged a self-contained 350 KB bundle (<code>CDE-Model-Ingest-Tool.zip</code>) with drag-and-drop <code>Run_Ingest.bat</code>, <code>Undo_Last_Ingest.bat</code>, and an offline Glider-branded <code>README_FOR_COLLEAGUES.html</code>.</li>
+        </ul>
+
+        <div class="cs-section-title">4. Result &amp; Business Impact (The Metrics)</div>
+        <ul class="cs-list">
+          <li><strong>Live Tier-1 Validation (Project GOAT &mdash; HSBC Fit-Out):</strong> Processed <strong>26/26 models (~16 GB)</strong> with <strong>100% automated match accuracy</strong> and <strong>0 errors</strong> &mdash; consolidating into <strong>9 dated originator folders</strong>, copying all <strong>15 <code>.ifc</code> models</strong> into <code>All models</code>, and cleanly removing 9 out-of-scope native <code>.rvt</code> files (~4.7 GB saved).</li>
+          <li><strong>18 Actionable Subcontractor QA Defects Surfaced Automatically:</strong> Flagged <strong>2 High</strong> mismatches (<code>CEL</code> <code>M03</code>/<code>MO3</code> typo, <code>WAV</code> <code>MO3</code>/<code>MRF</code> &amp; title typo), <strong>13 Moderate</strong> Document No format errors (<code>BPC</code> trailing dot, <code>CEL</code>/<code>THP</code> baked-in extensions, 9 <code>TCL</code> format suffixes), and <strong>3 Low</strong> Aconex Type tagging inconsistencies.</li>
+          <li><strong>Force-Multiplier Adoption:</strong> Eliminated manual S2 folder creation and visual revision lookups while enabling any Glider DDM colleague to run the full pipeline in under 60 seconds with zero AI or command-line knowledge &mdash; directly proving the ingest &amp; QA layers of <code>CS 04</code> ahead of M12&ndash;24 Azure deployment.</li>
+        </ul>
+
+        <div class="next-action" style="margin-top: 14px; background: var(--surface); border-color: var(--accent);">
+          <div class="next-action-label" style="color: var(--accent);">💡 1-SENTENCE SUMMARY FOR LINKEDIN / CV BULLETS</div>
+          <div class="next-action-text" style="font-size: 13px; font-weight: 400; font-style: italic;">
+            "Engineered and deployed a zero-dependency ISO 19650 Aconex model ingest and automated QA engine (Node.js CLI, AI skill, and double-click desktop wizard) on a live 26-model HSBC Fit-Out package&mdash;automating dated folder governance, IFC federation packaging, reversible audit trails, and 2-page PDF naming-defect reports with zero IT/API friction."
+          </div>
+        </div>
+      </div>
+    </details>
   </div>
 
   <script>
