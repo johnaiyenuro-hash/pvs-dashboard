@@ -1232,6 +1232,84 @@
         </div>
       </div>
     </details>
+
+    <details class="cs-details">
+      <summary>
+        <div class="cs-num" style="background: #2a3a1a; color: var(--accent);">CS 07</div>
+        <div class="cs-title">
+          <strong>Edocs &lt;-&gt; Asite Bulk File Sync Engine &amp; Template-Copier Chrome Extension (Glider &mdash; Live)::</strong> Reverse-engineered Edocs's authenticated Document Editor API and Asite Integrations layer to automate 329 certificate sync configurations across 6 building levels in seconds, then productized the workflow into a project-agnostic 1-click Manifest V3 Chrome Extension, Glider-branded 5-minute automation playbook, and reusable AI skill.
+        </div>
+        <div class="cs-toggle-badge">STAR Breakdown &#9662;</div>
+      </summary>
+      <div class="cs-body">
+        <div class="role-meta" style="margin-top: 0; margin-bottom: 12px;">
+          <div class="role-pill highlight">Live Production Proof: York House (342 Sections / 6 Levels)</div>
+          <div class="role-pill">Target: ConTech Solutions Architect (£85k–£110k+)</div>
+          <div class="role-pill">Stack: JavaScript (ES2022), Chrome Extension MV3 (world: MAIN), Edocs api2, Asite Integrations API, Antigravity Skill</div>
+        </div>
+
+        <div class="cs-section-title">1. Situation (The Problem &amp; Operational Context)</div>
+        <ul class="cs-list">
+          <li><strong>The Operational Problem:</strong> In Edocs (<code>edocumentsbuild.com</code>) Document Editor for <code>York House</code> (<code>16502 : Level 1 - 4 Cat B Office</code> &rarr; <code>07 Certificates</code>), configuring <strong>Manage Asite File Sync</strong> required opening a modal per leaf section (~6–10s load), manually adding 3 metadata filters (<code>File Type/Form = TC0–TC5</code>, <code>Purpose of Issue = For Approval</code>, <code>Doc Status = A - Approved</code>), setting <code>File Options = Both</code>, navigating 5 folder levels under <code>05 Commissioning</code>, toggling <code>Sync Enabled = ON</code> (<code>Include Child Folders = OFF</code>), and saving. At <strong>~90 seconds per section</strong> across <strong>342 leaf sections</strong> (6 levels x 18 disciplines), manual configuration takes hours of repetitive, error-prone clicking with no native bulk-sync UI.</li>
+          <li><strong>Real-World Enterprise &amp; Data Constraints:</strong> 
+            <ul class="cs-list" style="margin-top: 4px;">
+              <li><strong>Undocumented Internal Web APIs &amp; Auth Boundaries:</strong> Edocs uses session-authenticated <code>getApi2</code> / <code>postApi2</code> helpers requiring <code>CSRFKey</code> headers and <code>application/x-www-form-urlencoded</code> bodies (with stringified <code>filterOptions</code> JSON), while Asite folder retrieval uses a separate Digest-authenticated Integrations API (<code>Asitefolders/GetFolders</code>) &mdash; with strict SSO session timeouts and no public bulk endpoint.</li>
+              <li><strong>UI Tree Blind Spots &amp; Naming Drift:</strong> Asite's lazy UI tree (<code>getFoldersTree</code>) failed to render subfolders on 9 Level 04 discipline branches, while real-world project templates contained minor naming mismatches (<code>Soundmasking</code> vs <code>Sound Masking</code>, trailing <code>v</code> typo in <code>UPS Dead Testing (TC2)v</code>, double spaces in <code>Pipework Pressure Testing  (TC2)</code>).</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="cs-section-title">2. Task (The Engineering Objective)</div>
+        <ul class="cs-list">
+          <li><strong>Engineering Objective:</strong> Automate bulk Asite File Sync configuration across all 6 levels safely inside the user's authenticated browser session &mdash; skipping pre-configured sections, flagging genuinely missing Asite folders, and generalizing the solution so any colleague can replicate it on future Edocs documents (O&amp;Ms, As-Builts, Warranties, Certificates) in 1 click.</li>
+          <li><strong>Solutions Architect Design Principles:</strong> 
+            <ul class="cs-list" style="margin-top: 4px;">
+              <li><strong>Zero-Friction Enterprise Delivery:</strong> Runs natively inside Chrome under the user's existing SSO session (<code>world: "MAIN"</code>) &mdash; zero API keys, zero IT tickets, zero external servers.</li>
+              <li><strong>3-Gate Safety Rail:</strong> Mandatory read-only <strong>Dry-Run summary table</strong> &rarr; <strong>1-section live smoke test</strong> (<code>limit: 1</code>) &rarr; throttled <strong>Bulk Apply</strong> (<code>GET: 3</code>, <code>SET: 2</code>, <code>100ms</code> delay) with <code>HasError === false</code> verification.</li>
+              <li><strong>Project-Agnostic Template-Copier Pattern:</strong> Eliminates hardcoded filter/attribute IDs by reading 1 manually configured template section via <code>ProjectFormCDEOptions/Get</code>, auto-inferring the Asite root folder from its path depth, and copying its exact rule payload across all matching sections.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="cs-section-title">3. Action (The Architectural Implementation)</div>
+        <div class="ascii-chart" style="margin-top: 6px; margin-bottom: 10px; background: var(--surface);">[ Edocs #outlook Section Tree (342 Leaves) ]     [ Asite GetFolders API (Flat Tree) ]
+                     |                                            |
+                     +--- Strip TOC Prefix + Normalize Typos -----+
+                                           |
+                                           v
+               [ Gate 1: Read-Only Dry-Run Audit (ProjectFormCDEOptions/Get) ]
+                    |-- Skip: Already Sync Enabled (11)
+                    |-- Flag: Missing Asite Folder (2)
+                    +-- Queue: Matched &amp; Ready (329)
+                                           |
+                                           v
+               [ Gate 2: Live Smoke Test (limit: 1) -&gt; UI Spot Check ]
+                                           |
+                                           v
+               [ Gate 3: Throttled Bulk Apply (postApi2 / Set, Concurrency=2) ]
+                                           |
+                                           v
+      [ MV3 Chrome Extension (.zip) + Glider HTML Playbook + Reusable AI Skill ]</div>
+        <ul class="cs-list">
+          <li><strong>Live API Discovery &amp; Deterministic Matching Engine:</strong> Inspected Edocs's <code>Scripts/core/core.js</code> and <code>components/ASiteFileSync/ASiteFileSync.js</code> to align byte-for-byte with native <code>getApi2</code> / <code>postApi2</code> calls, handle <code>core.js</code>'s <code>Result: null</code> quirk via <code>res.raw.HasError === false</code>, and query the flat <code>Asitefolders/GetFolders</code> API (which surfaced all <strong>57 Level 04 folders</strong> missed by lazy UI expansion). Built path-keyed normalization (<code>Level / Discipline / Leaf</code>) that strips dot-anchored TOC prefixes without corrupting titles like <code>100mb 1st Fix Air Test</code>, normalizes <code>Soundmasking</code> &lt;-&gt; <code>Sound Masking</code> (15 sections) and <code>(TC2)v</code> typos (5 sections), and avoids collisions across repeated <code>TC1</code> subfolders.</li>
+          <li><strong>Productized 1-Click Manifest V3 Chrome Extension (Template Copier):</strong> Upgraded the Console script into an unpacked Manifest V3 extension (<code>Glider Edocs &mdash; Asite Sync Template Copier v1.0.0</code>, 9-file bundle / <code>18 KB</code> zip) injecting <code>engine.js</code> into <code>world: "MAIN"</code>. Users configure 1 section manually on any Edocs project, open the popup to pick that template (auto-detecting the Asite root folder), review the live per-level Dry-Run table, run <strong>Test 1 Section</strong>, and click <strong>Apply All</strong> with a live progress bar that continues uninterrupted even if the popup closes.</li>
+          <li><strong>Team Enablement Playbook &amp; Reusable AI Skill:</strong> Authored a standalone Glider-branded HTML <strong>5-Minute Web Automation Playbook</strong> (<code>glider-5min-automation-guide.html</code>, ~490 KB with the extension <code>.zip</code> base64-embedded for zero-broken-link sharing over Teams/email) teaching non-developers the 60-second <code>Copy as fetch</code> &rarr; 3-Gate AI automation pattern, and persisted all Edocs/Asite architecture knowledge into a reusable global Antigravity skill (<code>edocs-asite-sync</code>).</li>
+        </ul>
+
+        <div class="cs-section-title">4. Result &amp; Business Impact (The Metrics)</div>
+        <ul class="cs-list">
+          <li><strong>Verified Live Production Outcome (York House &mdash; 07 Certificates):</strong> Executed live across all <strong>342 certificate leaf sections</strong> spanning 6 levels (<code>Level 01</code> through <code>Level 04</code>): <strong>1-section smoke test</strong> passed (<code>{succeeded: 1, failed: 0}</code>), <strong>329 sections configured automatically</strong> (<code>46</code> L01, <code>56</code> L02E, <code>56</code> L02W, <code>57</code> L03E, <code>57</code> L03W, <code>57</code> L04), <strong>11 pre-configured Level 01 sections</strong> safely detected and skipped, and <strong>2 genuinely missing Asite folders</strong> (<code>Water Treatment Final Report (TC3)</code> on L02 East &amp; West) surfaced for remediation.</li>
+          <li><strong>Business &amp; Team Impact:</strong> Compressed a multi-hour manual CDE configuration task into ~1 hour end-to-end (including full reverse-engineering and tooling build) and <strong>under a minute</strong> for repeat runs. Delivered a reusable, project-agnostic Chrome Extension and 5-minute automation playbook that empowers DDM teams to automate repetitive web workflows across Edocs, Asite, Aconex, and ACC without engineering bottlenecks.</li>
+        </ul>
+
+        <div class="next-action" style="margin-top: 14px; background: var(--surface); border-color: var(--accent);">
+          <div class="next-action-label" style="color: var(--accent);">💡 1-SENTENCE SUMMARY FOR LINKEDIN / CV BULLETS</div>
+          <div class="next-action-text" style="font-size: 13px; font-weight: 400; font-style: italic;">
+            "Engineered a project-agnostic Edocs &lt;-&gt; Asite bulk sync engine &amp; Manifest V3 Chrome Extension (Template Copier) &mdash; automating 329 certificate sync configurations across 6 building levels on York House with dry-run auditing, automatic naming-drift normalization, and a shareable 5-minute web automation playbook for DDM teams."
+          </div>
+        </div>
+      </div>
+    </details>
   </div>
 
   <script>
