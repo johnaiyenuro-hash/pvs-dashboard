@@ -1237,7 +1237,7 @@
       <summary>
         <div class="cs-num" style="background: #2a3a1a; color: var(--accent);">CS 07</div>
         <div class="cs-title">
-          <strong>Edocs &lt;-&gt; Asite Bulk File Sync Engine &amp; Template-Copier Chrome Extension (Glider &mdash; Live)::</strong> Reverse-engineered Edocs's authenticated Document Editor API and Asite Integrations layer to automate 329 certificate sync configurations across 6 building levels in seconds, then productized the workflow into a project-agnostic 1-click Manifest V3 Chrome Extension, Glider-branded 5-minute automation playbook, and reusable AI skill.
+          <strong>Edocs &lt;-&gt; Asite Bulk File Sync Engine &amp; Template-Copier Chrome Extension (Glider &mdash; Live):</strong> Reverse-engineered Edocs's authenticated Document Editor API and Asite Integrations layer to automate 329 certificate sync configurations across 6 building levels in seconds, then productized the workflow into a project-agnostic 1-click Manifest V3 Chrome Extension, Glider-branded 5-minute automation playbook, and reusable AI skill.
         </div>
         <div class="cs-toggle-badge">STAR Breakdown &#9662;</div>
       </summary>
@@ -1261,7 +1261,7 @@
 
         <div class="cs-section-title">2. Task (The Engineering Objective)</div>
         <ul class="cs-list">
-          <li><strong>Engineering Objective:</strong> Automate bulk Asite File Sync configuration across all 6 levels safely inside the user's authenticated browser session &mdash; skipping pre-configured sections, flagging genuinely missing Asite folders, and generalizing the solution so any colleague can replicate it on future Edocs documents (O&amp;Ms, As-Builts, Warranties, Certificates) in 1 click.</li>
+          <li><strong>Engineering Objective:</strong> Automate bulk Asite File Sync configuration across all 6 levels safely inside the user's authenticated browser session &mdash; skipping pre-configured sections, flagging surplus Edocs sections absent from Asite (central source of truth) for deletion, and generalizing the solution so any colleague can replicate it on future Edocs documents (O&amp;Ms, As-Builts, Warranties, Certificates) in 1 click.</li>
           <li><strong>Solutions Architect Design Principles:</strong> 
             <ul class="cs-list" style="margin-top: 4px;">
               <li><strong>Zero-Friction Enterprise Delivery:</strong> Runs natively inside Chrome under the user's existing SSO session (<code>world: "MAIN"</code>) &mdash; zero API keys, zero IT tickets, zero external servers.</li>
@@ -1279,7 +1279,7 @@
                                            v
                [ Gate 1: Read-Only Dry-Run Audit (ProjectFormCDEOptions/Get) ]
                     |-- Skip: Already Sync Enabled (11)
-                    |-- Flag: Missing Asite Folder (2)
+                    |-- Flag: Surplus in Edocs -&gt; Delete (2)
                     +-- Queue: Matched &amp; Ready (329)
                                            |
                                            v
@@ -1298,7 +1298,7 @@
 
         <div class="cs-section-title">4. Result &amp; Business Impact (The Metrics)</div>
         <ul class="cs-list">
-          <li><strong>Verified Live Production Outcome (York House &mdash; 07 Certificates):</strong> Executed live across all <strong>342 certificate leaf sections</strong> spanning 6 levels (<code>Level 01</code> through <code>Level 04</code>): <strong>1-section smoke test</strong> passed (<code>{succeeded: 1, failed: 0}</code>), <strong>329 sections configured automatically</strong> (<code>46</code> L01, <code>56</code> L02E, <code>56</code> L02W, <code>57</code> L03E, <code>57</code> L03W, <code>57</code> L04), <strong>11 pre-configured Level 01 sections</strong> safely detected and skipped, and <strong>2 genuinely missing Asite folders</strong> (<code>Water Treatment Final Report (TC3)</code> on L02 East &amp; West) surfaced for remediation.</li>
+          <li><strong>Verified Live Production Outcome (York House &mdash; 07 Certificates):</strong> Executed live across all <strong>342 certificate leaf sections</strong> spanning 6 levels (<code>Level 01</code> through <code>Level 04</code>): <strong>1-section smoke test</strong> passed (<code>{succeeded: 1, failed: 0}</code>), <strong>329 sections configured automatically</strong> (<code>46</code> L01, <code>56</code> L02E, <code>56</code> L02W, <code>57</code> L03E, <code>57</code> L03W, <code>57</code> L04), <strong>11 pre-configured Level 01 sections</strong> safely detected and skipped, and <strong>2 surplus Edocs sections</strong> (<code>Water Treatment Final Report (TC3)</code> on L02 East &amp; West) flagged for deletion against Asite as the central source of truth.</li>
           <li><strong>Business &amp; Team Impact:</strong> Compressed a multi-hour manual CDE configuration task into ~1 hour end-to-end (including full reverse-engineering and tooling build) and <strong>under a minute</strong> for repeat runs. Delivered a reusable, project-agnostic Chrome Extension and 5-minute automation playbook that empowers DDM teams to automate repetitive web workflows across Edocs, Asite, Aconex, and ACC without engineering bottlenecks.</li>
         </ul>
 
