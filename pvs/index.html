@@ -1310,6 +1310,81 @@
         </div>
       </div>
     </details>
+
+    <details class="cs-details">
+      <summary>
+        <div class="cs-num" style="background: #2a3a1a; color: var(--accent);">CS 08</div>
+        <div class="cs-title">
+          <strong>Dual-Tier Revit DDM Model Health Audit Engine (MCP AI Skill + pyRevit Extension &mdash; Live):</strong> Engineered a two-tier Digital Design Management (DDM) Revit audit platform &mdash; combining a private Revit 2027 MCP AI audit skill with a zero-AI, team-shareable pyRevit extension and Glider-branded interactive HTML/PDF report engine &mdash; to diagnose a 900 MB subcontractor model and produce BEP- &amp; LOIN-safe trade cleanup briefs upstream of Solibri.
+        </div>
+        <div class="cs-toggle-badge">STAR Breakdown &#9662;</div>
+      </summary>
+      <div class="cs-body">
+        <div class="role-meta" style="margin-top: 0; margin-bottom: 12px;">
+          <div class="role-pill highlight">Live Production Proof: 900 MB Subcontractor Revit 2027 Model (599 Elements / 230 Families)</div>
+          <div class="role-pill">Target: ConTech Solutions Architect (£85k–£110k+)</div>
+          <div class="role-pill">Stack: Autodesk Revit 2027 MCP, pyRevit (IronPython 2.7 / CPython 3), Revit API, Node.js, HTML/Print-PDF, ISO 19650 LOIN</div>
+        </div>
+
+        <div class="cs-section-title">1. Situation (The Problem &amp; Operational Context)</div>
+        <ul class="cs-list">
+          <li><strong>The Operational Problem:</strong> A specialist joinery subcontractor's Revit 2027 model (<code>1006874-THP-XX-ZZZ-MO3-X-00001.rvt</code>) ballooned to <strong>~900 MB</strong>, degrading Revit performance and producing overly heavy IFC exports. Downstream Solibri checks could only see the exported <code>.ifc</code> output and could not diagnose why the native <code>.rvt</code> database was bloated or tell the trade contractor which specific Revit families needed remediation.</li>
+          <li><strong>Real-World Constraints:</strong> 
+            <ul class="cs-list" style="margin-top: 4px;">
+              <li><strong>BEP-Locked IFC Settings:</strong> Project-wide IFC export settings were fixed in the BEP, meaning file-size reduction had to be solved strictly upstream inside the source <code>.rvt</code> and <code>.rfa</code> families.</li>
+              <li><strong>ISO 19650 LOIN Protection:</strong> Cleanup instructions could not strip required project LOIN geometrical detail or COBie/Uniclass alphanumerical parameters (<code>42</code> Type + <code>15-16</code> Instance shared parameters per element).</li>
+              <li><strong>Heavy-Model API Limits &amp; Team Adoption:</strong> Unfiltered whole-model queries timed out on 900 MB models, Autodesk's Read-Tools MCP does not expose native <code>Document.GetWarnings()</code> or <code>.rfa</code> disk sizes, and colleagues across the BIM team needed a zero-AI tool runnable directly inside Revit.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="cs-section-title">2. Task (The Engineering Objective)</div>
+        <ul class="cs-list">
+          <li><strong>Engineering Objective:</strong> Diagnose the live 900 MB Revit model with zero guesswork, then productize the audit methodology into a reusable <strong>two-tier DDM Audit Engine</strong>: a <strong>Level 1 Private AI Skill</strong> (for live Revit MCP audits and deep JSON synthesis) and a <strong>Level 2 Shareable pyRevit Extension</strong> (for any BIM/DDM colleague without AI tools).</li>
+          <li><strong>Design Principles:</strong> 
+            <ul class="cs-list" style="margin-top: 4px;">
+              <li><strong>100% Read-Only &amp; Zero Hallucination:</strong> Never modify or save the <code>.rvt</code>; back every count, family name, parameter count, and Element ID with live Revit API / MCP telemetry.</li>
+              <li><strong>Upstream + Downstream Quality Gate:</strong> Audit the native <code>.rvt</code> database (families, <code>.rfa</code> MB weights, embedded CAD/meshes, warnings, views, materials) <em>before</em> federation so Solibri focuses on clashes and final IDS/COBie compliance.</li>
+              <li><strong>Zero-Friction Team Rollout:</strong> IronPython 2.7 + CPython 3 compatible pyRevit ribbon buttons, zero-dependency Node.js/Python CLI report renderers, Glider-themed Print-to-PDF HTML reports, one-click SDDM/Trade email brief copy, and a standalone visual install guide.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="cs-section-title">3. Action (The Architectural Implementation)</div>
+        <div class="ascii-chart" style="margin-top: 6px; margin-bottom: 10px; background: var(--surface);">[ Open Revit Model (.rvt) ]
+   |
+   +--&gt; LEVEL 1 (Private AI): Autodesk Revit 2027 MCP -&gt; Incremental Batches -&gt; Node.js Aggregator
+   |
+   +--&gt; LEVEL 2 (Team pyRevit): [DDM Quick Audit] + [Deep RFA Size Scan] (Native Revit API)
+           |-- Part 1: CAD, Media, In-Place, Loaded Families, Params, Shared-Nested, Groups
+           |-- Part 2: Views, Shadows/Style, Links, Point Clouds, Native GetWarnings(), Rooms
+           +-- Deep Scan: EditFamily() -&gt; Temp SaveAs -&gt; Exact .RFA MB + Embedded CAD/Meshes
+   v
+[ Standardized audit.json + Severity Scoring (Critical / Moderate / Healthy) + Top 5 Fixes ]
+   |
+   +--&gt; Glider-Themed Interactive HTML Report (Print-to-PDF + Filterable Tables + Checklist)
+   +--&gt; One-Click SDDM -&gt; Client -&gt; Trade Brief (BEP-Locked &amp; LOIN-Compliant)
+   +--&gt; Clean Upstream .RVT -&gt; Lighter .IFC -&gt; Downstream Solibri Federation QA</div>
+        <ul class="cs-list">
+          <li><strong>Live MCP Forensic Audit &amp; Level 1 Private Skill (<code>revit-ddm-audit</code>):</strong> Registered <strong>Autodesk Revit 2027 MCP Server Read-Tools Technical Preview</strong> (<code>Autodesk.RevitMcpServer.Stdio.exe</code>) in Antigravity and engineered an incremental, timeout-safe audit runbook (<code>maxResults: 0</code> category probes, <code>&lt;=150</code>-ID metadata batches, <code>&lt;=20</code>-ID <code>AllParameters</code> batches, and local Node.js aggregation) to exhaustively inspect all <strong>605 ElementTypes</strong>, <strong>599 placed component instances</strong>, <strong>28 views</strong>, <strong>1 sheet</strong>, <strong>2 schedules</strong>, <strong>310 materials</strong>, and <strong>599/599 bounding boxes</strong>.</li>
+          <li><strong>Level 2 Shareable pyRevit Extension (<code>DDMAudit.extension</code> &rarr; <code>C:\Users\johna\revit-ddm-audit</code>):</strong> Built a 100% read-only pyRevit extension (Revit 2022-2027) with two ribbon tools: <strong>DDM Quick Audit</strong> (<code>ddm_collector.py</code> capturing Part 1 + Part 2 + native <code>Document.GetWarnings()</code>, exact <code>Family.IsInPlace</code>, <code>SuperComponent</code> shared-nested flags, <code>Group.GetMemberIds()</code> nested-group checks, and <code>View.DisplayStyle</code> / <code>AreShadowsOn</code>) and <strong>Deep RFA Size Scan</strong> (<code>ddm_rfa_scanner.py</code> opening editable model families in memory, measuring exact <code>.rfa</code> MB weights, counting embedded <code>ImportInstance</code> / <code>FreeFormElement</code> / <code>DirectShape</code> meshes, and auto-cleaning temp files).</li>
+          <li><strong>Glider-Branded Self-Contained Report Engine &amp; Team Onboarding Guide:</strong> Authored matching IronPython/Python (<code>ddm_report_engine.py</code>) and zero-dependency Node.js (<code>cli/generate_report.mjs</code>) renderers producing offline interactive HTML reports (Glider obsidian/magenta/wireframe-cyan UI with clean white <code>@media print</code> PDF styling, filterable tables, checkable Revit Maintenance Checklist, and one-click <strong>Copy SDDM / Trade Email Brief</strong>), plus a standalone <strong>Team Install &amp; User Guide HTML</strong> (<code>DDM_Audit_Team_Guide.html</code>) with direct pyRevit 6.4+ and .NET 8 Runtime links.</li>
+        </ul>
+
+        <div class="cs-section-title">4. Result &amp; Business Impact (The Metrics)</div>
+        <ul class="cs-list">
+          <li><strong>Verified Live Forensic Findings on the 900 MB Model:</strong> Ruled out project-level false leads (<code>0</code> project-level CAD imports, <code>0</code> Model In-Place families across <code>281/281</code> verified loadable symbols, <code>0</code> PDFs, <code>0</code> Revit Links/Point Clouds, <code>0</code> nested groups, <code>0</code> exact duplicate-location instances) and isolated the true root cause: <strong>230 separate <code>.rfa</code> families</strong> for only <strong>599 instances</strong> (<strong>167 / 72.6% single-use one-offs</strong>, including <strong>101 of 104 Door families</strong> and <strong>38/38</strong> 1:1 types in <code>THP_DOR_SeloRiserDDoor</code> at <code>141</code> params), empirical Door regeneration lag of <strong>~3.7 sec/door</strong> (<code>9 min 5 sec</code> for <code>149</code> Door bounding boxes), Casework units up to <strong>108 m²/instance</strong> with embedded CAD <code>GraphicsStyle</code> layers, <strong>5 shared-nested appliances</strong> (<code>82</code> instances, including <code>0.00 m³</code> mesh suspects), <strong>310 materials</strong>, <strong>3 unplaced Rooms</strong>, <strong>1 empty Design Option Set</strong>, <strong>23 unused View Templates</strong>, and Element IDs reaching <strong>4,983,989</strong>.</li>
+          <li><strong>Team-Wide Delivery &amp; Portfolio Impact:</strong> Verified all JSON, IronPython 2.7 (<code>0</code> f-strings), and report generation scripts end-to-end against live <code>1006874-THP</code> telemetry, producing a <code>29.9 KB</code> interactive Glider-branded DDM HTML report, an executive SDDM &rarr; Client &rarr; Trade cleanup brief (preserving BEP IFC settings and project LOIN), and a reusable upstream Revit QA engine ready to share across the entire BIM/DDM team.</li>
+        </ul>
+
+        <div class="next-action" style="margin-top: 14px; background: var(--surface); border-color: var(--accent);">
+          <div class="next-action-label" style="color: var(--accent);">💡 1-SENTENCE SUMMARY FOR LINKEDIN / CV BULLETS</div>
+          <div class="next-action-text" style="font-size: 13px; font-weight: 400; font-style: italic;">
+            "Engineered a dual-tier Revit DDM Model Health Audit Engine (Revit 2027 MCP AI Skill + zero-AI pyRevit Extension &amp; Glider-branded HTML/PDF reporter) &mdash; diagnosing a 900 MB / 599-element model down to 167 one-off .rfa families, ~3.7s/door regen bottlenecks, and embedded CAD/meshes to issue BEP- and LOIN-compliant trade cleanup briefs upstream of Solibri."
+          </div>
+        </div>
+      </div>
+    </details>
   </div>
 
   <script>
