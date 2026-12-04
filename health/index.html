@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="night" data-density="editorial">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1030,8 +1030,11 @@
       .cal-month-title { min-width: 130px; font-size: 13px; }
     }
   </style>
+  <link rel="stylesheet" href="../folio-theme.css?v=20261204">
 </head>
-<body>
+<body class="folio-app folio-health">
+  <script src="../folio-theme.js?v=20261204"></script>
+  <div class="folio-app-wrap">
 
   <!-- HEADER -->
   <header class="header">
@@ -1947,7 +1950,7 @@
           hoursLeft = Math.floor(totalHours);
           minsLeft = Math.floor((totalHours % 1) * 60);
         }
-        subEl.innerText = `Fast breaks at 12:00 PM (~${hoursLeft}h ${minsLeft}m remaining &bull; Water & tea only)`;
+        subEl.innerText = `Fast breaks at 12:00 PM (~${hoursLeft}h ${minsLeft}m remaining \u2022 Water & tea only)`;
       }
     }
 
@@ -2091,9 +2094,11 @@
       updateFastingClock();
       syncActiveLever();
       setInterval(updateFastingClock, 60000); // Check fasting clock every minute
+      if (window.FolioOS) window.FolioOS.init({ appId: 'health', pageCode: '040', label: 'Health & Fasting', rootPrefix: '../' });
     }
 
     window.onload = initOS;
   </script>
+  </div>
 </body>
 </html>

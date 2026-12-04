@@ -1,788 +1,555 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="night" data-density="editorial">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>HABAKUK OS // MASTER LAUNCHPAD</title>
-  
-  <!-- Apple System Typography & Design System -->
+  <title>HABAKUK OS // MASTER LAUNCHPAD (Folio)</title>
   <link rel="stylesheet" href="daily-rhythm.css?v=20261126_ios">
-  
+  <link rel="stylesheet" href="folio-theme.css?v=20261204">
   <style>
-    :root {
-      --ios-bg: #000000;
-      --ios-surface: rgba(28, 28, 30, 0.76);
-      --ios-surface-card: rgba(36, 36, 38, 0.65);
-      --ios-surface-elevated: rgba(44, 44, 46, 0.72);
-      --ios-glass-border: rgba(255, 255, 255, 0.12);
-      --ios-glass-highlight: rgba(255, 255, 255, 0.18);
-      --ios-separator: rgba(84, 84, 88, 0.36);
-
-      --ios-blue: #0A84FF;
-      --ios-green: #30D158;
-      --ios-indigo: #5E5CE6;
-      --ios-orange: #FF9F0A;
-      --ios-pink: #FF375F;
-      --ios-purple: #BF5AF2;
-      --ios-teal: #64D2FF;
-      --ios-yellow: #FFD60A;
-      --ios-red: #FF453A;
-
-      --ios-label: #FFFFFF;
-      --ios-label-secondary: rgba(235, 235, 245, 0.68);
-      --ios-label-tertiary: rgba(235, 235, 245, 0.38);
-
-      --accent: var(--ios-yellow);
-      --accent2: var(--ios-green);
-      --accent3: var(--ios-orange);
-      --accent4: var(--ios-blue);
-      --accent5: var(--ios-purple);
-      --text: var(--ios-label);
-      --muted: var(--ios-label-secondary);
-      --border: var(--ios-glass-border);
-    }
-
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      background: #000000;
-      background-image: 
-        radial-gradient(circle at 50% 0%, rgba(10, 132, 255, 0.08) 0%, transparent 60%),
-        radial-gradient(circle at 90% 20%, rgba(191, 90, 242, 0.06) 0%, transparent 50%),
-        radial-gradient(circle at 10% 40%, rgba(255, 214, 10, 0.05) 0%, transparent 50%);
-      background-attachment: fixed;
-      color: var(--ios-label);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", -system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 24px 20px 48px 20px;
+      font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* iOS DYNAMIC ISLAND / TOP STATUS PILL */
-    .dynamic-island {
-      background: rgba(22, 22, 24, 0.85);
-      backdrop-filter: blur(28px) saturate(190%);
-      -webkit-backdrop-filter: blur(28px) saturate(190%);
-      border: 0.5px solid rgba(255, 255, 255, 0.16);
-      border-radius: 9999px;
-      padding: 6px 18px;
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .island-badge {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ios-yellow);
+    .hub-hero-row {
       display: flex;
-      align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
     }
 
-    .island-badge .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--ios-green);
-      box-shadow: 0 0 8px var(--ios-green);
-    }
-
-    .island-divider {
-      width: 1px;
-      height: 12px;
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .island-metric {
-      font-size: 11px;
-      color: var(--ios-label-secondary);
-      font-weight: 500;
-    }
-
-    .island-metric strong {
-      color: var(--ios-label);
-    }
-
-    /* HUB HEADER */
-    .hub-header {
-      text-align: center;
-      margin-bottom: 24px;
-      width: 100%;
-      max-width: 1100px;
-    }
-
-    .hub-header h1 {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -0.8px;
-      color: var(--ios-label);
-      margin-bottom: 6px;
-    }
-
-    .hub-header p {
-      font-size: 13px;
-      color: var(--ios-label-secondary);
-      letter-spacing: -0.2px;
-    }
-
-    /* iOS SEGMENTED CONTROL BAR */
-    .segmented-control {
+    .hub-jump-bar {
       display: inline-flex;
-      background: rgba(36, 36, 38, 0.7);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 0.5px solid var(--ios-glass-border);
-      border-radius: 9999px;
-      padding: 3px;
-      margin-top: 16px;
-      gap: 2px;
+      flex-wrap: wrap;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-raised);
     }
 
-    .seg-pill {
-      font-size: 12px;
+    .hub-jump-link {
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-weight: 600;
-      color: var(--ios-label-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 7px 13px;
       text-decoration: none;
-      padding: 6px 16px;
-      border-radius: 9999px;
-      transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
-      border: 0.5px solid transparent;
-      cursor: pointer;
+      color: var(--ink-2);
+      border-right: 1px solid var(--rule);
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .seg-pill:hover {
-      color: var(--ios-label);
+    .hub-jump-link:last-child { border-right: none; }
+    .hub-jump-link:hover { background: var(--paper-hover); color: var(--ink); }
+    .hub-jump-link.accent { background: var(--band); color: var(--band-ink); }
+
+    /* Sprint Hero Spread */
+    .sprint-panel {
+      background: var(--paper-raised);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--sig-1);
+      padding: 24px 26px;
     }
 
-    .seg-pill.active {
-      background: rgba(255, 255, 255, 0.16);
-      color: var(--ios-label);
-      border-color: rgba(255, 255, 255, 0.14);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-    }
-
-    .seg-pill.accent {
-      color: var(--ios-yellow);
-    }
-
-    .seg-pill.accent:hover {
-      background: rgba(255, 214, 10, 0.12);
-    }
-
-    /* LINKEDIN SPRINT ACCELERATOR WIDGET */
-    .sprint-hero-widget {
-      width: 100%;
-      max-width: 1100px;
-      background: rgba(28, 28, 30, 0.76);
-      backdrop-filter: blur(32px) saturate(190%);
-      -webkit-backdrop-filter: blur(32px) saturate(190%);
-      border: 0.5px solid var(--ios-glass-border);
-      border-radius: 24px;
-      padding: 22px 26px;
-      margin-bottom: 28px;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0.5px var(--ios-glass-highlight);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .sprint-hero-top {
+    .sprint-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 18px;
     }
 
-    .sprint-tag-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-    }
-
-    .sprint-tag-countdown {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ios-blue);
-      background: rgba(10, 132, 255, 0.14);
-      border: 0.5px solid rgba(10, 132, 255, 0.35);
-      padding: 3px 10px;
-      border-radius: 9999px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .sprint-tag-pareto {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ios-yellow);
-      background: rgba(255, 214, 10, 0.14);
-      border: 0.5px solid rgba(255, 214, 10, 0.35);
-      padding: 3px 10px;
-      border-radius: 9999px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .sprint-title {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-      color: var(--ios-label);
-    }
-
-    .sprint-desc {
-      font-size: 12px;
-      color: var(--ios-label-secondary);
-      margin-top: 4px;
-      line-height: 1.45;
-    }
-
-    .sprint-action-btn {
-      background: rgba(10, 132, 255, 0.15);
-      color: var(--ios-blue);
-      border: 0.5px solid rgba(10, 132, 255, 0.35);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 9999px;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .sprint-action-btn:hover {
-      background: var(--ios-blue);
-      color: #FFFFFF;
-      box-shadow: 0 0 16px rgba(10, 132, 255, 0.4);
-    }
-
-    /* POWER TWO CARDS (THE VITAL 20%) */
     .power-two-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
     }
 
     .power-card {
-      background: rgba(44, 44, 46, 0.65);
-      border: 0.5px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      padding: 14px 16px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: all 0.2s ease;
-    }
-
-    .power-card:hover {
-      border-color: rgba(255, 255, 255, 0.25);
-      transform: translateY(-1px);
-    }
-
-    .power-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .power-rank {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--ios-yellow);
-      background: rgba(255, 214, 10, 0.12);
-      padding: 2px 7px;
-      border-radius: 9999px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .power-duration {
-      font-size: 11px;
-      color: var(--ios-label-secondary);
-      font-weight: 600;
-    }
-
-    .power-course-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ios-label);
-      line-height: 1.35;
-      margin-bottom: 4px;
-    }
-
-    .power-course-sub {
-      font-size: 11px;
-      color: var(--ios-label-secondary);
-      line-height: 1.4;
-    }
-
-    .power-badge-vital {
-      margin-top: 10px;
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--ios-green);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    /* SECTION LABELS */
-    .tier-heading-wrapper {
-      width: 100%;
-      max-width: 1100px;
-      margin: 20px 0 14px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
       gap: 12px;
     }
 
-    .tier-heading {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: var(--ios-label-secondary);
+    .power-card.p1 { border-left: 3px solid var(--sig-5); }
+    .power-card.p2 { border-left: 3px solid var(--sig-1); }
+
+    .power-card-head {
       display: flex;
+      justify-content: space-between;
       align-items: center;
       gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
     }
 
-    .tier-heading .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
+    .power-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
+      letter-spacing: -0.015em;
     }
 
-    .tier-heading.vital .dot { background: var(--ios-yellow); box-shadow: 0 0 8px var(--ios-yellow); }
-    .tier-heading.sandboxes .dot { background: var(--ios-purple); box-shadow: 0 0 8px var(--ios-purple); }
+    .power-sub {
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
 
-    /* WIDGET GRID (iOS APP LIBRARY STYLE) */
-    .grid {
+    .power-vital-note {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--sig-4);
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+    }
+
+    /* Pillar Directory Grid */
+    .pillars-grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
-      width: 100%;
-      max-width: 1100px;
-      margin-bottom: 24px;
+    }
+
+    .pillars-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
     }
 
     .hub-card {
-      background: var(--ios-surface-card);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 0.5px solid var(--ios-glass-border);
-      border-radius: 20px;
-      padding: 22px;
+      background: var(--paper-raised);
+      border: 1px solid var(--rule);
+      padding: 22px 24px;
       text-decoration: none;
       color: inherit;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 190px;
-      transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
-      position: relative;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      min-height: 204px;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .hub-card:hover {
-      background: var(--ios-surface-elevated);
-      transform: translateY(-2px) scale(1.005);
-      border-color: rgba(255, 255, 255, 0.22);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      border-color: var(--rule-strong);
+      background: var(--paper-hover);
     }
 
-    .hub-card.pillar-hidden {
-      display: none !important;
-    }
+    .hub-card.pillar-hidden { display: none !important; }
 
-    /* Card Left Border Accents */
-    .hub-card.prof { border-left: 3px solid var(--ios-yellow); }
-    .hub-card.spanish { border-left: 3px solid var(--ios-blue); }
-    .hub-card.mercor { border-left: 3px solid var(--ios-purple); }
-    .hub-card.health { border-left: 3px solid var(--ios-orange); }
-    .hub-card.p2p { border-left: 3px solid var(--ios-pink); }
-    .hub-card.qtapp { border-left: 3px solid var(--ios-teal); }
+    .hub-card.prof    { border-left: 3px solid var(--sig-5); }
+    .hub-card.spanish { border-left: 3px solid var(--sig-1); }
+    .hub-card.p2p     { border-left: 3px solid var(--sig-rose); }
+    .hub-card.mercor  { border-left: 3px solid var(--sig-3); }
+    .hub-card.health  { border-left: 3px solid var(--sig-2); }
+    .hub-card.qtapp   { border-left: 3px solid var(--sig-teal); }
 
     .card-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
       gap: 8px;
+      margin-bottom: 14px;
     }
 
     .card-meta-left {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
-
-    .card-tag {
-      font-size: 11px;
-      padding: 3px 9px;
-      border-radius: 9999px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      font-weight: 700;
-    }
-
-    .tag-prof { background: rgba(255, 214, 10, 0.15); color: var(--ios-yellow); }
-    .tag-spanish { background: rgba(10, 132, 255, 0.15); color: var(--ios-blue); }
-    .tag-mercor { background: rgba(191, 90, 242, 0.15); color: var(--ios-purple); }
-    .tag-health { background: rgba(255, 159, 10, 0.15); color: var(--ios-orange); }
-    .tag-p2p { background: rgba(255, 55, 95, 0.15); color: var(--ios-pink); }
-    .tag-qtapp { background: rgba(100, 210, 255, 0.15); color: var(--ios-teal); }
 
     .card-version {
+      font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--ios-label-tertiary);
-      font-weight: 500;
+      color: var(--ink-3);
     }
 
     .card-hide-btn {
       background: transparent;
-      border: none;
-      color: var(--ios-label-tertiary);
-      padding: 2px 6px;
-      border-radius: 9999px;
-      cursor: pointer;
+      border: 1px solid transparent;
+      color: var(--ink-3);
+      font-family: var(--font-mono);
       font-size: 11px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.15s ease;
-      opacity: 0.5;
-    }
-
-    .hub-card:hover .card-hide-btn {
-      opacity: 0.9;
+      padding: 2px 7px;
+      cursor: pointer;
     }
 
     .card-hide-btn:hover {
-      opacity: 1 !important;
-      background: rgba(255, 69, 58, 0.15);
-      color: var(--ios-red);
+      border-color: var(--sig-2);
+      color: var(--sig-2);
     }
 
     .hub-title {
-      font-size: 17px;
+      font-size: 19px;
       font-weight: 700;
-      color: var(--ios-label);
-      margin-bottom: 6px;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 8px;
     }
 
     .hub-desc {
-      font-size: 12px;
-      color: var(--ios-label-secondary);
-      line-height: 1.45;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.5;
     }
 
     .card-footer {
-      margin-top: 16px;
-      padding-top: 10px;
-      border-top: 0.5px solid var(--ios-separator);
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      font-size: 12px;
-      font-weight: 600;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
-    .hub-card.prof .card-footer { color: var(--ios-yellow); }
-    .hub-card.spanish .card-footer { color: var(--ios-blue); }
-    .hub-card.mercor .card-footer { color: var(--ios-purple); }
-    .hub-card.health .card-footer { color: var(--ios-orange); }
-    .hub-card.p2p .card-footer { color: var(--ios-pink); }
-    .hub-card.qtapp .card-footer { color: var(--ios-teal); }
+    .hub-card.prof .card-footer    { color: var(--sig-5); }
+    .hub-card.spanish .card-footer { color: var(--sig-1); }
+    .hub-card.p2p .card-footer     { color: var(--sig-rose); }
+    .hub-card.mercor .card-footer  { color: var(--sig-3); }
+    .hub-card.health .card-footer  { color: var(--sig-2); }
+    .hub-card.qtapp .card-footer   { color: var(--sig-teal); }
 
-    /* FOOTER */
-    .system-status {
-      margin-top: 24px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--ios-label-tertiary);
-      font-weight: 500;
+    .hidden-restore-bar {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border: 1px solid var(--rule);
+      background: var(--paper-raised);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-2);
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
 
-    @media (max-width: 768px) {
-      .power-two-grid {
-        grid-template-columns: 1fr;
-      }
-      .hub-header h1 {
-        font-size: 26px;
-      }
+    .hidden-restore-bar.visible { display: flex; }
+
+    @media (max-width: 820px) {
+      .power-two-grid,
+      .pillars-grid-2,
+      .pillars-grid-4 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+  <script src="folio-theme.js?v=20261204"></script>
 
-  <!-- iOS DYNAMIC ISLAND FLOATING STATUS PILL -->
-  <div class="dynamic-island">
-    <div class="island-badge">
-      <span class="pulse-dot"></span>
-      HABAKUK OS // v29
-    </div>
-    <div class="island-divider"></div>
-    <div class="island-metric">Pareto Ratio: <strong>20% Vital Focus</strong></div>
-    <div class="island-divider"></div>
-    <div class="island-metric">Trial Countdown: <strong>22 Days (18 Dec)</strong></div>
-  </div>
-
-  <!-- MASTER LAUNCHPAD HEADER -->
-  <div class="hub-header">
-    <h1>Master Launchpad</h1>
-    <p>Strategic Operating System &bull; 2 Vital Levers (80% Life ROI) &bull; 4 Creative Sandboxes</p>
-    
-    <!-- iOS Segmented Control Bar -->
-    <div class="segmented-control">
-      <a href="#daily" class="seg-pill active">Core Levers HUD</a>
-      <a href="#sprint" class="seg-pill">LinkedIn Sprint (22d)</a>
-      <a href="#core_drivers" class="seg-pill">Core 20% Engines</a>
-      <a href="#sandboxes" class="seg-pill">Creative Sandboxes</a>
-      <a href="today.html" class="seg-pill accent">Today View &rarr;</a>
-    </div>
-  </div>
-
-  <!-- DAILY RHYTHM EXECUTION HUD (STREAMLINED CORE LEVERS) -->
-  <div id="daily-rhythm-container" style="width: 100%; max-width: 1100px;"></div>
-
-  <!-- LINKEDIN LEARNING ACCELERATOR WIDGET (PARETO "POWER TWO") -->
-  <div class="sprint-hero-widget" id="sprint">
-    <div class="sprint-hero-top">
-      <div>
-        <div class="sprint-tag-row">
-          <span class="sprint-tag-countdown">⏱️ 22 Days Left &bull; Ends 18 Dec</span>
-          <span class="sprint-tag-pareto">⚡ Pareto "Power Two" Priority</span>
+  <main class="folio-main">
+    <!-- SECTION 00 // MASTER LAUNCHPAD OVERVIEW -->
+    <section class="spread" id="overview">
+      <div class="spread-meta">
+        <div class="spread-meta-left">
+          <span class="spread-num">000</span>
+          <span>HABAKUK OS v29 &mdash; MASTER LAUNCHPAD</span>
         </div>
-        <div class="sprint-title">LinkedIn Learning Acceleration Sprint</div>
-        <p class="sprint-desc">
-          Zero-Waste Protocol: Master the <strong>vital 20%</strong> (~7.5h total // ~20 min/day) to unlock 80% of Solutions Architect capability before trial expiration.
-        </p>
+        <span>PARETO 20% VITAL FOCUS // TRIAL ENDS 18 DEC</span>
       </div>
-      <div>
-        <a href="./pvs/index.html#linkedin_sprint" class="sprint-action-btn">
-          Open Sprint Tracker &rarr;
+
+      <div class="hub-hero-row">
+        <div>
+          <h1 class="display-h1">Master Launchpad</h1>
+          <p class="editorial-lead">
+            Strategic Operating System uniting <strong>2 Vital Core Drivers</strong> (80% career &amp; relocation ROI) with <strong>4 De-Pressurized Creative Sandboxes</strong> &mdash; synced globally across the monorepo.
+          </p>
+        </div>
+
+        <nav class="hub-jump-bar" aria-label="Launchpad sections">
+          <a href="#daily" class="hub-jump-link">Daily HUD</a>
+          <a href="#sprint" class="hub-jump-link">LinkedIn Sprint</a>
+          <a href="#core_drivers" class="hub-jump-link">Core 20%</a>
+          <a href="#sandboxes" class="hub-jump-link">Sandboxes</a>
+          <a href="today.html" class="hub-jump-link accent">Today View &rarr;</a>
+        </nav>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-cell">
+          <div class="kpi-eyebrow">PVS Active Streak</div>
+          <div class="kpi-val">
+            <span id="hub-kpi-streak">19</span>
+            <span class="kpi-delta" id="hub-kpi-streak-pct">68%</span>
+          </div>
+          <div class="kpi-foot">Synced from <code>habakuk_os_streak_count</code></div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-eyebrow">Pareto Ratio</div>
+          <div class="kpi-val">
+            <span>20%</span>
+            <span class="kpi-delta">2 Levers</span>
+          </div>
+          <div class="kpi-foot">PVS (Solutions Arch) + Spanish (DNV)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-eyebrow">Sprint Countdown</div>
+          <div class="kpi-val">
+            <span>22d</span>
+            <span class="kpi-delta warn">18 Dec</span>
+          </div>
+          <div class="kpi-foot">Power Two (~7.5h) &bull; Cancel before renewal</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-eyebrow">Subsystems Live</div>
+          <div class="kpi-val">
+            <span>6</span>
+            <span class="kpi-delta">Folio OS</span>
+          </div>
+          <div class="kpi-foot">2 Core Engines + 4 Creative Sandboxes</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01 // DAILY RHYTHM EXECUTION HUD -->
+    <section class="spread" id="daily">
+      <div class="spread-meta">
+        <div class="spread-meta-left">
+          <span class="spread-num">001</span>
+          <span>TODAY&rsquo;S HIGH-LEVERAGE FOCUS // DAILY RHYTHM HUD</span>
+        </div>
+        <span>ZERO-GIT DAILY STATE // AUTO-RESETS AT MIDNIGHT</span>
+      </div>
+      <div id="daily-rhythm-container" style="width:100%;"></div>
+    </section>
+
+    <!-- SECTION 02 // LINKEDIN LEARNING ACCELERATION SPRINT -->
+    <section class="spread" id="sprint">
+      <div class="spread-meta">
+        <div class="spread-meta-left">
+          <span class="spread-num">002</span>
+          <span>LINKEDIN LEARNING ACCELERATION SPRINT // PARETO &ldquo;POWER TWO&rdquo;</span>
+        </div>
+        <span>22 DAYS LEFT &bull; TRIAL ENDS 18 DEC</span>
+      </div>
+
+      <div class="sprint-panel">
+        <div class="sprint-top">
+          <div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <span class="folio-tag violet">22 Days Left &bull; Ends 18 Dec</span>
+              <span class="folio-tag amber">Pareto &ldquo;Power Two&rdquo; Priority</span>
+            </div>
+            <h2 class="display-h2" style="margin-bottom:6px;">LinkedIn Learning Acceleration Sprint</h2>
+            <p class="editorial-lead" style="font-size:13.5px;">
+              Zero-Waste Protocol: Master the <strong>vital 20%</strong> (~7.5h total // ~20 min/day) to unlock 80% of Solutions Architect capability before trial expiration.
+            </p>
+          </div>
+          <a href="./pvs/index.html#linkedin_sprint" class="folio-btn">Open Sprint Tracker &rarr;</a>
+        </div>
+
+        <div class="power-two-grid">
+          <div class="power-card p1">
+            <div>
+              <div class="power-card-head">
+                <span style="color:var(--sig-5);font-weight:700;">Priority 1 // Active Lever</span>
+                <span style="color:var(--ink-3);">~5.4 Hours</span>
+              </div>
+              <div class="power-title">Track 02: Excel Power Query &amp; Relational Models</div>
+              <div class="power-sub">Automating CDE export ingests, unpivoting metadata tables, building star schemas &amp; DAX validation measures.</div>
+            </div>
+            <div class="power-vital-note">&#10003; 80% Daily Operational Leverage at Glider</div>
+          </div>
+
+          <div class="power-card p2">
+            <div>
+              <div class="power-card-head">
+                <span style="color:var(--sig-1);font-weight:700;">Priority 2 // Middleware Bridge</span>
+                <span style="color:var(--ink-3);">~2.5 Hours</span>
+              </div>
+              <div class="power-title">Track 03: Postman &amp; REST APIs (JSON / BCF)</div>
+              <div class="power-sub">HTTP methods, Bearer tokens/OAuth2 authentication, inspecting CDE &amp; BCF API topic JSON payloads.</div>
+            </div>
+            <div class="power-vital-note">&#10003; Defining Leap from DDM &rarr; Solutions Architect</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03 // TIER 1 CORE 20% DRIVERS -->
+    <section class="spread" id="core_drivers">
+      <div class="spread-meta">
+        <div class="spread-meta-left">
+          <span class="spread-num">003</span>
+          <span>TIER 1: CORE 20% DRIVERS // 80% CAREER &amp; MOBILITY OUTCOME</span>
+        </div>
+        <span>ACTIVE FOCUS LEVERS</span>
+      </div>
+
+      <div class="pillars-grid-2">
+        <a href="./pvs/index.html" class="hub-card prof" data-pillar="pvs">
+          <div>
+            <div class="card-meta">
+              <div class="card-meta-left">
+                <span class="folio-tag amber">Income Engine</span>
+                <span class="card-version">v29 Folio</span>
+              </div>
+              <button type="button" class="card-hide-btn" onclick="hidePillarCard('pvs', event)" title="Hide PVS" aria-label="Hide PVS">&times; Hide</button>
+            </div>
+            <div class="hub-title">Professional Vision System (PVS)</div>
+            <div class="hub-desc">
+              Glider DDM &rarr; ConTech Solutions Architect (&pound;85k&ndash;&pound;110k+). Automated CDE data pipelines (Power Query), Solibri IFC rule validation, REST API integration middleware, and CS 01&ndash;CS 08 STAR portfolio.
+            </div>
+          </div>
+          <div class="card-footer">
+            <span>Active Mandate &rarr;</span>
+            <span>Target: &pound;85k&ndash;&pound;110k+</span>
+          </div>
+        </a>
+
+        <a href="./spanish/index.html" class="hub-card spanish" data-pillar="spanish">
+          <div>
+            <div class="card-meta">
+              <div class="card-meta-left">
+                <span class="folio-tag violet">Relocation Engine</span>
+                <span class="card-version">2026 Core</span>
+              </div>
+              <button type="button" class="card-hide-btn" onclick="hidePillarCard('spanish', event)" title="Hide Spanish" aria-label="Hide Spanish">&times; Hide</button>
+            </div>
+            <div class="hub-title">Spanish Vision System (DNV)</div>
+            <div class="hub-desc">
+              Daily language consistency and high-frequency vocabulary input (1,000 words deck) backing the Spain Digital Nomad Visa (DNV) international mobility track &amp; Barcelona blueprint.
+            </div>
+          </div>
+          <div class="card-footer">
+            <span>Open Language Tracker &rarr;</span>
+            <span>20m Daily Standard</span>
+          </div>
         </a>
       </div>
-    </div>
+    </section>
 
-    <!-- The Power Two Cards Grid -->
-    <div class="power-two-grid">
-      <!-- Lever 1: Power Query -->
-      <div class="power-card" style="border-left: 3px solid var(--ios-yellow);">
-        <div>
-          <div class="power-card-header">
-            <span class="power-rank">Priority 1 // Active Lever</span>
-            <span class="power-duration">~5.0 Hours</span>
+    <!-- SECTION 04 // TIER 2 VENTURE & AUXILIARY SANDBOXES -->
+    <section class="spread" id="sandboxes">
+      <div class="spread-meta">
+        <div class="spread-meta-left">
+          <span class="spread-num">004</span>
+          <span>TIER 2: VENTURE &amp; AUXILIARY SANDBOXES // CREATIVE LABS (ZERO-GUILT)</span>
+        </div>
+        <span>SURPLUS CAPACITY &amp; EXPERIMENTS</span>
+      </div>
+
+      <div class="pillars-grid-4" id="pillarsGrid">
+        <a href="./p2p/index.html" class="hub-card p2p" data-pillar="p2p">
+          <div>
+            <div class="card-meta">
+              <div class="card-meta-left">
+                <span class="folio-tag rose">
+                  <img src="./p2p/assets/forkpin.svg?v=20261123b" alt="P2P" style="width:12px;height:12px;">
+                  Venture Lab
+                </span>
+                <span class="card-version">Live App</span>
+              </div>
+              <button type="button" class="card-hide-btn" onclick="hidePillarCard('p2p', event)" title="Hide P2P" aria-label="Hide P2P">&times; Hide</button>
+            </div>
+            <div class="hub-title">PIN2PLATE (P2P OS)</div>
+            <div class="hub-desc">
+              D2C recipe pin extraction &amp; 1-click UK supermarket cart injection (Tesco, Sainsbury&rsquo;s, Asda). De-pressurized builder sandbox for vibe coding and product design.
+            </div>
           </div>
-          <div class="power-course-name">Track 02: Excel Power Query &amp; Relational Models</div>
-          <div class="power-course-sub">Automating CDE export ingests, unpivoting metadata tables, building star schemas &amp; DAX validation measures.</div>
-        </div>
-        <div class="power-badge-vital">✓ 80% Daily Operational Leverage at Glider</div>
-      </div>
-
-      <!-- Lever 2: Postman & APIs -->
-      <div class="power-card" style="border-left: 3px solid var(--ios-blue);">
-        <div>
-          <div class="power-card-header">
-            <span class="power-rank">Priority 2 // Middleware Bridge</span>
-            <span class="power-duration">~2.5 Hours</span>
+          <div class="card-footer">
+            <span>Open Venture Lab &rarr;</span>
+            <span>Vercel Ready</span>
           </div>
-          <div class="power-course-name">Track 03: Postman &amp; REST APIs (JSON / BCF)</div>
-          <div class="power-course-sub">HTTP methods, Bearer tokens/OAuth2 authentication, inspecting CDE &amp; BCF API topic JSON payloads.</div>
-        </div>
-        <div class="power-badge-vital">✓ Defining Leap from DDM &rarr; Solutions Architect</div>
-      </div>
-    </div>
-  </div>
+        </a>
 
-  <!-- =========================================================================
-       TIER 1: CORE 20% DRIVERS (HIGH-LEVERAGE CAREER & MOBILITY ENGINES)
-       ========================================================================= -->
-  <div class="tier-heading-wrapper" id="core_drivers">
-    <div class="tier-heading vital">
-      <span class="dot"></span>
-      <span>TIER 1: CORE 20% DRIVERS // 80% CAREER &amp; MOBILITY OUTCOME</span>
-    </div>
-    <span style="font-size: 11px; color: var(--ios-yellow); font-weight: 600;">ACTIVE FOCUS LEVERS</span>
-  </div>
-
-  <div class="grid">
-    <!-- 1. PROFESSIONAL -->
-    <a href="./pvs/index.html" class="hub-card prof" data-pillar="pvs">
-      <div>
-        <div class="card-meta">
-          <div class="card-meta-left">
-            <span class="card-tag tag-prof">Income Engine</span>
-            <span class="card-version">v28 Active</span>
+        <a href="./mercor/index.html" class="hub-card mercor" data-pillar="mercor">
+          <div>
+            <div class="card-meta">
+              <div class="card-meta-left">
+                <span class="folio-tag magenta">Surplus Capital</span>
+                <span class="card-version">$70&ndash;$120/hr</span>
+              </div>
+              <button type="button" class="card-hide-btn" onclick="hidePillarCard('mercor', event)" title="Hide Mercor" aria-label="Hide Mercor">&times; Hide</button>
+            </div>
+            <div class="hub-title">Mercor &amp; Micro1 AI Contracting</div>
+            <div class="hub-desc">
+              Dual-channel AI talent network, direct Mercor AWS sync engine, vetted CAD/AEC evaluation roles, and tailored pitch generator for surplus capacity monetization.
+            </div>
           </div>
-          <button class="card-hide-btn" onclick="hidePillarCard('pvs', event)" title="Hide PVS" aria-label="Hide PVS">
-            &times; Hide
-          </button>
-        </div>
-        <div class="hub-title">Professional Vision System (PVS)</div>
-        <div class="hub-desc">
-          Glider DDM &rarr; ConTech Solutions Architect (£85k–£110k+). Automated CDE data pipelines (Power Query), Solibri IFC rule validation, and REST API integration middleware.
-        </div>
-      </div>
-      <div class="card-footer">
-        <span>Active Mandate &rarr;</span>
-        <span style="font-size: 11px; opacity: 0.8;">Target: £85k–£110k+</span>
-      </div>
-    </a>
-
-    <!-- 2. SPANISH -->
-    <a href="./spanish/index.html" class="hub-card spanish" data-pillar="spanish">
-      <div>
-        <div class="card-meta">
-          <div class="card-meta-left">
-            <span class="card-tag tag-spanish">Relocation Engine</span>
-            <span class="card-version">2026 Core</span>
+          <div class="card-footer">
+            <span>Open Roles Hub &rarr;</span>
+            <span>34 Matching Roles</span>
           </div>
-          <button class="card-hide-btn" onclick="hidePillarCard('spanish', event)" title="Hide Spanish" aria-label="Hide Spanish">
-            &times; Hide
-          </button>
-        </div>
-        <div class="hub-title">Spanish Vision System (DNV)</div>
-        <div class="hub-desc">
-          Daily language consistency and high-frequency vocabulary input (1,000 words deck) backing the Spain Digital Nomad Visa (DNV) international mobility track.
-        </div>
-      </div>
-      <div class="card-footer">
-        <span>Open Language Tracker &rarr;</span>
-        <span style="font-size: 11px; opacity: 0.8;">20m Daily Standard</span>
-      </div>
-    </a>
-  </div>
+        </a>
 
-  <!-- =========================================================================
-       TIER 2: VENTURE & AUXILIARY SANDBOXES (CREATIVE LABS // DE-PRESSURIZED)
-       ========================================================================= -->
-  <div class="tier-heading-wrapper" id="sandboxes">
-    <div class="tier-heading sandboxes">
-      <span class="dot"></span>
-      <span>TIER 2: VENTURE &amp; AUXILIARY SANDBOXES // CREATIVE LABS (ZERO-GUILT)</span>
-    </div>
-    <span style="font-size: 11px; color: var(--ios-label-secondary);">SURPLUS CAPACITY &amp; EXPERIMENTS</span>
-  </div>
-
-  <div class="grid" id="pillarsGrid">
-    <!-- 3. PIN2PLATE (P2P OS) -->
-    <a href="./p2p/index.html" class="hub-card p2p" data-pillar="p2p">
-      <div>
-        <div class="card-meta">
-          <div class="card-meta-left">
-            <span class="card-tag tag-p2p" style="display: inline-flex; align-items: center; gap: 5px;">
-              <img src="./p2p/assets/forkpin.svg?v=20261123b" alt="P2P" style="width: 12px; height: 12px;">
-              Venture Lab
-            </span>
-            <span class="card-version">Live App</span>
+        <a href="./health/index.html" class="hub-card health" data-pillar="health">
+          <div>
+            <div class="card-meta">
+              <div class="card-meta-left">
+                <span class="folio-tag vermilion">Physical Baseline</span>
+                <span class="card-version">16:8 Fasting</span>
+              </div>
+              <button type="button" class="card-hide-btn" onclick="hidePillarCard('health', event)" title="Hide Health" aria-label="Hide Health">&times; Hide</button>
+            </div>
+            <div class="hub-title">Health &amp; Daily Rhythm</div>
+            <div class="hub-desc">
+              Goal: 92 kg &rarr; 82 kg (&minus;10 kg). 16:8 daily fasting, morning weight tracking, simple home workouts, and 7,000 steps for lasting energy and health.
+            </div>
           </div>
-          <button class="card-hide-btn" onclick="hidePillarCard('p2p', event)" title="Hide P2P" aria-label="Hide P2P">
-            &times; Hide
-          </button>
-        </div>
-        <div class="hub-title">PIN2PLATE (P2P OS)</div>
-        <div class="hub-desc">
-          D2C recipe pin extraction &amp; 1-click UK supermarket cart injection (Tesco, Sainsbury's, Asda). De-pressurized builder sandbox for vibe coding and product design.
-        </div>
-      </div>
-      <div class="card-footer">
-        <span>Open Venture Lab &rarr;</span>
-        <span style="font-size: 11px; opacity: 0.8;">Vercel Ready</span>
-      </div>
-    </a>
-
-    <!-- 4. MERCOR & MICRO1 -->
-    <a href="./mercor/index.html" class="hub-card mercor" data-pillar="mercor">
-      <div>
-        <div class="card-meta">
-          <div class="card-meta-left">
-            <span class="card-tag tag-mercor">Surplus Capital</span>
-            <span class="card-version">$70–$120/hr</span>
+          <div class="card-footer">
+            <span>Open Health Dashboard &rarr;</span>
+            <span>&minus;10kg Target</span>
           </div>
-          <button class="card-hide-btn" onclick="hidePillarCard('mercor', event)" title="Hide Mercor" aria-label="Hide Mercor">
-            &times; Hide
-          </button>
-        </div>
-        <div class="hub-title">Mercor &amp; Micro1 AI Contracting</div>
-        <div class="hub-desc">
-          Dual-channel AI talent network, direct Mercor AWS sync engine, vetted CAD/AEC evaluation roles, and tailored pitch generator for surplus capacity monetization.
-        </div>
-      </div>
-      <div class="card-footer">
-        <span>Open Roles Hub &rarr;</span>
-        <span style="font-size: 11px; opacity: 0.8;">34 Matching Roles</span>
-      </div>
-    </a>
+        </a>
 
-    <!-- 5. HEALTH -->
-    <a href="./health/index.html" class="hub-card health" data-pillar="health">
-      <div>
-        <div class="card-meta">
-          <div class="card-meta-left">
-            <span class="card-tag tag-health">Physical Baseline</span>
-            <span class="card-version">16:8 Fasting</span>
+        <a href="https://quiet-time-guide.vercel.app" target="_blank" class="hub-card qtapp" data-pillar="qtapp">
+          <div>
+            <div class="card-meta">
+              <div class="card-meta-left">
+                <span class="folio-tag teal">Spiritual Foundation</span>
+                <span class="card-version">Live Vercel</span>
+              </div>
+            </div>
+            <div class="hub-title">Quiet Time &amp; Revelation Journal</div>
+            <div class="hub-desc">
+              Serene, distraction-free scripture study application based on Bishop Dag Heward-Mills&rsquo; teachings. 13 Analytical Questions, Six W&rsquo;s topical study, and 7 Steps rhythm.
+            </div>
           </div>
-          <button class="card-hide-btn" onclick="hidePillarCard('health', event)" title="Hide Health" aria-label="Hide Health">
-            &times; Hide
-          </button>
-        </div>
-        <div class="hub-title">Health &amp; Daily Rhythm</div>
-        <div class="hub-desc">
-          Goal: 92 kg &rarr; 82 kg (-10 kg). 16:8 daily fasting, morning weight tracking, simple home workouts, and 7,000 steps for lasting energy and health.
-        </div>
-      </div>
-      <div class="card-footer">
-        <span>Open Health Dashboard &rarr;</span>
-        <span style="font-size: 11px; opacity: 0.8;">-10kg Target</span>
-      </div>
-    </a>
-
-    <!-- 6. SCRIPTURE APP (QTAPP) -->
-    <a href="https://quiet-time-guide.vercel.app" target="_blank" class="hub-card qtapp" data-pillar="qtapp">
-      <div>
-        <div class="card-meta">
-          <div class="card-meta-left">
-            <span class="card-tag tag-qtapp">Spiritual Foundation</span>
-            <span class="card-version">Live Vercel</span>
+          <div class="card-footer">
+            <span>Open Live App &#8599;</span>
+            <span>Vercel Live</span>
           </div>
-        </div>
-        <div class="hub-title">Quiet Time &amp; Revelation Journal</div>
-        <div class="hub-desc">
-          Serene, distraction-free scripture study application based on Bishop Dag Heward-Mills' teachings. 13 Analytical Questions, Six W's topical study, and 7 Steps rhythm.
-        </div>
+        </a>
       </div>
-      <div class="card-footer">
-        <span>Open Live App ↗</span>
-        <span style="font-size: 11px; opacity: 0.8;">Impeccable Design</span>
-      </div>
-    </a>
-  </div>
 
-  <div class="system-status">
-     HABAKUK OS // iOS VIBRANT GLASS ENGINE &bull; 2 VITAL ACTIVE LEVERS &bull; ZERO-GIT STATE
-  </div>
+      <div class="hidden-restore-bar" id="hiddenRestoreBar">
+        <span id="hiddenRestoreText">Some pillars are hidden.</span>
+        <button type="button" class="folio-mini-btn" onclick="showAllPillars()">Restore all pillars</button>
+      </div>
+    </section>
+
+    <footer class="folio-footer">
+      <span>HABAKUK OS v29 // FOLIO EDITION &bull; 2 VITAL ACTIVE LEVERS &bull; ZERO-GIT STATE</span>
+      <span>PRESS [T] TO SWITCH GLOBAL THEME ACROSS ALL MONOREPO PAGES</span>
+    </footer>
+  </main>
 
   <script src="daily-rhythm.js?v=20261126_ios"></script>
   <script>
@@ -804,20 +571,26 @@
     }
 
     function saveHiddenPillars(arr) {
-      try {
-        localStorage.setItem('pvs_hidden_pillars', JSON.stringify(arr));
-      } catch (e) {}
+      try { localStorage.setItem('pvs_hidden_pillars', JSON.stringify(arr)); } catch (e) {}
     }
 
     function applyPillarVisibility() {
       const hidden = getHiddenPillars();
-      Object.keys(PILLARS_MAP).forEach(id => {
+      Object.keys(PILLARS_MAP).forEach((id) => {
         const isHidden = hidden.includes(id);
         const card = document.querySelector(`.hub-card[data-pillar="${id}"]`);
-        if (card) {
-          card.classList.toggle('pillar-hidden', isHidden);
-        }
+        if (card) card.classList.toggle('pillar-hidden', isHidden);
       });
+      const restoreBar = document.getElementById('hiddenRestoreBar');
+      const restoreTxt = document.getElementById('hiddenRestoreText');
+      if (restoreBar && restoreTxt) {
+        if (hidden.length > 0) {
+          restoreBar.classList.add('visible');
+          restoreTxt.textContent = 'Hidden pillars: ' + hidden.map((h) => PILLARS_MAP[h] || h).join(', ');
+        } else {
+          restoreBar.classList.remove('visible');
+        }
+      }
     }
 
     function hidePillarCard(id, event) {
@@ -825,7 +598,7 @@
         event.preventDefault();
         event.stopPropagation();
       }
-      let hidden = getHiddenPillars();
+      const hidden = getHiddenPillars();
       if (!hidden.includes(id)) {
         hidden.push(id);
         saveHiddenPillars(hidden);
@@ -838,12 +611,23 @@
       applyPillarVisibility();
     }
 
-    // Apply visibility immediately
-    applyPillarVisibility();
+    function hydrateLiveKpis() {
+      try {
+        const streak = parseInt(localStorage.getItem('habakuk_os_streak_count'), 10);
+        if (!Number.isNaN(streak)) {
+          const el = document.getElementById('hub-kpi-streak');
+          const pct = document.getElementById('hub-kpi-streak-pct');
+          if (el) el.textContent = String(streak);
+          if (pct) pct.textContent = Math.round((streak / 28) * 100) + '%';
+        }
+      } catch (e) {}
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
-      DailyRhythm.init('daily-rhythm-container');
+      if (window.FolioOS) window.FolioOS.init({ appId: 'hub', pageCode: '000', label: 'Master Launchpad', rootPrefix: './' });
+      if (window.DailyRhythm) window.DailyRhythm.init('daily-rhythm-container');
       applyPillarVisibility();
+      hydrateLiveKpis();
     });
   </script>
 </body>

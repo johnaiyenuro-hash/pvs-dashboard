@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="dark" data-theme="night" data-density="editorial">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -109,8 +109,10 @@
       cursor: pointer;
     }
   </style>
+  <link rel="stylesheet" href="../folio-theme.css?v=20261204">
 </head>
-<body class="bg-p2p-slate-950 text-slate-100 font-sans min-h-screen antialiased flex flex-col items-center">
+<body class="folio-app folio-tw folio-p2p bg-p2p-slate-950 text-slate-100 font-sans min-h-screen antialiased flex flex-col items-center">
+  <script src="../folio-theme.js?v=20261204"></script>
 
   <!-- Top Navigation Bar -->
   <header class="w-full border-b border-slate-800 bg-p2p-slate-900/90 backdrop-blur-md sticky top-0 z-50">
@@ -1077,6 +1079,7 @@
       });
 
       updateSimulator();
+      if (window.FolioOS) window.FolioOS.init({ appId: 'p2p', pageCode: '020', label: 'Pin2Plate OS', rootPrefix: '../' });
     })();
   </script>
 </body>

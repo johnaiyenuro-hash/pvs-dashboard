@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="dark" data-theme="night" data-density="editorial">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -96,9 +96,11 @@
     body, p { font-size: 0.875rem; }
   </style>
   <script src="./live-roles.js"></script>
+  <link rel="stylesheet" href="../folio-theme.css?v=20261204">
 </head>
 
-<body class="bg-brand-slate-950 text-slate-100 font-sans antialiased min-h-screen selection:bg-brand-cyan selection:text-black">
+<body class="folio-app folio-tw folio-mercor bg-brand-slate-950 text-slate-100 font-sans antialiased min-h-screen selection:bg-brand-cyan selection:text-black">
+  <script src="../folio-theme.js?v=20261204"></script>
   <div class="bg-grid-pattern min-h-screen relative pb-20">
 
     <!-- Top System Telemetry Bar -->
@@ -1949,6 +1951,7 @@
       renderAppliedRolesCard();
       loadMicro1State();
       setInterval(updateDropClock, 30000);
+      if (window.FolioOS) window.FolioOS.init({ appId: 'mercor', pageCode: '030', label: 'Mercor & Micro1', rootPrefix: '../' });
     };
   </script>
 </body>

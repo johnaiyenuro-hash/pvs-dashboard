@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="night" data-density="editorial">
 <head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Professional Vision System &ndash; Spanish Fluency</title>
 	<style type="text/css">@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap');
@@ -445,8 +445,11 @@
     transform: rotate(180deg);
   }
 	</style>
+	<link rel="stylesheet" href="../folio-theme.css?v=20261204">
 </head>
-<body>
+<body class="folio-app folio-spanish">
+<script src="../folio-theme.js?v=20261204"></script>
+<div class="folio-app-wrap">
 <div class="header">
 <div class="header-left">
 <h1>Spanish Vision System</h1>
@@ -1915,5 +1918,6 @@
   initCollapsibleCards();
   handleHashOpen();
   window.addEventListener('hashchange', handleHashOpen);
-</script></body>
+  if (window.FolioOS) window.FolioOS.init({ appId: 'spanish', pageCode: '010', label: 'Spanish & DNV', rootPrefix: '../' });
+</script></div></body>
 </html>

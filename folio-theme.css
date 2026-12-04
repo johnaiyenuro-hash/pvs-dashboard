@@ -1,0 +1,1274 @@
+/* ==========================================================================
+   HABAKUK OS // SHARED FOLIO SWISS-EDITORIAL DESIGN SYSTEM
+   Default Preset: Night Edition (Dark) + 6 Live Switchable Themes
+   Zero Drop Shadows · Crisp 1px Hairline Rules · Geist & Geist Mono
+   Shared across: Launchpad, Today, PVS, Spanish, P2P, Mercor, Health
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap');
+
+:root,
+[data-theme="night"] {
+  --paper: #121318;
+  --paper-raised: #1a1c24;
+  --paper-inset: #15171f;
+  --paper-hover: #212430;
+  --ink: #eceaf2;
+  --ink-2: #b4b0c2;
+  --ink-3: #837f92;
+  --rule: #2d2f3c;
+  --rule-strong: #4a4d60;
+  --band: #f2b84b;
+  --band-ink: #121318;
+  --band-muted: rgba(18, 19, 24, 0.62);
+  --band-pill-bg: rgba(18, 19, 24, 0.14);
+  --sig-1: #937eff; /* Primary violet */
+  --sig-2: #f06d4e; /* Vermilion alert/delta */
+  --sig-3: #d96ae8; /* Magenta secondary */
+  --sig-4: #4ee2a8; /* Emerald done/positive */
+  --sig-5: #f2b84b; /* Amber primary highlight */
+  --sig-rose: #fb7185;
+  --sig-teal: #5eead4;
+  --hatch-ink: rgba(236, 234, 242, 0.28);
+
+  /* Shared Legacy Token Contract (PVS, Spanish, Health, Daily Rhythm) */
+  --bg: var(--paper);
+  --surface: var(--paper-raised);
+  --surface2: var(--paper-inset);
+  --surface-card: var(--paper-raised);
+  --border: var(--rule);
+  --border-subtle: var(--rule);
+  --accent: var(--band);
+  --accent2: var(--sig-4);
+  --accent3: var(--sig-2);
+  --accent4: var(--sig-1);
+  --accent5: var(--sig-3);
+  --text: var(--ink);
+  --muted: var(--ink-2);
+  --muted-subtle: var(--ink-3);
+  --done: rgba(78, 226, 168, 0.14);
+  --done-text: var(--sig-4);
+
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --container-max: 1400px;
+  --spread-pad-y: 44px;
+  --spread-pad-x: 32px;
+}
+
+[data-theme="habakuk"] {
+  --paper: #0d0f14;
+  --paper-raised: #13161e;
+  --paper-inset: #1a1e2a;
+  --paper-hover: #202534;
+  --ink: #e8eaf0;
+  --ink-2: #9ba8bd;
+  --ink-3: #6c7890;
+  --rule: #252a38;
+  --rule-strong: #3f475e;
+  --band: #e8ff4a;
+  --band-ink: #0d0f14;
+  --band-muted: rgba(13, 15, 20, 0.65);
+  --band-pill-bg: rgba(13, 15, 20, 0.14);
+  --sig-1: #4a9fff;
+  --sig-2: #ff6b4a;
+  --sig-3: #c084fc;
+  --sig-4: #4affb4;
+  --sig-5: #e8ff4a;
+  --sig-rose: #fb7185;
+  --sig-teal: #5eead4;
+  --hatch-ink: rgba(232, 234, 240, 0.28);
+}
+
+[data-theme="lavender"] {
+  --paper: #e8e6ef;
+  --paper-raised: #f4f3f8;
+  --paper-inset: #dfdde8;
+  --paper-hover: #eae8f2;
+  --ink: #121116;
+  --ink-2: #4a4752;
+  --ink-3: #656170;
+  --rule: #b8b4c4;
+  --rule-strong: #7b768a;
+  --band: #6c50f6;
+  --band-ink: #ffffff;
+  --band-muted: rgba(255, 255, 255, 0.72);
+  --band-pill-bg: rgba(255, 255, 255, 0.18);
+  --sig-1: #6c50f6;
+  --sig-2: #d94126;
+  --sig-3: #a837c0;
+  --sig-4: #0e825a;
+  --sig-5: #5a3ee0;
+  --sig-rose: #d9264e;
+  --sig-teal: #0f766e;
+  --hatch-ink: rgba(18, 17, 22, 0.25);
+}
+
+[data-theme="newsprint"] {
+  --paper: #f0eadb;
+  --paper-raised: #f8f4ea;
+  --paper-inset: #e5decc;
+  --paper-hover: #ece5d5;
+  --ink: #141210;
+  --ink-2: #4b463d;
+  --ink-3: #6e675b;
+  --rule: #c2b9a5;
+  --rule-strong: #7d7463;
+  --band: #141210;
+  --band-ink: #f8f4ea;
+  --band-muted: rgba(248, 244, 234, 0.7);
+  --band-pill-bg: rgba(248, 244, 234, 0.16);
+  --sig-1: #2c4f8c;
+  --sig-2: #b23a1e;
+  --sig-3: #7a4c9e;
+  --sig-4: #1e6b52;
+  --sig-5: #2c4f8c;
+  --sig-rose: #b23a1e;
+  --sig-teal: #1e6b52;
+  --hatch-ink: rgba(20, 18, 16, 0.26);
+}
+
+[data-theme="swiss"] {
+  --paper: #f5f3ef;
+  --paper-raised: #ffffff;
+  --paper-inset: #eae6de;
+  --paper-hover: #f0ede6;
+  --ink: #111111;
+  --ink-2: #464646;
+  --ink-3: #6d6d6d;
+  --rule: #c8c4bc;
+  --rule-strong: #555555;
+  --band: #d9261c;
+  --band-ink: #ffffff;
+  --band-muted: rgba(255, 255, 255, 0.78);
+  --band-pill-bg: rgba(255, 255, 255, 0.2);
+  --sig-1: #1e4fa3;
+  --sig-2: #d9261c;
+  --sig-3: #111111;
+  --sig-4: #0e7a56;
+  --sig-5: #d9261c;
+  --sig-rose: #d9261c;
+  --sig-teal: #0e7a56;
+  --hatch-ink: rgba(17, 17, 17, 0.24);
+}
+
+[data-theme="gazette"] {
+  --paper: #ffffff;
+  --paper-raised: #f6f6f6;
+  --paper-inset: #ededed;
+  --paper-hover: #f0f0f0;
+  --ink: #0a0a0a;
+  --ink-2: #444444;
+  --ink-3: #6b6b6b;
+  --rule: #cccccc;
+  --rule-strong: #444444;
+  --band: #0a0a0a;
+  --band-ink: #ffffff;
+  --band-muted: rgba(255, 255, 255, 0.72);
+  --band-pill-bg: rgba(255, 255, 255, 0.18);
+  --sig-1: #1a1a1a;
+  --sig-2: #555555;
+  --sig-3: #333333;
+  --sig-4: #0a0a0a;
+  --sig-5: #0a0a0a;
+  --sig-rose: #222222;
+  --sig-teal: #333333;
+  --hatch-ink: rgba(10, 10, 10, 0.28);
+}
+
+[data-density="compact"] {
+  --spread-pad-y: 28px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 64px;
+}
+
+/* ==========================================================================
+   STICKY FOLIO TOP MASTHEAD BAR (GLOBAL ACROSS MONOREPO)
+   ========================================================================== */
+.folio-bar {
+  position: sticky;
+  top: 0;
+  z-index: 95;
+  width: 100%;
+  background: var(--band);
+  color: var(--band-ink);
+  border-bottom: 1px solid var(--rule-strong);
+  font-family: var(--font-sans);
+}
+
+.folio-bar-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--spread-pad-x);
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.folio-loc {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--band-ink);
+}
+
+.folio-loc-page {
+  opacity: 0.72;
+}
+
+.folio-pillar-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.folio-pillar-nav::-webkit-scrollbar { display: none; }
+
+.folio-nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  text-decoration: none;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--band-ink);
+  opacity: 0.78;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.folio-nav-link:hover {
+  opacity: 1;
+  background: var(--band-pill-bg);
+}
+
+.folio-nav-link.active {
+  opacity: 1;
+  background: var(--band-ink);
+  color: var(--band);
+}
+
+.folio-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.folio-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: var(--band-ink);
+  border: 1px solid color-mix(in srgb, var(--band-ink) 42%, transparent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.folio-ctrl-btn:hover {
+  background: var(--band-pill-bg);
+}
+
+.folio-progress-track {
+  height: 2px;
+  width: 100%;
+  background: color-mix(in srgb, var(--band-ink) 18%, transparent);
+}
+
+.folio-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--band-ink);
+  transition: width 0.08s linear;
+}
+
+/* ==========================================================================
+   SLIDE-OVER CONTROL PANEL DRAWER
+   ========================================================================== */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 120;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.control-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(380px, 92vw);
+  background: var(--paper-raised);
+  color: var(--ink);
+  border-left: 1px solid var(--rule-strong);
+  z-index: 130;
+  transform: translateX(100%);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+}
+
+.control-drawer.open { transform: translateX(0); }
+
+.drawer-head {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drawer-head h3 {
+  font-family: var(--font-mono) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink) !important;
+  margin: 0;
+}
+
+.drawer-close {
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.drawer-close:hover { border-color: var(--ink); }
+
+.drawer-body {
+  padding: 20px 22px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.drawer-group { margin-bottom: 24px; }
+
+.drawer-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.theme-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-sans);
+  transition: border-color 0.15s ease;
+}
+
+.theme-opt:hover { border-color: var(--rule-strong); }
+
+.theme-opt.active {
+  border-color: var(--sig-5);
+  outline: 1px solid var(--sig-5);
+}
+
+.theme-opt-name {
+  font-size: 13px;
+  font-weight: 600;
+  display: block;
+  color: var(--ink);
+}
+
+.theme-opt-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.swatch-strip {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.swatch-chip {
+  width: 14px;
+  height: 22px;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+.seg-bar {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.seg-btn {
+  background: transparent;
+  color: var(--ink-2);
+  border: none;
+  border-right: 1px solid var(--rule);
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.seg-btn:last-child { border-right: none; }
+.seg-btn:hover { background: var(--paper-hover); color: var(--ink); }
+.seg-btn.active { background: var(--ink); color: var(--paper); }
+
+.kbd-list {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-2);
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.kbd-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.control-drawer kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.drawer-foot {
+  padding: 14px 22px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.folio-mini-btn {
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.folio-mini-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.drawer-pillar-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.drawer-pillar-link {
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drawer-pillar-link:hover,
+.drawer-pillar-link.active {
+  border-color: var(--sig-5);
+  color: var(--sig-5);
+}
+
+/* ==========================================================================
+   FOLIO EDITORIAL PRIMITIVES (LAUNCHPAD, TODAY, SHARED SPREADS)
+   ========================================================================== */
+.folio-main {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--spread-pad-x) 72px;
+  width: 100%;
+}
+
+.spread {
+  padding: var(--spread-pad-y) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.spread:last-of-type { border-bottom: none; }
+
+.spread-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+}
+
+.spread-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.spread-num {
+  color: var(--sig-5);
+  font-weight: 700;
+}
+
+.display-h1 {
+  font-size: clamp(36px, 4.4vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.display-h2 {
+  font-size: clamp(24px, 2.6vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.editorial-lead {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 66ch;
+}
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-top: 28px;
+}
+
+.kpi-cell {
+  padding: 20px 24px;
+  border-right: 1px solid var(--rule);
+}
+
+.kpi-cell:first-child { padding-left: 0; }
+.kpi-cell:last-child { border-right: none; padding-right: 0; }
+
+.kpi-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  margin-bottom: 8px;
+}
+
+.kpi-val {
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.kpi-delta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sig-4);
+}
+
+.kpi-delta.warn { color: var(--sig-5); }
+
+.kpi-foot {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  margin-top: 8px;
+}
+
+.folio-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  color: var(--ink-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.folio-tag.hl { border-color: var(--sig-4); color: var(--sig-4); background: color-mix(in srgb, var(--sig-4) 10%, transparent); }
+.folio-tag.amber { border-color: var(--sig-5); color: var(--sig-5); background: color-mix(in srgb, var(--sig-5) 10%, transparent); }
+.folio-tag.violet { border-color: var(--sig-1); color: var(--sig-1); background: color-mix(in srgb, var(--sig-1) 10%, transparent); }
+.folio-tag.rose { border-color: var(--sig-rose); color: var(--sig-rose); background: color-mix(in srgb, var(--sig-rose) 10%, transparent); }
+.folio-tag.vermilion { border-color: var(--sig-2); color: var(--sig-2); background: color-mix(in srgb, var(--sig-2) 10%, transparent); }
+.folio-tag.magenta { border-color: var(--sig-3); color: var(--sig-3); background: color-mix(in srgb, var(--sig-3) 10%, transparent); }
+.folio-tag.teal { border-color: var(--sig-teal); color: var(--sig-teal); background: color-mix(in srgb, var(--sig-teal) 10%, transparent); }
+
+.folio-btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 7px 13px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.folio-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.folio-footer {
+  border-top: 1px solid var(--rule-strong);
+  padding: 24px 0 8px;
+  margin-top: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+/* ==========================================================================
+   DAILY RHYTHM HUD — GLOBAL FOLIO EDITORIAL OVERRIDES
+   ========================================================================== */
+#daily-rhythm-container .rhythm-wrapper {
+  max-width: 100% !important;
+  margin-bottom: 0 !important;
+  background: var(--paper-raised) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 24px !important;
+}
+
+#daily-rhythm-container .rhythm-badge {
+  font-family: var(--font-mono) !important;
+  border-radius: 0 !important;
+  background: color-mix(in srgb, var(--sig-5) 14%, transparent) !important;
+  color: var(--sig-5) !important;
+  border: 1px solid var(--sig-5) !important;
+  font-size: 10px !important;
+  padding: 3px 9px !important;
+}
+
+#daily-rhythm-container .rhythm-title {
+  font-family: var(--font-sans) !important;
+  color: var(--ink) !important;
+  font-size: 24px !important;
+  letter-spacing: -0.025em !important;
+}
+
+#daily-rhythm-container .rhythm-subtitle {
+  font-family: var(--font-mono) !important;
+  color: var(--ink-3) !important;
+  font-size: 11px !important;
+}
+
+#daily-rhythm-container .date-pill,
+#daily-rhythm-container .score-pill,
+#daily-rhythm-container .rhythm-reset-btn,
+#daily-rhythm-container .rule-tag,
+#daily-rhythm-container .lever-pillar-badge {
+  font-family: var(--font-mono) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#daily-rhythm-container .date-pill {
+  background: var(--paper) !important;
+  border: 1px solid var(--rule) !important;
+  color: var(--ink-2) !important;
+}
+
+#daily-rhythm-container .score-pill {
+  background: color-mix(in srgb, var(--sig-4) 12%, transparent) !important;
+  border: 1px solid var(--sig-4) !important;
+  color: var(--sig-4) !important;
+}
+
+#daily-rhythm-container .score-pill.perfect {
+  background: var(--sig-4) !important;
+  color: var(--paper) !important;
+}
+
+#daily-rhythm-container .rhythm-reset-btn {
+  background: var(--paper) !important;
+  border: 1px solid var(--rule-strong) !important;
+  color: var(--ink-2) !important;
+}
+
+#daily-rhythm-container .rhythm-reset-btn:hover {
+  color: var(--sig-2) !important;
+  border-color: var(--sig-2) !important;
+}
+
+#daily-rhythm-container .rhythm-progress-track {
+  height: 6px !important;
+  background: var(--paper-inset) !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: 0 !important;
+}
+
+#daily-rhythm-container .rhythm-progress-fill { border-radius: 0 !important; }
+#daily-rhythm-container .section-heading { font-family: var(--font-mono) !important; color: var(--ink-3) !important; }
+#daily-rhythm-container .dot-indicator { border-radius: 0 !important; box-shadow: none !important; background: var(--sig-5) !important; }
+#daily-rhythm-container .rule-tag { background: var(--paper) !important; border: 1px solid var(--rule) !important; color: var(--ink-3) !important; }
+
+#daily-rhythm-container .lever-card {
+  background: var(--paper) !important;
+  backdrop-filter: none !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#daily-rhythm-container .lever-card:hover {
+  transform: none !important;
+  border-color: var(--rule-strong) !important;
+  box-shadow: none !important;
+}
+
+#daily-rhythm-container .lever-card.pvs-card { border-left: 3px solid var(--sig-5) !important; }
+#daily-rhythm-container .lever-card.spanish-card { border-left: 3px solid var(--sig-1) !important; }
+#daily-rhythm-container .lever-card.completed { background: var(--paper-inset) !important; border-color: var(--sig-4) !important; }
+
+#daily-rhythm-container .tag-prof { background: color-mix(in srgb, var(--sig-5) 14%, transparent) !important; color: var(--sig-5) !important; border: 1px solid var(--sig-5) !important; }
+#daily-rhythm-container .tag-spanish { background: color-mix(in srgb, var(--sig-1) 14%, transparent) !important; color: var(--sig-1) !important; border: 1px solid var(--sig-1) !important; }
+
+#daily-rhythm-container .lever-title-link { font-family: var(--font-sans) !important; color: var(--ink) !important; }
+#daily-rhythm-container .lever-desc,
+#daily-rhythm-container .lever-tag,
+#daily-rhythm-container .lever-status-label { font-family: var(--font-mono) !important; color: var(--ink-2) !important; }
+#daily-rhythm-container .lever-footer { border-top: 1px solid var(--rule) !important; }
+#daily-rhythm-container .pillar-jump-link { font-family: var(--font-mono) !important; color: var(--sig-1) !important; }
+
+#daily-rhythm-container .rhythm-checkbox {
+  border-radius: 0 !important;
+  border: 1.5px solid var(--rule-strong) !important;
+  background: var(--paper-raised) !important;
+  box-shadow: none !important;
+}
+
+#daily-rhythm-container .rhythm-checkbox.checked {
+  background: var(--sig-4) !important;
+  border-color: var(--sig-4) !important;
+  color: var(--paper) !important;
+}
+
+/* ==========================================================================
+   UNIVERSAL FOLIO SUB-APP SKINNING (SPANISH, HEALTH, MERCOR, PIN2PLATE)
+   Transforms rounded glass/neon dark apps into crisp Folio editorial across
+   ALL 6 dark & light themes without breaking app scripts or DOM hooks.
+   ========================================================================== */
+body.folio-app {
+  background: var(--paper) !important;
+  background-image: none !important;
+  color: var(--ink) !important;
+  font-family: var(--font-sans) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: none !important;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.folio-app .folio-app-wrap {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 32px var(--spread-pad-x) 72px;
+  width: 100%;
+}
+
+/* Classic PVS / Spanish / Health Shared Primitives */
+body.folio-app .header {
+  border-bottom: 1px solid var(--rule-strong) !important;
+  padding-bottom: 22px !important;
+  margin-bottom: 28px !important;
+}
+
+body.folio-app .header-left h1 {
+  font-family: var(--font-sans) !important;
+  font-size: clamp(28px, 3.4vw, 44px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--ink) !important;
+}
+
+body.folio-app .header-left p {
+  font-family: var(--font-mono) !important;
+  color: var(--ink-2) !important;
+}
+
+body.folio-app .card,
+body.folio-app .stat-card,
+body.folio-app .page-card,
+body.folio-app .fast-phase,
+body.folio-app .cal-kpi-bar,
+body.folio-app .day-task-row,
+body.folio-app .scale-guide-box,
+body.folio-app .metric-input-wrap,
+body.folio-app .architecture-box,
+body.folio-app .next-action,
+body.folio-app details.collapsible-card {
+  background: var(--paper-raised) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+body.folio-app .card-title,
+body.folio-app .stat-sub,
+body.folio-app .day-section-head,
+body.folio-app .fasting-clock-title,
+body.folio-app .architecture-title,
+body.folio-app .scale-guide-title,
+body.folio-app .next-action-label {
+  font-family: var(--font-mono) !important;
+  color: var(--ink-3) !important;
+  letter-spacing: 0.08em !important;
+}
+
+body.folio-app .card-title .dot { border-radius: 0 !important; }
+body.folio-app .role-name { color: var(--ink) !important; letter-spacing: -0.025em !important; }
+
+body.folio-app .target-badge,
+body.folio-app .fasting-badge,
+body.folio-app .back-btn,
+body.folio-app .role-pill,
+body.folio-app .tier-label,
+body.folio-app .task-tag,
+body.folio-app .course-priority,
+body.folio-app .page-status,
+body.folio-app .portfolio-badge,
+body.folio-app .dropdown-badge,
+body.folio-app .recce-badge-link,
+body.folio-app .cal-btn,
+body.folio-app .day-lock-btn,
+body.folio-app .day-task-tag,
+body.folio-app .cal-cadence-tag,
+body.folio-app .metric-btn,
+body.folio-app .metric-input {
+  border-radius: 0 !important;
+  font-family: var(--font-mono) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+body.folio-app .target-badge {
+  background: var(--band) !important;
+  color: var(--band-ink) !important;
+  border: 1px solid var(--band) !important;
+}
+
+body.folio-app .back-btn {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--rule-strong) !important;
+}
+
+body.folio-app .back-btn:hover {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+}
+
+body.folio-app .tier-now .tier-label,
+body.folio-app .p1,
+body.folio-app .status-ready {
+  background: color-mix(in srgb, var(--sig-5) 14%, transparent) !important;
+  color: var(--sig-5) !important;
+  border: 1px solid var(--sig-5) !important;
+}
+
+body.folio-app .tier-next .tier-label,
+body.folio-app .p2,
+body.folio-app .status-fill {
+  background: color-mix(in srgb, var(--sig-1) 14%, transparent) !important;
+  color: var(--sig-1) !important;
+  border: 1px solid var(--sig-1) !important;
+}
+
+body.folio-app .tier-later .tier-label,
+body.folio-app .p3 {
+  background: var(--paper-inset) !important;
+  color: var(--ink-2) !important;
+  border: 1px solid var(--rule) !important;
+}
+
+body.folio-app .status-done,
+body.folio-app .tag-5 {
+  background: color-mix(in srgb, var(--sig-4) 14%, transparent) !important;
+  color: var(--sig-4) !important;
+  border: 1px solid var(--sig-4) !important;
+}
+
+body.folio-app .tag-20 {
+  background: color-mix(in srgb, var(--sig-1) 14%, transparent) !important;
+  color: var(--sig-1) !important;
+  border: 1px solid var(--sig-1) !important;
+}
+
+body.folio-app .tag-60 {
+  background: color-mix(in srgb, var(--sig-2) 14%, transparent) !important;
+  color: var(--sig-2) !important;
+  border: 1px solid var(--sig-2) !important;
+}
+
+body.folio-app .checkbox,
+body.folio-app .day-task-box,
+body.folio-app .streak-day {
+  border-radius: 0 !important;
+  border-color: var(--rule-strong) !important;
+}
+
+body.folio-app .task-item.done .checkbox::after { color: var(--paper) !important; }
+body.folio-app .day-task-row.done .day-task-box { color: var(--paper) !important; }
+
+body.folio-app .portfolio-header {
+  background: var(--paper-raised) !important;
+  border: 1px solid var(--rule-strong) !important;
+  border-left: 3px solid var(--sig-4) !important;
+  border-radius: 0 !important;
+}
+
+body.folio-app .portfolio-header h2 { color: var(--ink) !important; }
+body.folio-app .portfolio-badge { background: var(--sig-4) !important; color: var(--paper) !important; }
+
+body.folio-app .bar-track,
+body.folio-app .day-progress-track {
+  border-radius: 0 !important;
+  background: var(--paper-inset) !important;
+  border: 1px solid var(--rule) !important;
+}
+
+body.folio-app .bar-fill,
+body.folio-app .day-progress-fill { border-radius: 0 !important; }
+
+body.folio-app .cost-table th {
+  background: var(--paper-inset) !important;
+  color: var(--ink-3) !important;
+  border-top: 1px solid var(--rule-strong) !important;
+  border-bottom: 1px solid var(--rule-strong) !important;
+}
+
+body.folio-app .cost-table td {
+  border-bottom: 1px solid var(--rule) !important;
+  color: var(--ink) !important;
+}
+
+body.folio-app .cal-cell {
+  border-radius: 0 !important;
+  background: var(--paper) !important;
+  border: 1px solid var(--rule) !important;
+  box-shadow: none !important;
+}
+
+body.folio-app .cal-cell.today { outline: 2px solid var(--sig-5) !important; }
+body.folio-app .cal-cell.selected { border-color: var(--sig-5) !important; background: color-mix(in srgb, var(--sig-5) 14%, var(--paper)) !important; }
+body.folio-app .cal-cell.consistent { border-color: var(--sig-2) !important; }
+body.folio-app .cal-cell.consistent.all-done { border-color: var(--sig-4) !important; }
+body.folio-app .cal-cell-num { font-family: var(--font-mono) !important; color: var(--ink) !important; }
+body.folio-app .fasting-clock-box { border-radius: 0 !important; background: var(--paper-raised) !important; border: 1px solid var(--rule) !important; border-left: 3px solid var(--sig-3) !important; }
+body.folio-app .metric-input { background: var(--paper) !important; color: var(--ink) !important; border: 1px solid var(--rule-strong) !important; }
+body.folio-app .metric-btn { background: var(--band) !important; color: var(--band-ink) !important; border: 1px solid var(--band) !important; }
+
+/* ==========================================================================
+   TAILWIND / GLASS SUB-APP ADAPTERS (MERCOR & PIN2PLATE)
+   Makes Tailwind dark-slate & glassmorphism pages crisp Folio editorial
+   AND fully legible in Light themes (Lavender Press, Newsprint, Swiss, Gazette)
+   ========================================================================== */
+body.folio-tw {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-sans) !important;
+}
+
+/* Convert sub-app's own sticky header into a clean non-sticky spread title bar */
+body.folio-tw header:not(.folio-bar) {
+  position: relative !important;
+  top: auto !important;
+  background: var(--paper-raised) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid var(--rule) !important;
+  z-index: 1 !important;
+}
+
+body.folio-tw header:not(.folio-bar) > div {
+  height: auto !important;
+  min-height: 60px !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+  flex-wrap: wrap !important;
+}
+
+body.folio-mercor header:not(.folio-bar) h1 {
+  font-size: 1.1rem !important;
+  line-height: 1.3 !important;
+}
+
+body.folio-tw .glass-panel,
+body.folio-tw .bg-brand-slate-900,
+body.folio-tw .bg-brand-slate-900\/90,
+body.folio-tw .bg-p2p-slate-900,
+body.folio-tw .bg-p2p-slate-900\/90,
+body.folio-tw .bg-slate-900,
+body.folio-tw .bg-slate-900\/90,
+body.folio-tw .bg-slate-900\/70,
+body.folio-tw .bg-slate-900\/50 {
+  background: var(--paper-raised) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: var(--rule) !important;
+}
+
+body.folio-tw .bg-brand-slate-950,
+body.folio-tw .bg-p2p-slate-950,
+body.folio-tw .bg-slate-950,
+body.folio-tw .bg-slate-950\/70,
+body.folio-tw .bg-slate-950\/60,
+body.folio-tw .bg-slate-800,
+body.folio-tw .bg-slate-800\/80 {
+  background: var(--paper-inset) !important;
+  border-color: var(--rule) !important;
+}
+
+/* Strip rounded SaaS cards & neon shadows into sharp Folio hairlines */
+body.folio-tw .rounded-2xl,
+body.folio-tw .rounded-xl,
+body.folio-tw .rounded-lg,
+body.folio-tw .rounded-md,
+body.folio-tw .rounded {
+  border-radius: 0 !important;
+}
+
+body.folio-tw .shadow-glow-red,
+body.folio-tw .shadow-glow-cyan,
+body.folio-tw .shadow-glow-emerald,
+body.folio-tw .shadow-lg,
+body.folio-tw .shadow-xl {
+  box-shadow: none !important;
+}
+
+body.folio-tw .border-slate-800,
+body.folio-tw .border-slate-800\/80,
+body.folio-tw .border-slate-800\/60,
+body.folio-tw .border-slate-700,
+body.folio-tw .border-slate-700\/80,
+body.folio-tw .border-slate-700\/60,
+body.folio-tw .divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--rule) !important;
+}
+
+/* Typography & Ink Mapping (guarantees crisp contrast in both dark & light themes) */
+body.folio-tw .font-syne,
+body.folio-tw .font-sans { font-family: var(--font-sans) !important; }
+body.folio-tw .font-mono { font-family: var(--font-mono) !important; }
+
+body.folio-tw .text-white,
+body.folio-tw .text-slate-100,
+body.folio-tw .text-slate-200 {
+  color: var(--ink) !important;
+}
+
+/* Preserve white text on solid red/purple/emerald/cyan primary action buttons */
+body.folio-tw .bg-red-600,
+body.folio-tw .bg-red-600 *,
+body.folio-tw .bg-emerald-600,
+body.folio-tw .bg-emerald-600 *,
+body.folio-tw .from-purple-600,
+body.folio-tw .from-purple-600 * {
+  color: #ffffff !important;
+}
+
+body.folio-tw .text-slate-300 { color: var(--ink-2) !important; }
+body.folio-tw .text-slate-400,
+body.folio-tw .text-slate-500 { color: var(--ink-3) !important; }
+
+/* Theme-adaptive tinted boxes in light themes */
+[data-theme="lavender"] body.folio-tw [class*="950"],
+[data-theme="newsprint"] body.folio-tw [class*="950"],
+[data-theme="swiss"] body.folio-tw [class*="950"],
+[data-theme="gazette"] body.folio-tw [class*="950"] {
+  background: var(--paper-inset) !important;
+}
+
+[data-theme="lavender"] body.folio-tw .text-cyan-300,
+[data-theme="lavender"] body.folio-tw .text-cyan-400,
+[data-theme="lavender"] body.folio-tw .text-cyan-200,
+[data-theme="newsprint"] body.folio-tw .text-cyan-300,
+[data-theme="newsprint"] body.folio-tw .text-cyan-400,
+[data-theme="swiss"] body.folio-tw .text-cyan-300,
+[data-theme="swiss"] body.folio-tw .text-cyan-400,
+[data-theme="gazette"] body.folio-tw .text-cyan-300,
+[data-theme="gazette"] body.folio-tw .text-cyan-400 {
+  color: var(--sig-1) !important;
+}
+
+[data-theme="lavender"] body.folio-tw .text-emerald-300,
+[data-theme="lavender"] body.folio-tw .text-emerald-400,
+[data-theme="newsprint"] body.folio-tw .text-emerald-300,
+[data-theme="newsprint"] body.folio-tw .text-emerald-400,
+[data-theme="swiss"] body.folio-tw .text-emerald-300,
+[data-theme="swiss"] body.folio-tw .text-emerald-400,
+[data-theme="gazette"] body.folio-tw .text-emerald-300,
+[data-theme="gazette"] body.folio-tw .text-emerald-400 {
+  color: var(--sig-4) !important;
+}
+
+[data-theme="lavender"] body.folio-tw .text-amber-300,
+[data-theme="lavender"] body.folio-tw .text-amber-400,
+[data-theme="newsprint"] body.folio-tw .text-amber-300,
+[data-theme="newsprint"] body.folio-tw .text-amber-400,
+[data-theme="swiss"] body.folio-tw .text-amber-300,
+[data-theme="swiss"] body.folio-tw .text-amber-400,
+[data-theme="gazette"] body.folio-tw .text-amber-300,
+[data-theme="gazette"] body.folio-tw .text-amber-400 {
+  color: var(--sig-2) !important;
+}
+
+[data-theme="lavender"] body.folio-tw .text-purple-200,
+[data-theme="lavender"] body.folio-tw .text-purple-300,
+[data-theme="lavender"] body.folio-tw .text-purple-400,
+[data-theme="lavender"] body.folio-tw .text-indigo-200,
+[data-theme="lavender"] body.folio-tw .text-indigo-300,
+[data-theme="newsprint"] body.folio-tw .text-purple-300,
+[data-theme="newsprint"] body.folio-tw .text-purple-400,
+[data-theme="swiss"] body.folio-tw .text-purple-300,
+[data-theme="swiss"] body.folio-tw .text-purple-400,
+[data-theme="gazette"] body.folio-tw .text-purple-300,
+[data-theme="gazette"] body.folio-tw .text-purple-400 {
+  color: var(--sig-3) !important;
+}
+
+[data-theme="lavender"] body.folio-tw .text-rose-200\/90,
+[data-theme="lavender"] body.folio-tw .text-rose-300,
+[data-theme="lavender"] body.folio-tw .text-rose-400,
+[data-theme="lavender"] body.folio-tw .text-red-400,
+[data-theme="newsprint"] body.folio-tw .text-rose-300,
+[data-theme="newsprint"] body.folio-tw .text-rose-400,
+[data-theme="newsprint"] body.folio-tw .text-red-400,
+[data-theme="swiss"] body.folio-tw .text-rose-300,
+[data-theme="swiss"] body.folio-tw .text-rose-400,
+[data-theme="gazette"] body.folio-tw .text-rose-300,
+[data-theme="gazette"] body.folio-tw .text-rose-400,
+[data-theme="gazette"] body.folio-tw .text-red-400 {
+  color: var(--sig-rose) !important;
+}
+
+/* ==========================================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-cell:nth-child(2) { border-right: none; padding-right: 0; }
+  .kpi-cell:nth-child(3) { padding-left: 0; border-top: 1px solid var(--rule); }
+  .kpi-cell:nth-child(4) { border-top: 1px solid var(--rule); padding-right: 0; }
+}
+
+@media (max-width: 860px) {
+  .folio-pillar-nav { display: none; }
+}
+
+@media (max-width: 680px) {
+  :root { --spread-pad-x: 16px; --spread-pad-y: 28px; }
+  .kpi-strip { grid-template-columns: 1fr; }
+  .kpi-cell { padding: 14px 0; border-right: none; border-bottom: 1px solid var(--rule); }
+  .kpi-cell:last-child { border-bottom: none; }
+}
