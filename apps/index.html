@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night" data-density="editorial">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>HABAKUK OS // APPS &amp; AUTOMATION ENGINES (Folio)</title>
+  <link rel="stylesheet" href="../folio-theme.css?v=20261210">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: var(--paper-inset);
+      border: 1px solid var(--rule);
+      padding: 1px 5px;
+      color: var(--ink);
+    }
+
+    /* Hero Row */
+    .apps-hero-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .apps-jump-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-raised);
+    }
+
+    .apps-jump-link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 7px 13px;
+      text-decoration: none;
+      color: var(--ink-2);
+      border-right: 1px solid var(--rule);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .apps-jump-link:last-child { border-right: none; }
+    .apps-jump-link:hover { background: var(--paper-hover); color: var(--ink); }
+    .apps-jump-link.accent { background: var(--band); color: var(--band-ink); }
+
+    /* Portfolio Distribution Bar */
+    .dist-panel {
+      margin-top: 24px;
+      background: var(--paper-raised);
+      border: 1px solid var(--rule);
+      padding: 18px 20px 14px;
+    }
+
+    .dist-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-3);
+    }
+
+    .dist-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Pinned Favorites Dock */
+    .pinned-dock {
+      display: none;
+      margin-top: 20px;
+      padding: 14px 18px;
+      background: var(--paper-raised);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--sig-5);
+    }
+
+    .pinned-dock.visible { display: block; }
+
+    .pinned-dock-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sig-5);
+    }
+
+    .pinned-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pinned-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .pinned-chip:hover {
+      border-color: var(--sig-5);
+      background: var(--paper-hover);
+    }
+
+    .pinned-chip-code {
+      color: var(--ink-3);
+      font-size: 10px;
+    }
+
+    /* Catalog Toolbar */
+    .catalog-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding: 16px 18px;
+      background: var(--paper-raised);
+      border: 1px solid var(--rule);
+    }
+
+    .toolbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .search-wrap {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+
+    .catalog-search {
+      width: 100%;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 9px 70px 9px 12px;
+      outline: none;
+    }
+
+    .catalog-search:focus {
+      border-color: var(--sig-5);
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-3);
+      border: 1px solid var(--rule);
+      padding: 1px 6px;
+      pointer-events: none;
+    }
+
+    .surface-filter-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .surface-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-3);
+      margin-right: 4px;
+    }
+
+    .surface-pill {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      color: var(--ink-2);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .surface-pill:hover {
+      border-color: var(--rule-strong);
+      color: var(--ink);
+    }
+
+    .surface-pill.active {
+      background: var(--band);
+      color: var(--band-ink);
+      border-color: var(--band);
+    }
+
+    .results-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Editorial Card Grid */
+    .systems-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    [data-density="compact"] .systems-grid {
+      gap: 12px;
+    }
+
+    .sys-card {
+      background: var(--paper-raised);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--rule-strong);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .sys-card:hover {
+      border-color: var(--rule-strong);
+      background: var(--paper-hover);
+    }
+
+    .sys-card.cat-web     { border-left-color: var(--sig-rose); }
+    .sys-card.cat-contech { border-left-color: var(--sig-5); }
+    .sys-card.cat-ai      { border-left-color: var(--sig-teal); }
+    .sys-card.cat-media   { border-left-color: var(--sig-1); }
+    .sys-card.cat-skills  { border-left-color: var(--sig-4); }
+
+    .sys-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .sys-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sys-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-3);
+      padding: 3px 7px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+    }
+
+    .sys-pin-btn {
+      background: transparent;
+      border: 1px solid var(--rule);
+      color: var(--ink-3);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .sys-pin-btn:hover {
+      border-color: var(--sig-5);
+      color: var(--sig-5);
+    }
+
+    .sys-pin-btn.pinned {
+      border-color: var(--sig-5);
+      background: color-mix(in srgb, var(--sig-5) 14%, transparent);
+      color: var(--sig-5);
+      font-weight: 700;
+    }
+
+    .sys-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-top: 10px;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .sys-desc {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    .sys-proof {
+      margin-top: 12px;
+      padding: 9px 12px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-left: 2px solid var(--sig-4);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+
+    .sys-proof strong {
+      color: var(--sig-4);
+      font-weight: 700;
+    }
+
+    .sys-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 12px;
+    }
+
+    .stack-chip {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border: 1px solid var(--rule);
+      background: var(--paper-inset);
+      color: var(--ink-3);
+    }
+
+    /* Expandable Runbook Details */
+    .sys-details {
+      border-top: 1px solid var(--rule);
+      padding-top: 10px;
+    }
+
+    .sys-details summary {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-3);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    .sys-details summary::-webkit-details-marker { display: none; }
+    .sys-details summary:hover { color: var(--ink); }
+    .sys-details[open] summary { color: var(--sig-5); margin-bottom: 10px; }
+
+    .runbook-box {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .runbook-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .runbook-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .runbook-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+      background: var(--paper-inset);
+      border: 1px solid var(--rule);
+      padding: 6px 8px;
+      word-break: break-all;
+      line-height: 1.4;
+    }
+
+    .runbook-deliverables {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: var(--ink-2);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .runbook-deliverables li::before {
+      content: "→ ";
+      color: var(--sig-5);
+      font-family: var(--font-mono);
+    }
+
+    .copy-inline-btn {
+      background: transparent;
+      border: 1px solid var(--rule);
+      color: var(--ink-2);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 7px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .copy-inline-btn:hover {
+      border-color: var(--sig-5);
+      color: var(--sig-5);
+    }
+
+    /* Card Footer */
+    .sys-footer {
+      border-top: 1px solid var(--rule);
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sys-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sys-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 6px 11px;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper);
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .sys-btn:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .sys-btn.primary {
+      background: var(--band);
+      color: var(--band-ink);
+      border-color: var(--band);
+    }
+
+    .sys-btn.primary:hover {
+      opacity: 0.9;
+      background: var(--band);
+      color: var(--band-ink);
+    }
+
+    .sys-date {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+    }
+
+    /* Table Index View */
+    .systems-table-wrap {
+      display: none;
+      overflow-x: auto;
+      border: 1px solid var(--rule);
+      background: var(--paper-raised);
+    }
+
+    .systems-table-wrap.active { display: block; }
+    .systems-grid.hidden { display: none; }
+
+    .folio-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .folio-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-3);
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--rule-strong);
+      background: var(--paper);
+      white-space: nowrap;
+    }
+
+    .folio-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink-2);
+      vertical-align: top;
+    }
+
+    .folio-table tr:last-child td { border-bottom: none; }
+    .folio-table tr:hover td { background: var(--paper-hover); }
+
+    .tbl-name {
+      font-weight: 700;
+      color: var(--ink);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .tbl-sub {
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    /* Ecosystem Matrix (Section 002) */
+    .eco-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .eco-col {
+      background: var(--paper-raised);
+      border: 1px solid var(--rule);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .eco-col.c1 { border-top: 3px solid var(--sig-rose); }
+    .eco-col.c2 { border-top: 3px solid var(--sig-5); }
+    .eco-col.c3 { border-top: 3px solid var(--sig-4); }
+
+    .eco-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-3);
+    }
+
+    .eco-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .eco-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .eco-item {
+      padding: 10px 12px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    a.eco-item:hover {
+      border-color: var(--rule-strong);
+      background: var(--paper-hover);
+    }
+
+    .eco-item-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      display: block;
+    }
+
+    .eco-item-meta {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .eco-item-arrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sig-5);
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      display: none;
+      padding: 36px 24px;
+      border: 1px solid var(--rule);
+      background: var(--paper-raised);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .empty-state.visible { display: block; }
+
+    /* Toast */
+    .copy-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--band);
+      color: var(--band-ink);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border: 1px solid var(--rule-strong);
+      z-index: 200;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .systems-grid,
+      .eco-grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-cell { border-bottom: 1px solid var(--rule); padding: 16px; }
+      .kpi-cell:nth-child(2n) { border-right: none; }
+    }
+  </style>
+</head>
+<body>
+  <script src="../folio-theme.js?v=20261210"></script>
+
+  <main class="folio-main">
+    <!-- SECTION 000 // OVERVIEW & PORTFOLIO DISTRIBUTION -->
+    <section class="spread" id="overview">
+      <div class="spread-meta">
+        <div class="spread-meta-left">
+          <span class="spread-num">00A</span>
+          <span>HABAKUK FOUNDRY // COMPLETE APPS &amp; AUTOMATION ENGINES REGISTRY</span>
+        </div>
+        <span>VERIFIED BUILD INVENTORY // DEC 2026</span>
+      </div>
+
+      <div class="apps-hero-row">
+        <div>
+          <h1 class="display-h1">Apps &amp; Automation Engines</h1>
+          <p class="editorial-lead">
+            Every live web application, ConTech &amp; BIM automation engine, Chrome extension, pyRevit tool, AI skill, and media render pipeline you&rsquo;ve built &mdash; indexed in one command centre with direct launches, verified proof metrics, and local runbooks.
+          </p>
+        </div>
+
+        <nav class="apps-jump-bar" aria-label="Apps dashboard sections">
+          <a href="#catalog" class="apps-jump-link">All Systems</a>
+          <a href="#ecosystem" class="apps-jump-link">Surfaces &amp; Skills</a>
+          <a href="../pvs/index.html#sec-08" class="apps-jump-link">STAR Case Studies</a>
+          <a href="../index.html" class="apps-jump-link accent">&larr; Launchpad</a>
+        </nav>
+      </div>
+
+      <!-- 4-Column Dynamic KPI Strip -->
+      <div class="kpi-strip">
+        <div class="kpi-cell">
+          <div class="kpi-eyebrow">Total Shipped Systems</div>
+          <div class="kpi-val">
+            <span id="kpi-total">0</span>
+            <span class="kpi-delta" id="kpi-live-count">0 Live</span>
+          </div>
+          <div class="kpi-foot">Verified apps, engines, skills &amp; pipelines</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-eyebrow">Web Apps &amp; OS</div>
+          <div class="kpi-val">
+            <span id="kpi-web">0</span>
+            <span class="kpi-delta">Vercel + Pages</span>
+          </div>
+          <div class="kpi-foot">D2C apps, monorepo portals &amp; sync daemons</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-eyebrow">ConTech &amp; BIM Engines</div>
+          <div class="kpi-val">
+            <span id="kpi-contech">0</span>
+            <span class="kpi-delta warn">CS 06&ndash;08 Live</span>
+          </div>
+          <div class="kpi-foot">Aconex, Edocs/Asite, Revit MCP, pyRevit, IFC4</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-eyebrow">AI, Audio &amp; Media Studio</div>
+          <div class="kpi-val">
+            <span id="kpi-studio">0</span>
+            <span class="kpi-delta">Skills + Render</span>
+          </div>
+          <div class="kpi-foot">FreeShow AI, ONNX DSP, Remotion, CDP, Skills</div>
+        </div>
+      </div>
+
+      <!-- Interactive SVG Category Distribution Bar -->
+      <div class="dist-panel">
+        <div class="dist-head">
+          <span>FIG. 01 // PORTFOLIO DISTRIBUTION BY DOMAIN (CLICK ANY SEGMENT TO FILTER)</span>
+          <span id="dist-active-label">SHOWING ALL SYSTEMS</span>
+        </div>
+        <div class="dist-svg-wrap" id="dist-svg-box"></div>
+      </div>
+
+      <!-- Pinned Quick-Launch Dock -->
+      <div class="pinned-dock" id="pinned-dock">
+        <div class="pinned-dock-head">
+          <span>&#9733; Pinned Quick-Launch Bar</span>
+          <button type="button" class="copy-inline-btn" id="clear-pins-btn">Clear pins</button>
+        </div>
+        <div class="pinned-chips" id="pinned-chips"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 001 // MASTER INTERACTIVE CATALOG -->
+    <section class="spread" id="catalog">
+      <div class="spread-meta">
+        <div class="spread-meta-left">
+          <span class="spread-num">001</span>
+          <span>COMPLETE SHIPPED CATALOG // SEARCH, FILTER &amp; LAUNCH</span>
+        </div>
+        <span id="catalog-count-meta">20 OF 20 SYSTEMS VISIBLE</span>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="toolbar-row">
+          <div class="search-wrap">
+            <input
+              type="search"
+              id="sys-search"
+              class="catalog-search"
+              placeholder="Search apps, engines, stacks (e.g. Revit, Gemini, Chrome, Vercel, Aconex, Remotion, ONNX)..."
+              aria-label="Search apps and automation engines"
+            >
+            <span class="search-kbd">PRESS /</span>
+          </div>
+
+          <div class="seg-bar" id="cat-filter-bar" role="group" aria-label="Filter by category">
+            <button type="button" class="seg-btn active" data-cat="all">All</button>
+            <button type="button" class="seg-btn" data-cat="web">Web Apps</button>
+            <button type="button" class="seg-btn" data-cat="contech">ConTech &amp; BIM</button>
+            <button type="button" class="seg-btn" data-cat="ai">AI &amp; Audio</button>
+            <button type="button" class="seg-btn" data-cat="media">Video &amp; Docs</button>
+            <button type="button" class="seg-btn" data-cat="skills">AI Skills</button>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="surface-filter-row" id="surface-filter-bar">
+            <span class="surface-label">Surface:</span>
+            <button type="button" class="surface-pill active" data-surface="all">All</button>
+            <button type="button" class="surface-pill" data-surface="live">Live Web URL</button>
+            <button type="button" class="surface-pill" data-surface="extension">Extension / Plugin</button>
+            <button type="button" class="surface-pill" data-surface="cli">CLI / Local Engine</button>
+            <button type="button" class="surface-pill" data-surface="skill">AI Skill</button>
+          </div>
+
+          <div class="results-meta">
+            <div class="seg-bar" id="view-mode-bar">
+              <button type="button" class="seg-btn active" data-view="cards">Cards</button>
+              <button type="button" class="seg-btn" data-view="table">Table</button>
+            </div>
+            <button type="button" class="folio-mini-btn" id="export-csv-btn">CSV &darr;</button>
+            <button type="button" class="folio-mini-btn" id="export-json-btn">JSON &darr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards View -->
+      <div class="systems-grid" id="systems-grid"></div>
+
+      <!-- Compact Table View -->
+      <div class="systems-table-wrap" id="systems-table-wrap">
+        <table class="folio-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>System &amp; Purpose</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Primary Stack</th>
+              <th>Launch / Path</th>
+            </tr>
+          </thead>
+          <tbody id="systems-table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="empty-state" id="empty-state">
+        No apps or automation engines match your active filters.
+        <div style="margin-top:12px;">
+          <button type="button" class="folio-mini-btn" id="reset-filters-btn">Reset all filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 002 // DEPLOYMENT SURFACES, EXTENSIONS & GLOBAL AI SKILLS -->
+    <section class="spread" id="ecosystem">
+      <div class="spread-meta">
+        <div class="spread-meta-left">
+          <span class="spread-num">002</span>
+          <span>DEPLOYMENT SURFACES // CLOUD, PLUGINS &amp; REUSABLE AI SKILLS</span>
+        </div>
+        <span>QUICK REFERENCE DIRECTORY</span>
+      </div>
+
+      <div class="eco-grid-3">
+        <div class="eco-col c1">
+          <div>
+            <div class="eco-eyebrow">Surface 01 // Hosted Cloud</div>
+            <div class="eco-title">Live Web URLs</div>
+          </div>
+          <div class="eco-list">
+            <a href="https://pinterest-to-plate.vercel.app" target="_blank" rel="noopener" class="eco-item">
+              <span>
+                <span class="eco-item-name">Pin2Plate (P2P v2)</span>
+                <span class="eco-item-meta">pinterest-to-plate.vercel.app</span>
+              </span>
+              <span class="eco-item-arrow">&#8599;</span>
+            </a>
+            <a href="https://quiet-time-guide.vercel.app" target="_blank" rel="noopener" class="eco-item">
+              <span>
+                <span class="eco-item-name">Quiet Time &amp; Revelation Journal</span>
+                <span class="eco-item-meta">quiet-time-guide.vercel.app</span>
+              </span>
+              <span class="eco-item-arrow">&#8599;</span>
+            </a>
+            <a href="https://johnaiyenuro-hash.github.io/pvs-dashboard/" target="_blank" rel="noopener" class="eco-item">
+              <span>
+                <span class="eco-item-name">Habakuk OS Master Launchpad</span>
+                <span class="eco-item-meta">johnaiyenuro-hash.github.io/pvs-dashboard</span>
+              </span>
+              <span class="eco-item-arrow">&#8599;</span>
+            </a>
+            <a href="../p2p/app/index.html" class="eco-item">
+              <span>
+                <span class="eco-item-name">Pin2Plate Embedded Prototype</span>
+                <span class="eco-item-meta">/p2p/app/ &bull; Monorepo Static App</span>
+              </span>
+              <span class="eco-item-arrow">&rarr;</span>
+            </a>
+            <a href="../pvs/index.html#sec-08" class="eco-item">
+              <span>
+                <span class="eco-item-name">STAR Case Study Portfolio (CS 01&ndash;08)</span>
+                <span class="eco-item-meta">/pvs/index.html#sec-08</span>
+              </span>
+              <span class="eco-item-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="eco-col c2">
+          <div>
+            <div class="eco-eyebrow">Surface 02 // Browser &amp; Desktop</div>
+            <div class="eco-title">Extensions, Plugins &amp; Wizards</div>
+          </div>
+          <div class="eco-list">
+            <div class="eco-item">
+              <span>
+                <span class="eco-item-name">Glider Edocs &mdash; Asite Sync Copier</span>
+                <span class="eco-item-meta">Chrome MV3 (v1.0.0) &bull; world: MAIN</span>
+              </span>
+              <button type="button" class="copy-inline-btn" data-copy="C:\Users\johna\.gemini\antigravity\scratch\edocs-asite-sync\chrome-extension">Path</button>
+            </div>
+            <div class="eco-item">
+              <span>
+                <span class="eco-item-name">Pin2Plate (P2P) Companion</span>
+                <span class="eco-item-meta">Chrome MV3 (v1.1.0) &bull; Board + Trolley</span>
+              </span>
+              <button type="button" class="copy-inline-btn" data-copy="C:\Users\johna\.gemini\antigravity\scratch\pinterest2plate\chrome-extension">Path</button>
+            </div>
+            <div class="eco-item">
+              <span>
+                <span class="eco-item-name">Revit DDM Audit Extension</span>
+                <span class="eco-item-meta">pyRevit (Revit 2022&ndash;2027) &bull; Quick + Deep RFA</span>
+              </span>
+              <button type="button" class="copy-inline-btn" data-copy="C:\Users\johna\revit-ddm-audit\DDMAudit.extension">Path</button>
+            </div>
+            <div class="eco-item">
+              <span>
+                <span class="eco-item-name">CDE Model Ingest Desktop Wizard</span>
+                <span class="eco-item-meta">Run_Ingest.bat + Undo_Last_Ingest.bat</span>
+              </span>
+              <button type="button" class="copy-inline-btn" data-copy="C:\Users\johna\.gemini\antigravity\scratch\CDE-Model-Ingest-Tool">Path</button>
+            </div>
+            <div class="eco-item">
+              <span>
+                <span class="eco-item-name">Mercor AWS Live Sync Daemon</span>
+                <span class="eco-item-meta">Local HTTP Server &bull; 127.0.0.1:4884</span>
+              </span>
+              <button type="button" class="copy-inline-btn" data-copy="C:\Users\johna\pvs-dashboard\mercor\start-sync-server.bat">Path</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="eco-col c3">
+          <div>
+            <div class="eco-eyebrow">Surface 03 // Agent Automation</div>
+            <div class="eco-title">Global Antigravity AI Skills</div>
+          </div>
+          <div class="eco-list">
+            <div class="eco-item">
+              <span>
+                <span class="eco-item-name"><code>cde-model-ingest</code></span>
+                <span class="eco-item-meta">Aconex ISO 19650 ingest + QA PDF + Vision fallback</span>
+              </span>
+              <button type="button" class="copy-inline-btn" data-copy="C:\Users\johna\.gemini\config\skills\cde-model-ingest\SKILL.md">Skill</button>
+            </div>
+            <div class="eco-item">
+              <span>
+                <span class="eco-item-name"><code>edocs-asite-sync</code></span>
+                <span class="eco-item-meta">Edocs &harr; Asite bulk sync &amp; 5-min web automation</span>
+              </span>
+              <button type="button" class="copy-inline-btn" data-copy="C:\Users\johna\.gemini\config\skills\edocs-asite-sync\SKILL.md">Skill</button>
+            </div>
+            <div class="eco-item">
+              <span>
+                <span class="eco-item-name"><code>revit-ddm-audit</code></span>
+                <span class="eco-item-meta">Level 1 Revit 2027 MCP audit &amp; trade briefs</span>
+              </span>
+              <button type="button" class="copy-inline-btn" data-copy="C:\Users\johna\.gemini\config\skills\revit-ddm-audit\SKILL.md">Skill</button>
+            </div>
+            <div class="eco-item">
+              <span>
+                <span class="eco-item-name"><code>pvs-case-study</code></span>
+                <span class="eco-item-meta">STAR Case Study generator + GitOps Pages push</span>
+              </span>
+              <button type="button" class="copy-inline-btn" data-copy="C:\Users\johna\.gemini\config\skills\pvs-case-study\SKILL.md">Skill</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="folio-footer">
+      <span>HABAKUK OS // APPS &amp; AUTOMATION ENGINES REGISTRY &bull; ZERO-DEPENDENCY FOLIO UI</span>
+      <span>PRESS [/] TO SEARCH &middot; PRESS [T] FOR GLOBAL THEME PANEL</span>
+    </footer>
+  </main>
+
+  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite">Copied to clipboard</div>
+
+  <script>
+    /* ==========================================================================
+       HABAKUK FOUNDRY // VERIFIED APPS & AUTOMATION ENGINES INVENTORY
+       Every entry below is verified directly against local repositories,
+       deployments, skills, and STAR case studies (Dec 2026).
+       ========================================================================== */
+    const CATEGORY_META = {
+      web:     { label: 'Web Apps & OS',       color: 'var(--sig-rose)', tagClass: 'rose' },
+      contech: { label: 'ConTech & BIM',       color: 'var(--sig-5)',    tagClass: 'amber' },
+      ai:      { label: 'AI, Ministry & Audio',color: 'var(--sig-teal)', tagClass: 'teal' },
+      media:   { label: 'Video & Doc Studio',  color: 'var(--sig-1)',    tagClass: 'violet' },
+      skills:  { label: 'Global AI Skills',    color: 'var(--sig-4)',    tagClass: 'hl' }
+    };
+
+    const INVENTORY = [
+      /* ---------------- WEB APPS & OPERATING SYSTEMS ---------------- */
+      {
+        id: 'SYS-01',
+        name: 'Pin2Plate (P2P v2) + Companion Extension',
+        category: 'web',
+        surfaces: ['live', 'extension'],
+        status: 'LIVE VERCEL',
+        statusTag: 'hl',
+        date: 'Nov 2026',
+        caseStudy: null,
+        summary: 'Full-stack D2C recipe pin extractor turning Pinterest videos, images, and blogs into step-by-step Cook Mode plans and consolidated UK supermarket baskets (Tesco, Sainsbury’s, Asda, Ocado, Aldi, Lidl), paired with a Chrome MV3 Companion Extension.',
+        proof: '4-tier Gemini multimodal extraction (Decision → Schema → Image → Video Files API) + unit-aware basket summation + 600-pin board auto-scroller extension (v1.1.0).',
+        stack: ['Next.js 15', 'React 19', 'TypeScript', '@google/genai', 'Postgres', 'Chrome MV3', 'Vercel'],
+        localPath: 'C:\\Users\\johna\\.gemini\\antigravity\\scratch\\pinterest2plate',
+        runCmd: 'Set-Location C:\\Users\\johna\\.gemini\\antigravity\\scratch\\pinterest2plate; npm run dev',
+        deliverables: [
+          'Production Next.js 15 web app deployed to Vercel + Pinterest OAuth v5',
+          'Companion Chrome Extension MV3 (v1.1.0) for 600+ pin auto-scroll & supermarket trolley auto-fill',
+          'P2P Venture Vision OS & P&L Simulator inside Habakuk monorepo (../p2p/index.html)'
+        ],
+        links: [
+          { label: 'Live App ↗', href: 'https://pinterest-to-plate.vercel.app', primary: true, external: true },
+          { label: 'Vision OS →', href: '../p2p/index.html', external: false },
+          { label: 'GitHub ↗', href: 'https://github.com/johnaiyenuro-hash/pinterest2plate', external: true }
+        ]
+      },
+      {
+        id: 'SYS-02',
+        name: 'Quiet Time & Revelation Journal (QTAPP)',
+        category: 'web',
+        surfaces: ['live'],
+        status: 'LIVE VERCEL',
+        statusTag: 'hl',
+        date: 'Nov 2026',
+        caseStudy: null,
+        summary: 'Serene, local-first digital Bible study sanctuary and Markdown reflection journal inspired by Bishop Dag Heward-Mills — featuring word-level lexicon tokenization, 13 Analytical Questions, Topical 6 W’s, Telescopic study, and Daily 7 Steps.',
+        proof: 'Zero-account local-first privacy + optional private cloud sync key + Vercel /api/catalyst Socratic study companion (store: false).',
+        stack: ['Vanilla JS', 'PWA', 'KJV/WEB API', '@google/genai', 'Vercel Functions', 'localStorage'],
+        localPath: 'C:\\Users\\johna\\quiet-time-app',
+        runCmd: 'Set-Location C:\\Users\\johna\\quiet-time-app; npm start',
+        deliverables: [
+          'Live PWA deployed on Vercel with dark, warm papyrus sepia, and parchment modes',
+          'Multi-passage Scripture tokenizer + live contenteditable Markdown studio with JSON backup & print PDF',
+          'Serverless /api/catalyst endpoint for 1–2 sentence Socratic thought-starters'
+        ],
+        links: [
+          { label: 'Open Live App ↗', href: 'https://quiet-time-guide.vercel.app', primary: true, external: true },
+          { label: 'GitHub ↗', href: 'https://github.com/johnaiyenuro-hash/quiet-time-guide', external: true }
+        ]
+      },
+      {
+        id: 'SYS-03',
+        name: 'Habakuk OS // Master Launchpad Monorepo',
+        category: 'web',
+        surfaces: ['live'],
+        status: 'LIVE PAGES',
+        statusTag: 'hl',
+        date: 'Dec 2026',
+        caseStudy: 'CS 05',
+        summary: 'Unified Swiss-editorial Folio Personal Operating System hosting 7 integrated dashboards (Hub, Today, Apps, PVS, Spanish, P2P, Mercor, Health) with 6 globally synced themes, midnight-resetting Daily Rhythm HUD, and zero-backend GitOps publishing.',
+        proof: 'Reduced dashboard publish cycle from a 5-step manual copy-paste workflow to a single terminal GitOps push (~30s GitHub Pages deploy).',
+        stack: ['HTML5/CSS3', 'Folio Design System', 'Vanilla JS', 'localStorage Sync', 'GitHub Pages'],
+        localPath: 'C:\\Users\\johna\\pvs-dashboard',
+        runCmd: 'git -C C:\\Users\\johna\\pvs-dashboard status -sb',
+        deliverables: [
+          'Shared folio-theme.css + folio-theme.js engine syncing 6 visual editions across all pages',
+          'Zero-Git Daily Rhythm Execution HUD (daily-rhythm.js) with auto-midnight reset',
+          'Today Command view (today.html) + Master Launchpad (index.html) + Apps Foundry (apps/index.html)'
+        ],
+        links: [
+          { label: 'Launchpad →', href: '../index.html', primary: true, external: false },
+          { label: 'Today HUD →', href: '../today.html', external: false },
+          { label: 'CS 05 →', href: '../pvs/index.html#sec-08', external: false }
+        ]
+      },
+      {
+        id: 'SYS-04',
+        name: 'Professional Vision System (PVS v29 Folio)',
+        category: 'web',
+        surfaces: ['live'],
+        status: 'LIVE PAGES',
+        statusTag: 'hl',
+        date: 'Dec 2026',
+        caseStudy: 'CS 05',
+        summary: 'ConTech Solutions Architect career command centre featuring interactive inline-SVG compensation trajectory & dumbbell charts, 28-day habit streak matrix, LinkedIn Learning Pareto sprint tracker, interactive CDE architecture map, and STAR portfolio.',
+        proof: 'Tracks 8 enterprise Case Studies (CS 01–CS 08), 5-stage ConTech integration architecture, and automated CSV portfolio export.',
+        stack: ['Inline SVG DataViz', 'Folio CSS', 'localStorage', 'CSV Export', 'STAR Archive'],
+        localPath: 'C:\\Users\\johna\\pvs-dashboard\\pvs\\index.html',
+        runCmd: 'start https://johnaiyenuro-hash.github.io/pvs-dashboard/pvs/',
+        deliverables: [
+          'FIG. 01–05 interactive SVG charts (OS Matrix, Stacked Skill Bar, Pareto Sprint, CDE Pipeline, Salary Dumbbells)',
+          'Searchable & filterable STAR Case Study archive compatible with pvs-case-study skill',
+          '6 Anti-Procrastination operating rules & LinkedIn Learning exit protocol'
+        ],
+        links: [
+          { label: 'Open PVS →', href: '../pvs/index.html', primary: true, external: false },
+          { label: 'Portfolio →', href: '../pvs/index.html#sec-08', external: false }
+        ]
+      },
+      {
+        id: 'SYS-05',
+        name: 'Mercor & Micro1 AI Roles Hub + Sync Daemon',
+        category: 'web',
+        surfaces: ['live', 'cli'],
+        status: 'LIVE + DAEMON',
+        statusTag: 'magenta',
+        date: 'Nov 2026',
+        caseStudy: null,
+        summary: 'Dual-channel AI contracting portal paired with a local Node.js HTTP sync server (127.0.0.1:4884) that fetches live Mercor AWS CAD/AEC evaluation roles directly into the browser dashboard on 1 click, with tailored pitch & resume tools.',
+        proof: 'Tracks 34 matching high-rate ($70–$120/hr) AEC/CAD AI evaluation roles with 1-click local API refresh.',
+        stack: ['Node.js HTTP Server', 'Mercor AWS Sync', 'CORS REST API', 'Windows .bat', 'HTML/JS'],
+        localPath: 'C:\\Users\\johna\\pvs-dashboard\\mercor',
+        runCmd: 'C:\\Users\\johna\\pvs-dashboard\\mercor\\start-sync-server.bat',
+        deliverables: [
+          'Mercor & Micro1 dashboard (mercor/index.html) + overhauled HTML resume',
+          'Local REST daemon (sync-server.js on port 4884) exposing /api/sync and /api/status',
+          'Role ingestion script (sync-mercor-roles.js) outputting live-roles.json & live-roles.js'
+        ],
+        links: [
+          { label: 'Open Mercor Hub →', href: '../mercor/index.html', primary: true, external: false }
+        ]
+      },
+      {
+        id: 'SYS-06',
+        name: 'Spanish Vision System (DNV Mobility OS)',
+        category: 'web',
+        surfaces: ['live'],
+        status: 'LIVE PAGES',
+        statusTag: 'violet',
+        date: 'Dec 2026',
+        caseStudy: null,
+        summary: 'Daily Spanish fluency tracker and 1,000 high-frequency vocabulary engine supporting the Spain Digital Nomad Visa (DNV) and Barcelona relocation roadmap.',
+        proof: '20-minute daily standard integrated directly into Habakuk OS Daily Rhythm core levers.',
+        stack: ['HTML5/CSS3', 'Folio Theme', 'Vanilla JS', 'localStorage'],
+        localPath: 'C:\\Users\\johna\\pvs-dashboard\\spanish\\index.html',
+        runCmd: 'start https://johnaiyenuro-hash.github.io/pvs-dashboard/spanish/',
+        deliverables: [
+          '1,000-word high-frequency vocabulary deck & daily input tracker',
+          'Spain DNV & Barcelona mobility checklist synced with Launchpad themes'
+        ],
+        links: [
+          { label: 'Open Spanish OS →', href: '../spanish/index.html', primary: true, external: false }
+        ]
+      },
+      {
+        id: 'SYS-07',
+        name: 'Health & Daily Rhythm OS',
+        category: 'web',
+        surfaces: ['live'],
+        status: 'LIVE PAGES',
+        statusTag: 'vermilion',
+        date: 'Dec 2026',
+        caseStudy: null,
+        summary: 'Physical baseline tracker focused on 92 kg → 82 kg (−10 kg) body recomposition through 16:8 daily fasting timers, morning weigh-in logs, home workouts, and a 7,000-step daily standard.',
+        proof: 'Zero-backend local persistence with live 16:8 fasting window clock and streak calendar.',
+        stack: ['HTML5/CSS3', 'Folio Theme', 'Vanilla JS', 'localStorage'],
+        localPath: 'C:\\Users\\johna\\pvs-dashboard\\health\\index.html',
+        runCmd: 'start https://johnaiyenuro-hash.github.io/pvs-dashboard/health/',
+        deliverables: [
+          '16:8 intermittent fasting clock, morning weigh-in tracker, and daily habit calendar',
+          'Synced with global Habakuk OS Folio Control Panel'
+        ],
+        links: [
+          { label: 'Open Health OS →', href: '../health/index.html', primary: true, external: false }
+        ]
+      },
+
+      /* ---------------- CONTECH & BIM AUTOMATION ENGINES ---------------- */
+      {
+        id: 'SYS-08',
+        name: 'Aconex ISO 19650 Model Ingest & QA Engine',
+        category: 'contech',
+        surfaces: ['cli', 'extension', 'skill'],
+        status: 'PRODUCTION PROVEN',
+        statusTag: 'amber',
+        date: 'Nov 2026',
+        caseStudy: 'CS 06',
+        summary: 'Zero-dependency Node.js CLI, Glider-branded double-click desktop wizard (Run_Ingest.bat), and Antigravity AI skill that parses Oracle Aconex exports (.xlsx/.csv/.tsv), organizes IFC/RVT files into dated revision folders + "All models" federation pack, and renders 2-page PDF QA reports.',
+        proof: 'Live on Project GOAT (HSBC Fit-Out): 26/26 models (~16 GB) matched at 100% accuracy, 0 errors, 18 subcontractor naming defects flagged, 4.7 GB out-of-scope RVTs cleanly dropped.',
+        stack: ['Node.js ESM (0 deps)', 'Native ZIP/XML .xlsx', 'ISO 19650-2 Regex', 'Headless Edge PDF', 'Batch Wizard'],
+        localPath: 'C:\\Users\\johna\\.gemini\\antigravity\\scratch\\CDE-Model-Ingest-Tool',
+        runCmd: 'C:\\Users\\johna\\.gemini\\antigravity\\scratch\\CDE-Model-Ingest-Tool\\Run_Ingest.bat',
+        deliverables: [
+          'scan_ingest.mjs, organize_ingest.mjs, generate_qa_report.mjs, and wizard.mjs',
+          'Double-click Run_Ingest.bat + reversible 1-click Undo_Last_Ingest.bat via JSON manifest',
+          'Offline Glider-branded README_FOR_COLLEAGUES.html + global cde-model-ingest AI skill'
+        ],
+        links: [
+          { label: 'View CS 06 →', href: '../pvs/index.html#sec-08', primary: true, external: false }
+        ]
+      },
+      {
+        id: 'SYS-09',
+        name: 'Edocs ↔ Asite Bulk Sync Engine & Chrome Extension',
+        category: 'contech',
+        surfaces: ['extension', 'cli', 'skill'],
+        status: 'PRODUCTION PROVEN',
+        statusTag: 'amber',
+        date: 'Dec 2026',
+        caseStudy: 'CS 07',
+        summary: 'Reverse-engineered Edocs (edocumentsbuild.com) api2 + Asite Integrations GetFolders engine productized into a project-agnostic 1-click Chrome MV3 Extension (Template Copier v1.0.0) with 3-gate Dry-Run → Smoke Test → Bulk Apply safety rails.',
+        proof: 'Live on York House (342 leaf sections / 6 levels): 329 certificate sync rules automated in seconds, 11 pre-configured skipped, 2 surplus Edocs sections flagged for deletion.',
+        stack: ['JavaScript ES2022', 'Chrome MV3 (world: MAIN)', 'Edocs api2', 'Asite GetFolders API', 'HTML Playbook'],
+        localPath: 'C:\\Users\\johna\\.gemini\\antigravity\\scratch\\edocs-asite-sync',
+        runCmd: 'chrome://extensions -> Load unpacked -> C:\\Users\\johna\\.gemini\\antigravity\\scratch\\edocs-asite-sync\\chrome-extension',
+        deliverables: [
+          'Glider Edocs — Asite Sync Template Copier v1.0.0 Chrome Extension + 18 KB .zip bundle',
+          'Standalone edocs_bulk_sync.js DevTools engine with automatic naming-drift normalization',
+          'Glider-branded 5-Minute Web Automation Playbook (glider-5min-automation-guide.html) + AI skill'
+        ],
+        links: [
+          { label: 'View CS 07 →', href: '../pvs/index.html#sec-08', primary: true, external: false }
+        ]
+      },
+      {
+        id: 'SYS-10',
+        name: 'Dual-Tier Revit DDM Model Health Audit Engine',
+        category: 'contech',
+        surfaces: ['extension', 'cli', 'skill'],
+        status: 'PRODUCTION PROVEN',
+        statusTag: 'amber',
+        date: 'Nov 2026',
+        caseStudy: 'CS 08',
+        summary: 'Two-tier upstream BIM audit platform pairing a private Revit 2027 MCP AI audit skill (Level 1) with a zero-AI team-shareable pyRevit extension (Level 2: Quick Audit + Deep RFA Size Scan) and Glider-branded interactive HTML/Print-PDF reporter.',
+        proof: 'Diagnosed a 900 MB subcontractor Revit 2027 model (599 elements / 230 families) down to 167 single-use .rfa families, ~3.7s/door regen lag, and embedded CAD/meshes.',
+        stack: ['Revit 2027 MCP', 'pyRevit (IronPython/Py3)', 'Revit API', 'Node.js CLI', 'Print-PDF HTML', 'ISO 19650 LOIN'],
+        localPath: 'C:\\Users\\johna\\revit-ddm-audit',
+        runCmd: 'node C:\\Users\\johna\\revit-ddm-audit\\cli\\generate_report.mjs C:\\Users\\johna\\revit-ddm-audit\\samples\\1006874-THP-XX-ZZZ-MO3-X-00001_audit.json',
+        deliverables: [
+          'DDMAudit.extension (Revit 2022–2027) with QuickAudit + DeepRFAScan ribbon buttons',
+          'Dual Python (ddm_report_engine.py) & Node.js (cli/generate_report.mjs) report renderers + 1-click SDDM/Trade Brief copy',
+          'Standalone DDM_Audit_Team_Guide.html install guide + global revit-ddm-audit AI skill'
+        ],
+        links: [
+          { label: 'View CS 08 →', href: '../pvs/index.html#sec-08', primary: true, external: false }
+        ]
+      },
+      {
+        id: 'SYS-11',
+        name: 'Parametric IFC4 / glTF 3D Architecture & Viewer Compiler',
+        category: 'contech',
+        surfaces: ['cli'],
+        status: 'SHIPPED ENGINE',
+        statusTag: 'amber',
+        date: 'Dec 2026',
+        caseStudy: null,
+        summary: 'Code-driven 3D BIM compiler (built for the Alberta Lamptey Residence) transforming a JSON building specification into valid IFC4 STEP-21 (.ifc), PBR glTF 2.0 (.glb), Wavefront OBJ/MTL, and a zero-install standalone offline WebGL 3D viewer.',
+        proof: 'Generates both architectural roof options (Hipped & Canopy vs Parapet AD-04) in one interactive HTML viewer with floor cutaway slider and 6-view preview sheets.',
+        stack: ['Node.js ESM', 'IFC4 STEP-21', 'glTF 2.0 (.glb)', 'OBJ/MTL', 'Offline 3D HTML Viewer'],
+        localPath: 'C:\\Users\\johna\\.gemini\\antigravity\\scratch\\alberta-lamptey-house-3d',
+        runCmd: 'node C:\\Users\\johna\\.gemini\\antigravity\\scratch\\alberta-lamptey-house-3d\\build_model.mjs',
+        deliverables: [
+          'generate_spec.mjs, build_model.mjs (ear-clipping triangulator + IFC4/GLB/OBJ exporters), and build_viewer.mjs',
+          'Standalone Alberta_Lamptey_Residence_3D_Viewer.html (zero internet/install) + shareable .zip',
+          'Automated 6-view orthographic/perspective render_checks.mjs proof sheets'
+        ],
+        links: []
+      },
+
+      /* ---------------- AI, MINISTRY & AUDIO ENGINES ---------------- */
+      {
+        id: 'SYS-12',
+        name: 'FreeShow Live Spanish Bible Translator Bridge',
+        category: 'ai',
+        surfaces: ['cli'],
+        status: 'READY FOR LIVE',
+        statusTag: 'teal',
+        date: 'Dec 2026',
+        caseStudy: null,
+        summary: 'Real-time Node.js + Gemini (gemini-3.5-flash-lite) bridge watching FreeShow’s REST/WebSocket API (:5506) to translate projected English Bible verses on the fly into natural biblical Spanish on a bottom-half overlay, plus a web controller (:3333).',
+        proof: 'Includes instant messy-reference autofill (e.g. "jn 3 16", "salmos 23 1"), phrase search, bilingual worship-song skip toggle, and Prev/Next verse stepping.',
+        stack: ['Node.js ESM', '@google/genai', 'FreeShow REST/WS API', 'Live Web UI (:3333)', 'Gemini Flash Lite'],
+        localPath: 'C:\\Users\\johna\\.gemini\\antigravity\\scratch\\freeshow-live-translator',
+        runCmd: 'Set-Location C:\\Users\\johna\\.gemini\\antigravity\\scratch\\freeshow-live-translator; npm start',
+        deliverables: [
+          'Live translator daemon (src/bridge.js, src/translator.js, src/freeshow.js) writing to {$variable_spanish_live}',
+          'Companion browser operator panel (http://localhost:3333) with fuzzy book parser (bible-books.js)',
+          'Pre-flight connection & Gemini diagnostics (npm run check:freeshow, npm run check:gemini)'
+        ],
+        links: []
+      },
+      {
+        id: 'SYS-13',
+        name: 'Studio Neural Vocal-Isolation & Audio Leveling Engine',
+        category: 'ai',
+        surfaces: ['cli'],
+        status: 'LOCAL DSP ENGINE',
+        statusTag: 'teal',
+        date: 'Nov 2026',
+        caseStudy: null,
+        summary: 'GPU-accelerated audio restoration & mastering pipeline running UVR Kim_Vocal_2.onnx (MDX-Net, 6144-pt mixed-radix FFT) via onnxruntime-node DirectML alongside Mid/Side spectral carving, sustained pad melting, and fast vocal-syllable expansion.',
+        proof: 'Achieves −12 to −16 dB backing-track reduction under live speech without pumping during speaker pauses.',
+        stack: ['Node.js', 'ONNX Runtime (DirectML)', 'MDX-Net Kim_Vocal_2', '6144-pt Mixed-Radix FFT', 'WAV F32 DSP'],
+        localPath: 'C:\\Users\\johna\\.gemini\\antigravity\\scratch\\audio-leveler',
+        runCmd: 'node C:\\Users\\johna\\.gemini\\antigravity\\scratch\\audio-leveler\\separate_vocals_mdx.js',
+        deliverables: [
+          'Neural vocal stem extractor (separate_vocals_mdx.js) with exact torch.stft-matched Hann windowing',
+          'Spectral Mid/Side + sustained chord ducking engine (process_audio.js) & vocal leveler (level_vocals.js)',
+          'Full master WAV/M4A verification pipeline'
+        ],
+        links: []
+      },
+
+      /* ---------------- VIDEO, MOTION & DOC STUDIO ENGINES ---------------- */
+      {
+        id: 'SYS-14',
+        name: 'Kinetic Edit Template Engine (Remotion + JSON)',
+        category: 'media',
+        surfaces: ['cli'],
+        status: 'STUDIO TEMPLATE',
+        statusTag: 'violet',
+        date: 'Nov 2026',
+        caseStudy: null,
+        summary: 'Code-driven 16:9 (1920×1080, 30fps) Remotion + React + Zod kinetic typography & video transition engine controlled entirely via template.config.json — zero locked elements.',
+        proof: '6 reusable high-impact motion mechanics (video-masked intro, diagonal strip unmask, horizontal bar stack, quadrant invert, difference-blend type, film-burn flash) + .ass/.srt subtitle burner.',
+        stack: ['Remotion', 'React', 'TypeScript', 'Zod Schema', 'JSON Config', 'FFmpeg Subtitles'],
+        localPath: 'C:\\Users\\johna\\.gemini\\antigravity\\scratch\\kinetic-edit-template',
+        runCmd: 'Set-Location C:\\Users\\johna\\.gemini\\antigravity\\scratch\\kinetic-edit-template; npm run dev',
+        deliverables: [
+          'Live Remotion Studio interactive sidebar editor backed by Zod schema validation',
+          'Composable motion components (KineticEdit.tsx, BraSubtitles.tsx) + sample generator',
+          'Automated CLI render & subtitle burn scripts (npm run render, burn-bra-subtitles.mjs)'
+        ],
+        links: []
+      },
+      {
+        id: 'SYS-15',
+        name: 'Apex Cerebro Promo Overlay Render Engine',
+        category: 'media',
+        surfaces: ['cli'],
+        status: 'SHIPPED ENGINE',
+        statusTag: 'violet',
+        date: 'Dec 2026',
+        caseStudy: null,
+        summary: 'Deterministic headless-Chrome CDP + FFmpeg motion-graphics render pipeline generating 2,874 frames of iOS notification, CRM Dynamic Island, and SaaS dashboard overlays directly into transparent ProRes 4444 alpha .mov and composited .mp4.',
+        proof: 'Smart active-range frame skipping + patch re-rendering (patch-render.mjs) + automated QA proof-sheet contact grids.',
+        stack: ['Node.js ESM', 'Chrome DevTools Protocol', 'FFmpeg ProRes 4444', 'HTML5/CSS3 Scene', 'QA Proof Sheets'],
+        localPath: 'C:\\Users\\johna\\.gemini\\antigravity\\scratch\\apex-promo-overlays',
+        runCmd: 'node C:\\Users\\johna\\.gemini\\antigravity\\scratch\\apex-promo-overlays\\render.mjs',
+        deliverables: [
+          'Full 95.8s transparent alpha overlay master (Apex_promo_overlays_alpha_ProRes4444.mov) & final comp',
+          'Scene choreography engine (scene.html), frame patcher (patch-render.mjs), and local review server',
+          '14-shot visual QA verification sheets (proofs/ & qa/)'
+        ],
+        links: []
+      },
+      {
+        id: 'SYS-16',
+        name: 'Apex Cerebro Brand System & Video Style Kit',
+        category: 'media',
+        surfaces: ['cli'],
+        status: 'REUSABLE KIT',
+        statusTag: 'violet',
+        date: 'Dec 2026',
+        caseStudy: null,
+        summary: 'Pixel-sampled client brand kit and 4-format SaaS motion-video blueprint featuring automated palette extraction, machine-readable design tokens, drop-in CSS theme, and a live 1920×1080 HTML starter canvas.',
+        proof: 'Codifies 4 reusable client explainer formats (90s Master, 45s Linear Journey, 50s 3-Step Stepper, 55s Click-by-Click App) with exact hex & audio-chime DNA.',
+        stack: ['Design Tokens JSON', 'CSS Custom Properties', 'Node Palette Extractor', '1920×1080 Canvas'],
+        localPath: 'C:\\Users\\johna\\.gemini\\antigravity\\scratch\\apex-brand-kit',
+        runCmd: 'start C:\\Users\\johna\\.gemini\\antigravity\\scratch\\apex-brand-kit\\starter-template.html',
+        deliverables: [
+          'tokens.json + drop-in apex-theme.css covering canvas gradients & 6 module colors',
+          'starter-template.html (live 1920×1080 canvas) + extract-palette.mjs',
+          'Permanent APEX_VIDEO_STYLE_GUIDE.md production playbook'
+        ],
+        links: []
+      },
+      {
+        id: 'SYS-17',
+        name: 'Transparent Broadcast Overlay Generators (iOS & Retro Boss)',
+        category: 'media',
+        surfaces: ['cli'],
+        status: 'SHIPPED ENGINES',
+        statusTag: 'violet',
+        date: 'Nov 2026',
+        caseStudy: null,
+        summary: 'Twin deterministic HTML5 → Headless Chrome CDP → FFmpeg ProRes 4444 RGBA alpha overlay & procedural sound-effect pipelines producing drop-in video-editor overlays (Retina iOS Notification Overlay + 8-Bit Final Boss Retro HUD).',
+        proof: 'Renders 16-bit alpha ProRes 4444 .mov + synchronized procedural WAV SFX + composited 1080p MP4 previews in one automated pass.',
+        stack: ['Node.js', 'Headless Chrome CDP', 'FFmpeg ProRes 4444 Alpha', 'Procedural WAV SFX', 'HTML/CSS'],
+        localPath: 'C:\\Users\\johna\\.gemini\\antigravity\\scratch\\ios-video-overlay',
+        runCmd: 'node C:\\Users\\johna\\.gemini\\antigravity\\scratch\\ios-video-overlay\\render_video.js',
+        deliverables: [
+          'ios-video-overlay: 741-frame Retina iOS overlay + procedural iOS SFX (render_sfx.js, render_video.js)',
+          'final-boss-overlay: 380-frame 8-bit retro boss HUD + synthesized chiptune SFX (C:\\Users\\johna\\.gemini\\antigravity\\scratch\\final-boss-overlay)',
+          'Both output transparent ProRes 4444 .mov + full composited .mp4 previews'
+        ],
+        links: []
+      },
+      {
+        id: 'SYS-18',
+        name: 'Procedural Festive Bokeh & Snow Overlay Engine (TLC)',
+        category: 'media',
+        surfaces: ['cli'],
+        status: 'LOCAL ENGINE',
+        statusTag: 'violet',
+        date: 'Dec 2026',
+        caseStudy: null,
+        summary: 'Pure-Node deterministic pixel-buffer video synthesizer using Mulberry32 PRNG to render animated warm fairy-light bokeh orbs and multi-depth snowfall piped directly into FFmpeg.',
+        proof: 'Generates seeded, reproducible snow-only and full festive overlay tracks across multiple winter color palettes.',
+        stack: ['Node.js', 'Mulberry32 PRNG', 'Raw Pixel Buffer', 'FFmpeg Pipe'],
+        localPath: 'C:\\Users\\johna\\.gemini\\antigravity\\scratch\\tlc-christmas-test',
+        runCmd: 'node C:\\Users\\johna\\.gemini\\antigravity\\scratch\\tlc-christmas-test\\generate_overlay.js full',
+        deliverables: [
+          'generate_overlay.js supporting snow-only and full fairy-bokeh render modes',
+          'Composited comparison sheets & Pine Crimson / Winter Gold test renders'
+        ],
+        links: []
+      },
+      {
+        id: 'SYS-19',
+        name: 'Programmatic PPTX Deck & Zero-Dep Vector PDF Generators',
+        category: 'media',
+        surfaces: ['cli'],
+        status: 'SHIPPED TOOLS',
+        statusTag: 'violet',
+        date: 'Dec 2026',
+        caseStudy: null,
+        summary: 'Code-driven document production scripts: an automated 9-slide NHS Outpatients Staff Survey PowerPoint builder (pptxgenjs + slide PNG preview exporter) and a zero-dependency raw PDF 1.4 vector travel itinerary + .ics generator.',
+        proof: 'Eliminates manual slide/PDF layout formatting with repeatable, brand-palette-locked scripts.',
+        stack: ['Node.js', 'PptxGenJS', 'Raw PDF 1.4 Vector', 'PowerShell Previewer', 'iCalendar (.ics)'],
+        localPath: 'C:\\Users\\johna\\.gemini\\antigravity\\scratch\\outpatients-staff-survey-presentation',
+        runCmd: 'node C:\\Users\\johna\\.gemini\\antigravity\\scratch\\outpatients-staff-survey-presentation\\build-deck.js',
+        deliverables: [
+          'outpatients-staff-survey-presentation: 9-slide NHS clinical palette PPTX compiler + export-previews.ps1',
+          'milan-trip-dec-2026: Raw WinAnsi A4 vector PDF 1.4 compiler (make_pdf.js) + HTML itinerary + .ics calendar file'
+        ],
+        links: []
+      },
+
+      /* ---------------- GLOBAL ANTIGRAVITY AI SKILLS ---------------- */
+      {
+        id: 'SYS-20',
+        name: 'PVS STAR Case Study Publisher (AI Skill + CLI)',
+        category: 'skills',
+        surfaces: ['skill', 'cli'],
+        status: 'GLOBAL AI SKILL',
+        statusTag: 'hl',
+        date: 'Dec 2026',
+        caseStudy: 'CS 05',
+        summary: 'Reusable global Antigravity AI skill + DOM-safe Node.js injector (add_case_study.mjs) that turns any newly shipped tool or workflow into an expandable STAR Case Study (CS XX) inside pvs/index.html with ASCII architecture diagrams and automated GitHub Pages push.',
+        proof: 'Powers zero-code-rot publishing of CS 06, CS 07, and CS 08 with mandatory --list and --dry-run safety verification.',
+        stack: ['Antigravity Skill', 'Node.js CLI', 'STAR JSON Schema', 'GitOps Automation', 'GitHub Pages'],
+        localPath: 'C:\\Users\\johna\\.gemini\\config\\skills\\pvs-case-study',
+        runCmd: 'node C:\\Users\\johna\\.gemini\\config\\skills\\pvs-case-study\\scripts\\add_case_study.mjs --list',
+        deliverables: [
+          'SKILL.md + references/star_template.md enforcing zero fabricated metrics & Solutions Architect framing',
+          'scripts/add_case_study.mjs (--list / --dry-run / --apply) targeting pvs/index.html',
+          'Part of 4 global custom skills alongside cde-model-ingest, edocs-asite-sync, and revit-ddm-audit'
+        ],
+        links: [
+          { label: 'View Portfolio →', href: '../pvs/index.html#sec-08', primary: true, external: false }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       STATE & PERSISTENCE (habakuk_os_pinned_apps)
+       ========================================================================== */
+    const PIN_KEY = 'habakuk_os_pinned_apps';
+    let activeCategory = 'all';
+    let activeSurface = 'all';
+    let activeView = 'cards';
+    let searchQuery = '';
+
+    function getPinnedIds() {
+      try {
+        const raw = localStorage.getItem(PIN_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function savePinnedIds(ids) {
+      try { localStorage.setItem(PIN_KEY, JSON.stringify(ids)); } catch (e) {}
+    }
+
+    function togglePin(id) {
+      const pins = getPinnedIds();
+      const idx = pins.indexOf(id);
+      if (idx === -1) pins.push(id);
+      else pins.splice(idx, 1);
+      savePinnedIds(pins);
+      renderPinnedDock();
+      renderCatalog();
+    }
+
+    /* ==========================================================================
+       TOAST & CLIPBOARD
+       ========================================================================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('copy-toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Copied ' + (label || 'to clipboard'));
+        }).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Copied ' + (label || 'to clipboard')); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function escHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* ==========================================================================
+       KPI STRIP & INTERACTIVE SVG DISTRIBUTION BAR
+       ========================================================================== */
+    function renderKpisAndDist() {
+      const total = INVENTORY.length;
+      const liveCount = INVENTORY.filter((i) => i.surfaces.includes('live')).length;
+      const webCount = INVENTORY.filter((i) => i.category === 'web').length;
+      const contechCount = INVENTORY.filter((i) => i.category === 'contech').length;
+      const studioCount = INVENTORY.filter((i) => ['ai', 'media', 'skills'].includes(i.category)).length;
+
+      document.getElementById('kpi-total').textContent = String(total);
+      document.getElementById('kpi-live-count').textContent = liveCount + ' Live Web';
+      document.getElementById('kpi-web').textContent = String(webCount);
+      document.getElementById('kpi-contech').textContent = String(contechCount);
+      document.getElementById('kpi-studio').textContent = String(studioCount);
+
+      const box = document.getElementById('dist-svg-box');
+      if (!box) return;
+
+      const cats = ['web', 'contech', 'ai', 'media', 'skills'];
+      const segs = cats.map((k) => ({
+        key: k,
+        label: CATEGORY_META[k].label,
+        color: CATEGORY_META[k].color,
+        count: INVENTORY.filter((i) => i.category === k).length
+      }));
+
+      const W = 1120, H = 96, barX = 0, barY = 26, barW = 1120, barH = 26;
+      let cursor = barX;
+      let rects = '';
+      let labels = '';
+      let legend = '';
+
+      segs.forEach((s, idx) => {
+        if (s.count <= 0) return;
+        const pct = Math.round((s.count / total) * 100);
+        const w = (s.count / total) * barW;
+        const cx = cursor + w / 2;
+        const isDim = activeCategory !== 'all' && activeCategory !== s.key;
+        const op = isDim ? '0.28' : '1';
+
+        rects += `<g class="dist-seg" data-cat-pick="${s.key}" style="cursor:pointer;">
+          <rect x="${cursor.toFixed(1)}" y="${barY}" width="${Math.max(4, w - 2).toFixed(1)}" height="${barH}" fill="${s.color}" opacity="${op}">
+            <title>${s.label}: ${s.count} (${pct}%) — Click to filter</title>
+          </rect>
+        </g>`;
+
+        if (w > 64) {
+          labels += `<text x="${cx.toFixed(1)}" y="${barY - 8}" text-anchor="middle" fill="${isDim ? 'var(--ink-3)' : 'var(--ink)'}" font-family="var(--font-mono)" font-size="11" font-weight="700">${s.count} (${pct}%)</text>`;
+        }
+
+        const lx = idx * 224;
+        legend += `<g class="dist-seg" data-cat-pick="${s.key}" style="cursor:pointer;" opacity="${op}">
+          <rect x="${lx}" y="72" width="10" height="10" fill="${s.color}"/>
+          <text x="${lx + 16}" y="81" fill="var(--ink-2)" font-family="var(--font-mono)" font-size="11" font-weight="${activeCategory === s.key ? '700' : '500'}">${s.label} (${s.count})</text>
+        </g>`;
+
+        cursor += w;
+      });
+
+      box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Portfolio distribution by domain">
+        ${labels}
+        ${rects}
+        <line x1="0" y1="62" x2="${W}" y2="62" stroke="var(--rule)" stroke-width="1"/>
+        ${legend}
+      </svg>`;
+
+      box.querySelectorAll('.dist-seg').forEach((g) => {
+        g.addEventListener('click', () => {
+          const picked = g.getAttribute('data-cat-pick');
+          setCategoryFilter(activeCategory === picked ? 'all' : picked);
+        });
+      });
+
+      const activeLbl = document.getElementById('dist-active-label');
+      if (activeLbl) {
+        activeLbl.textContent = activeCategory === 'all'
+          ? 'SHOWING ALL ' + total + ' SYSTEMS'
+          : 'FILTERED: ' + CATEGORY_META[activeCategory].label.toUpperCase() + ' (CLICK AGAIN TO RESET)';
+      }
+    }
+
+    /* ==========================================================================
+       PINNED DOCK
+       ========================================================================== */
+    function renderPinnedDock() {
+      const dock = document.getElementById('pinned-dock');
+      const chips = document.getElementById('pinned-chips');
+      const pins = getPinnedIds();
+      const items = pins.map((id) => INVENTORY.find((x) => x.id === id)).filter(Boolean);
+
+      if (!dock || !chips) return;
+      if (items.length === 0) {
+        dock.classList.remove('visible');
+        chips.innerHTML = '';
+        return;
+      }
+
+      dock.classList.add('visible');
+      chips.innerHTML = items.map((item) => {
+        const primaryLink = item.links.find((l) => l.primary) || item.links[0];
+        if (primaryLink) {
+          const targetAttr = primaryLink.external ? ' target="_blank" rel="noopener"' : '';
+          return `<a href="${escHtml(primaryLink.href)}"${targetAttr} class="pinned-chip">
+            <span class="pinned-chip-code">${escHtml(item.id)}</span>
+            <span>${escHtml(item.name)}</span>
+            <span style="color:var(--sig-5);">${primaryLink.external ? '&#8599;' : '&rarr;'}</span>
+          </a>`;
+        }
+        return `<button type="button" class="pinned-chip" data-copy-path="${escHtml(item.localPath)}" style="cursor:pointer;">
+          <span class="pinned-chip-code">${escHtml(item.id)}</span>
+          <span>${escHtml(item.name)}</span>
+          <span style="color:var(--sig-5);">Copy Path</span>
+        </button>`;
+      }).join('');
+
+      chips.querySelectorAll('[data-copy-path]').forEach((btn) => {
+        btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy-path'), 'local path'));
+      });
+    }
+
+    /* ==========================================================================
+       FILTER & RENDER CATALOG
+       ========================================================================== */
+    function getFilteredItems() {
+      const q = searchQuery.trim().toLowerCase();
+      return INVENTORY.filter((item) => {
+        const catOk = activeCategory === 'all'
+          || item.category === activeCategory
+          || (activeCategory === 'skills' && item.surfaces.includes('skill'));
+        const surfOk = activeSurface === 'all' || item.surfaces.includes(activeSurface);
+        if (!catOk || !surfOk) return false;
+        if (!q) return true;
+        const haystack = [
+          item.id,
+          item.name,
+          item.status,
+          item.caseStudy || '',
+          item.summary,
+          item.proof,
+          item.localPath,
+          item.stack.join(' '),
+          item.deliverables.join(' '),
+          CATEGORY_META[item.category].label
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    function renderCatalog() {
+      const items = getFilteredItems();
+      const pins = getPinnedIds();
+      const grid = document.getElementById('systems-grid');
+      const tableWrap = document.getElementById('systems-table-wrap');
+      const tbody = document.getElementById('systems-table-body');
+      const empty = document.getElementById('empty-state');
+      const countMeta = document.getElementById('catalog-count-meta');
+
+      if (countMeta) {
+        countMeta.textContent = items.length + ' OF ' + INVENTORY.length + ' SYSTEMS VISIBLE';
+      }
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        tbody.innerHTML = '';
+        empty.classList.add('visible');
+        grid.classList.add('hidden');
+        tableWrap.classList.remove('active');
+        return;
+      }
+
+      empty.classList.remove('visible');
+      grid.classList.toggle('hidden', activeView !== 'cards');
+      tableWrap.classList.toggle('active', activeView === 'table');
+
+      // Render Cards
+      grid.innerHTML = items.map((item) => {
+        const cat = CATEGORY_META[item.category];
+        const isPinned = pins.includes(item.id);
+        const csBadge = item.caseStudy
+          ? `<a href="../pvs/index.html#sec-08" class="folio-tag amber" style="text-decoration:none;font-weight:700;">${escHtml(item.caseStudy)}</a>`
+          : '';
+
+        const stackHtml = item.stack.map((s) => `<span class="stack-chip">${escHtml(s)}</span>`).join('');
+        const delivHtml = item.deliverables.map((d) => `<li>${escHtml(d)}</li>`).join('');
+
+        const actionBtns = item.links.map((l) => {
+          const target = l.external ? ' target="_blank" rel="noopener"' : '';
+          const cls = l.primary ? 'sys-btn primary' : 'sys-btn';
+          return `<a href="${escHtml(l.href)}"${target} class="${cls}">${escHtml(l.label)}</a>`;
+        }).join('');
+
+        const copyBtn = `<button type="button" class="sys-btn" data-copy-path="${escHtml(item.localPath)}">Copy Path</button>`;
+
+        return `
+          <article class="sys-card cat-${escHtml(item.category)}" id="card-${escHtml(item.id)}">
+            <div>
+              <div class="sys-head">
+                <div class="sys-badges">
+                  <span class="sys-code">${escHtml(item.id)}</span>
+                  <span class="folio-tag ${cat.tagClass}">${escHtml(cat.label)}</span>
+                  <span class="folio-tag ${escHtml(item.statusTag)}">${escHtml(item.status)}</span>
+                  ${csBadge}
+                </div>
+                <button type="button" class="sys-pin-btn${isPinned ? ' pinned' : ''}" data-pin-id="${escHtml(item.id)}" title="${isPinned ? 'Unpin from Quick-Launch' : 'Pin to Quick-Launch'}">
+                  ${isPinned ? '&#9733; Pinned' : '&#9734; Pin'}
+                </button>
+              </div>
+
+              <h2 class="sys-title">${escHtml(item.name)}</h2>
+              <p class="sys-desc">${escHtml(item.summary)}</p>
+
+              <div class="sys-proof">
+                <strong>VERIFIED PROOF // </strong>${escHtml(item.proof)}
+              </div>
+
+              <div class="sys-stack">${stackHtml}</div>
+            </div>
+
+            <div>
+              <details class="sys-details">
+                <summary>
+                  <span>Inspect Local Path, Run Command &amp; Components</span>
+                  <span>&#9662;</span>
+                </summary>
+                <div class="runbook-box">
+                  <div class="runbook-row">
+                    <div class="runbook-label">
+                      <span>Local Source Path</span>
+                      <button type="button" class="copy-inline-btn" data-copy-val="${escHtml(item.localPath)}" data-copy-lbl="path">Copy</button>
+                    </div>
+                    <div class="runbook-code">${escHtml(item.localPath)}</div>
+                  </div>
+                  <div class="runbook-row">
+                    <div class="runbook-label">
+                      <span>Launch / Run Command</span>
+                      <button type="button" class="copy-inline-btn" data-copy-val="${escHtml(item.runCmd)}" data-copy-lbl="command">Copy</button>
+                    </div>
+                    <div class="runbook-code">${escHtml(item.runCmd)}</div>
+                  </div>
+                  <div class="runbook-row">
+                    <div class="runbook-label"><span>Shipped Deliverables</span></div>
+                    <ul class="runbook-deliverables">${delivHtml}</ul>
+                  </div>
+                </div>
+              </details>
+
+              <div class="sys-footer">
+                <div class="sys-actions">
+                  ${actionBtns}
+                  ${copyBtn}
+                </div>
+                <span class="sys-date">${escHtml(item.date)}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Render Table Rows
+      tbody.innerHTML = items.map((item) => {
+        const cat = CATEGORY_META[item.category];
+        const primaryLink = item.links.find((l) => l.primary) || item.links[0];
+        const launchHtml = primaryLink
+          ? `<a href="${escHtml(primaryLink.href)}"${primaryLink.external ? ' target="_blank" rel="noopener"' : ''} class="sys-btn primary">${escHtml(primaryLink.label)}</a>`
+          : `<button type="button" class="sys-btn" data-copy-path="${escHtml(item.localPath)}">Copy Path</button>`;
+
+        return `
+          <tr>
+            <td style="font-family:var(--font-mono);font-weight:700;white-space:nowrap;">${escHtml(item.id)}${item.caseStudy ? '<br><span style="color:var(--sig-5);font-size:10px;">' + escHtml(item.caseStudy) + '</span>' : ''}</td>
+            <td>
+              <span class="tbl-name">${escHtml(item.name)}</span>
+              <span class="tbl-sub">${escHtml(item.proof)}</span>
+            </td>
+            <td style="white-space:nowrap;"><span class="folio-tag ${cat.tagClass}">${escHtml(cat.label)}</span></td>
+            <td style="white-space:nowrap;"><span class="folio-tag ${escHtml(item.statusTag)}">${escHtml(item.status)}</span></td>
+            <td style="font-family:var(--font-mono);font-size:11px;">${escHtml(item.stack.slice(0, 4).join(' · '))}</td>
+            <td style="white-space:nowrap;">${launchHtml}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Bind dynamic card/table buttons
+      document.querySelectorAll('[data-pin-id]').forEach((btn) => {
+        btn.addEventListener('click', () => togglePin(btn.getAttribute('data-pin-id')));
+      });
+
+      document.querySelectorAll('[data-copy-path]').forEach((btn) => {
+        btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy-path'), 'local path'));
+      });
+
+      document.querySelectorAll('[data-copy-val]').forEach((btn) => {
+        btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy-val'), btn.getAttribute('data-copy-lbl')));
+      });
+    }
+
+    function setCategoryFilter(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('#cat-filter-bar .seg-btn').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-cat') === cat);
+      });
+      renderKpisAndDist();
+      renderCatalog();
+    }
+
+    function setSurfaceFilter(surf) {
+      activeSurface = surf;
+      document.querySelectorAll('#surface-filter-bar .surface-pill').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-surface') === surf);
+      });
+      renderCatalog();
+    }
+
+    /* ==========================================================================
+       EXPORT CSV / JSON
+       ========================================================================== */
+    function downloadBlob(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCsv() {
+      const rows = [['ID', 'Name', 'Category', 'Status', 'Case Study', 'Date', 'Stack', 'Local Path', 'Live URL', 'Proof']];
+      INVENTORY.forEach((i) => {
+        const live = (i.links.find((l) => l.external) || i.links[0] || {}).href || '';
+        rows.push([
+          i.id, i.name, CATEGORY_META[i.category].label, i.status, i.caseStudy || '',
+          i.date, i.stack.join('; '), i.localPath, live, i.proof
+        ]);
+      });
+      const csv = rows.map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+      downloadBlob(csv, 'habakuk_apps_and_engines.csv', 'text/csv;charset=utf-8;');
+      showToast('Exported habakuk_apps_and_engines.csv');
+    }
+
+    function exportJson() {
+      downloadBlob(JSON.stringify(INVENTORY, null, 2), 'habakuk_apps_and_engines.json', 'application/json;charset=utf-8;');
+      showToast('Exported habakuk_apps_and_engines.json');
+    }
+
+    /* ==========================================================================
+       INIT
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.FolioOS) {
+        window.FolioOS.init({ appId: 'apps', pageCode: '00A', label: 'Apps & Engines', rootPrefix: '../' });
+      }
+
+      document.querySelectorAll('#cat-filter-bar .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setCategoryFilter(btn.getAttribute('data-cat')));
+      });
+
+      document.querySelectorAll('#surface-filter-bar .surface-pill').forEach((btn) => {
+        btn.addEventListener('click', () => setSurfaceFilter(btn.getAttribute('data-surface')));
+      });
+
+      document.querySelectorAll('#view-mode-bar .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeView = btn.getAttribute('data-view');
+          document.querySelectorAll('#view-mode-bar .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          renderCatalog();
+        });
+      });
+
+      const searchEl = document.getElementById('sys-search');
+      searchEl?.addEventListener('input', (e) => {
+        searchQuery = e.target.value || '';
+        renderCatalog();
+      });
+
+      document.getElementById('reset-filters-btn')?.addEventListener('click', () => {
+        searchQuery = '';
+        if (searchEl) searchEl.value = '';
+        setSurfaceFilter('all');
+        setCategoryFilter('all');
+      });
+
+      document.getElementById('clear-pins-btn')?.addEventListener('click', () => {
+        savePinnedIds([]);
+        renderPinnedDock();
+        renderCatalog();
+        showToast('Cleared pinned quick-launch bar');
+      });
+
+      document.getElementById('export-csv-btn')?.addEventListener('click', exportCsv);
+      document.getElementById('export-json-btn')?.addEventListener('click', exportJson);
+
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy'), 'path'));
+      });
+
+      // Press '/' to focus search
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (e.key === '/' && tag !== 'input' && tag !== 'textarea') {
+          e.preventDefault();
+          searchEl?.focus();
+        } else if (e.key === 'Escape' && document.activeElement === searchEl) {
+          searchEl.blur();
+        }
+      });
+
+      renderKpisAndDist();
+      renderPinnedDock();
+      renderCatalog();
+    });
+  </script>
+</body>
+</html>

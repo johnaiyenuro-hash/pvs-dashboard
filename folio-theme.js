@@ -29,6 +29,7 @@
   const PILLARS = [
     { id: 'hub',     code: '000', label: 'Hub',     path: 'index.html' },
     { id: 'today',   code: '00T', label: 'Today',   path: 'today.html' },
+    { id: 'apps',    code: '00A', label: 'Apps',    path: 'apps/index.html' },
     { id: 'pvs',     code: '001', label: 'PVS',     path: 'pvs/index.html' },
     { id: 'spanish', code: '010', label: 'Spanish', path: 'spanish/index.html' },
     { id: 'p2p',     code: '020', label: 'P2P',     path: 'p2p/index.html' },
@@ -89,7 +90,7 @@
 
   function detectRootPrefix() {
     const p = (window.location && window.location.pathname) ? window.location.pathname.replace(/\\/g, '/') : '';
-    const isSubdir = /\/(pvs|spanish|p2p|mercor|health)(\/|$)/i.test(p);
+    const isSubdir = /\/(apps|pvs|spanish|p2p|mercor|health)(\/|$)/i.test(p);
     return isSubdir ? '../' : './';
   }
 
