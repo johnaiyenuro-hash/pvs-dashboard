@@ -3,10 +3,10 @@
  * Habakuk Operational OS // Single Pane of Glass
  * 
  * Rules:
- * 1. Core Source of Truth: PVS & Spanish Vision Systems
- * 2. Primary Levers: 2 high-leverage bottleneck levers (PVS & Spanish)
+ * 1. Core Source of Truth: PVS & PIN2PLATE Venture Vision Systems
+ * 2. Primary Levers: 2 high-leverage bottleneck levers (PVS & Pin2Plate)
  * 3. Zero-Git Daily State: Checked items persist in localStorage keyed by date (YYYY-MM-DD), auto-reset at midnight
- * 4. Context-Aware Paths: Supports root (index.html, today.html) and subdirectories (/pvs/, /spanish/)
+ * 4. Context-Aware Paths: Supports root (index.html, today.html) and subdirectories (/pvs/, /p2p/, /spanish/)
  */
 
 (function(window) {
@@ -15,10 +15,11 @@
   function getPathInfo() {
     const p = (window.location && window.location.pathname) ? window.location.pathname.replace(/\\/g, '/') : '';
     const isInsidePvs = p.includes('/pvs/') || p.endsWith('/pvs') || p.endsWith('/pvs/index.html');
+    const isInsideP2p = p.includes('/p2p/') || p.endsWith('/p2p') || p.endsWith('/p2p/index.html');
     const isInsideSpanish = p.includes('/spanish/') || p.endsWith('/spanish') || p.endsWith('/spanish/index.html');
-    const isSubdir = isInsidePvs || isInsideSpanish || p.includes('/mercor/') || p.includes('/health/');
+    const isSubdir = isInsidePvs || isInsideP2p || isInsideSpanish || p.includes('/mercor/') || p.includes('/health/') || p.includes('/apps/');
     const rootPrefix = isSubdir ? '../' : './';
-    return { isInsidePvs, isInsideSpanish, isSubdir, rootPrefix };
+    return { isInsidePvs, isInsideP2p, isInsideSpanish, isSubdir, rootPrefix };
   }
 
   const PILLARS_CONFIG = [
@@ -34,24 +35,28 @@
       defaultTag: 'NOW // FOCUS'
     },
     {
-      id: 'spanish',
-      name: 'Spanish Vision System',
-      shortName: 'Spanish',
-      color: '#4a9fff',
-      tagClass: 'tag-spanish',
-      defaultTargetId: 'spanish_vocab_input',
-      defaultTitle: 'Daily Spanish Vocabulary Input (15 words)',
-      defaultDesc: '1,000 Most Common Spanish Words high-frequency deck (Memrise/Anki)',
-      defaultTag: '15 MIN'
+      id: 'p2p',
+      name: 'PIN2PLATE Venture OS',
+      shortName: 'Pin2Plate',
+      color: '#fb7185',
+      tagClass: 'tag-p2p',
+      defaultTargetId: 'p2p_active_lever',
+      defaultTitle: 'PIN2PLATE: Safe Brand Launch & Organic Viral Hook',
+      defaultDesc: 'Trademark-safe rebrand, first 3 viral 15s demos & 50 UK beta cookers (Tesco/Asda)',
+      defaultTag: 'NOW // VENTURE'
     }
   ];
 
   function getPillarUrl(pillarId, targetId) {
-    const { isInsidePvs, isInsideSpanish, rootPrefix } = getPathInfo();
-    const anchor = '#' + (targetId || (pillarId === 'pvs' ? 'excel_adv' : 'spanish_vocab_input'));
+    const { isInsidePvs, isInsideP2p, isInsideSpanish, rootPrefix } = getPathInfo();
+    const defaultAnchor = pillarId === 'pvs' ? 'excel_adv' : (pillarId === 'p2p' ? 'p2p_active_lever' : 'spanish_vocab_input');
+    const anchor = '#' + (targetId || defaultAnchor);
     
     if (pillarId === 'pvs') {
       return isInsidePvs ? anchor : (rootPrefix + 'pvs/index.html' + anchor);
+    }
+    if (pillarId === 'p2p') {
+      return isInsideP2p ? anchor : (rootPrefix + 'p2p/index.html' + anchor);
     }
     if (pillarId === 'spanish') {
       return isInsideSpanish ? anchor : (rootPrefix + 'spanish/index.html' + anchor);
@@ -96,16 +101,19 @@
   }
 
   async function queryPillarTarget(pillar) {
-    const { isInsidePvs, isInsideSpanish, rootPrefix } = getPathInfo();
+    const { isInsidePvs, isInsideP2p, isInsideSpanish, rootPrefix } = getPathInfo();
 
     // 1. Direct live DOM inspection if currently on that page
-    if ((pillar.id === 'pvs' && isInsidePvs) || (pillar.id === 'spanish' && isInsideSpanish)) {
+    if ((pillar.id === 'pvs' && isInsidePvs) || (pillar.id === 'p2p' && isInsideP2p) || (pillar.id === 'spanish' && isInsideSpanish)) {
       try {
         let activeEl = null;
         if (pillar.id === 'pvs') {
           activeEl = document.querySelector('[data-status="now"]') ||
                      document.querySelector('#excel_adv, [data-task-id="excel_adv"]') ||
                      document.querySelector('#solibri_qa, [data-task-id="solibri_qa"]');
+        } else if (pillar.id === 'p2p') {
+          activeEl = document.querySelector('[data-pillar="p2p"][data-status="now"]') ||
+                     document.querySelector('#p2p_active_lever, [data-task-id="p2p_active_lever"]');
         } else {
           activeEl = document.querySelector('[data-pillar="spanish"][data-status="now"]') ||
                      document.querySelector('#spanish_vocab_input, [data-task-id="spanish_vocab_input"]');
@@ -146,7 +154,10 @@
         const doc = new DOMParser().parseFromString(html, 'text/html');
         
         let activeEl = null;
-        if (pillar.id === 'spanish') {
+        if (pillar.id === 'p2p') {
+          activeEl = doc.querySelector('[data-pillar="p2p"][data-status="now"]') ||
+                     doc.querySelector('#p2p_active_lever, [data-task-id="p2p_active_lever"]');
+        } else if (pillar.id === 'spanish') {
           activeEl = doc.querySelector('[data-pillar="spanish"][data-status="now"]') ||
                      doc.querySelector('#spanish_vocab_input, [data-task-id="spanish_vocab_input"]');
         } else {
@@ -214,7 +225,7 @@
           <div class="rhythm-header-left">
             <div class="rhythm-badge">PARETO 80/20 // THE VITAL 20%</div>
             <h2 class="rhythm-title">Today's High-Leverage Focus</h2>
-            <p class="rhythm-subtitle">The 20% Input Yielding 80% Life &amp; Career ROI &bull; Solutions Architect &amp; Spain DNV</p>
+            <p class="rhythm-subtitle">The 20% Input Yielding 80% Life &amp; Career ROI &bull; Solutions Architect &amp; PIN2PLATE Venture</p>
           </div>
           <div class="rhythm-header-right">
             <div class="date-pill">${todayStr}</div>

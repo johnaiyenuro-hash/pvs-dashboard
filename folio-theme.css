@@ -824,10 +824,12 @@ html {
 }
 
 #daily-rhythm-container .lever-card.pvs-card { border-left: 3px solid var(--sig-5) !important; }
+#daily-rhythm-container .lever-card.p2p-card { border-left: 3px solid var(--sig-rose) !important; }
 #daily-rhythm-container .lever-card.spanish-card { border-left: 3px solid var(--sig-1) !important; }
 #daily-rhythm-container .lever-card.completed { background: var(--paper-inset) !important; border-color: var(--sig-4) !important; }
 
 #daily-rhythm-container .tag-prof { background: color-mix(in srgb, var(--sig-5) 14%, transparent) !important; color: var(--sig-5) !important; border: 1px solid var(--sig-5) !important; }
+#daily-rhythm-container .tag-p2p { background: color-mix(in srgb, var(--sig-rose) 14%, transparent) !important; color: var(--sig-rose) !important; border: 1px solid var(--sig-rose) !important; }
 #daily-rhythm-container .tag-spanish { background: color-mix(in srgb, var(--sig-1) 14%, transparent) !important; color: var(--sig-1) !important; border: 1px solid var(--sig-1) !important; }
 
 #daily-rhythm-container .lever-title-link { font-family: var(--font-sans) !important; color: var(--ink) !important; }

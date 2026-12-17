@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../daily-rhythm.css?v=20261112b">
+  <link rel="stylesheet" href="../daily-rhythm.css?v=20261217">
   <style>
     /* ==========================================================================
        FOLIO // SWISS-EDITORIAL PERSONAL VISION SYSTEM (v29)
@@ -1169,6 +1169,7 @@
     }
 
     #daily-rhythm-container .lever-card.pvs-card { border-left: 3px solid var(--sig-5); }
+    #daily-rhythm-container .lever-card.p2p-card { border-left: 3px solid var(--sig-rose); }
     #daily-rhythm-container .lever-card.spanish-card { border-left: 3px solid var(--sig-1); }
 
     #daily-rhythm-container .lever-card.completed {
@@ -1180,6 +1181,12 @@
       background: color-mix(in srgb, var(--sig-5) 14%, transparent);
       color: var(--sig-5);
       border: 1px solid var(--sig-5);
+    }
+
+    #daily-rhythm-container .tag-p2p {
+      background: color-mix(in srgb, var(--sig-rose) 14%, transparent);
+      color: var(--sig-rose);
+      border: 1px solid var(--sig-rose);
     }
 
     #daily-rhythm-container .tag-spanish {
@@ -2324,7 +2331,7 @@
           <span class="spread-num">012</span>
           <span>SECTION 02 &mdash; DAILY RHYTHM EXECUTION HUD</span>
         </div>
-        <span>AUTO-RESETS AT MIDNIGHT // SYNCED WITH SPANISH &amp; PVS PILLARS</span>
+        <span>AUTO-RESETS AT MIDNIGHT // SYNCED WITH PVS &amp; PIN2PLATE PILLARS</span>
       </div>
       <div id="daily-rhythm-container" style="width: 100%;"></div>
     </section>
@@ -3969,6 +3976,6 @@
       }
     };
   </script>
-  <script src="../daily-rhythm.js?v=20261118"></script>
+  <script src="../daily-rhythm.js?v=20261217"></script>
 </body>
 </html>

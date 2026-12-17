@@ -271,6 +271,7 @@ body, button, input {
 }
 
 .lever-card.pvs-card { border-left: 3px solid var(--ios-yellow); }
+.lever-card.p2p-card { border-left: 3px solid var(--ios-pink); }
 .lever-card.spanish-card { border-left: 3px solid var(--ios-blue); }
 .lever-card.dnv-card { border-left: 3px solid var(--ios-teal); }
 .lever-card.mercor-card { border-left: 3px solid var(--ios-purple); }
