@@ -3152,7 +3152,77 @@
             </div>
           </div>
         </details>
+
+    <details class="cs-details">
+      <summary>
+        <div class="cs-num" style="background: #2a3a1a; color: var(--accent);">CS 09</div>
+        <div class="cs-title">
+          <strong>Edocs Global Admin Bulk Permission Automation Suite (Glider &mdash; Live):</strong> Zero-dependency Windows UI Automation engine and offline Excel-to-JSON Job Builder for Edocs Global Admin V2, automating multi-section bulk user grants, Site Admin promotions, and removals across hundreds of live properties with 895,788 verified DB steps and 0 failures.
+        </div>
+        <div class="cs-toggle-badge">STAR Breakdown &#9662;</div>
+      </summary>
+      <div class="cs-body">
+        <div class="role-meta" style="margin-top: 0; margin-bottom: 12px;">
+          <div class="role-pill highlight">Live Production Proof: 2,003 Users / 149 Sites / 895,788 Steps (0 Failed)</div>
+          <div class="role-pill">Target: ConTech Solutions Architect (£85k–£110k+)</div>
+          <div class="role-pill">Stack: Windows PowerShell 5.1, UI Automation, Win32 API, Offline HTML/JS (.xlsx)</div>
+        </div>
+
+        <div class="cs-section-title">1. Situation (The Problem &amp; Operational Context)</div>
+        <ul class="cs-list">
+          <li><strong>The Operational Problem:</strong> Onboarding large client portfolios in <code>Edocs.GlobalAdmin.V2.exe</code> (a compiled WinForms desktop admin tool) required manually searching properties, ticking hundreds of section checkboxes, pasting batches of 100 emails, setting security roles, and typing the server confirmation name for every batch. At 39 to 56 minutes per 100-user batch on <code>server-EU</code>, a 2,003-user onboarding load spanned over 14 hours of repetitive, error-prone manual babysitting.</li>
+          <li><strong>Real-World Constraints:</strong> 
+            <ul class="cs-list" style="margin-top: 4px;">
+              <li><strong>No Source Code or Backend API Access:</strong> Compiled desktop <code>.exe</code> writing directly to production databases, ruling out exe patching or direct SQL access and requiring strictly sanctioned UI-level automation.</li>
+              <li><strong>WinForms UI Automation Pitfalls:</strong> Standard UIA <code>TogglePattern</code> failed to fire WinForms <code>AfterCheck</code> child-document cascading; modal <code>ShowDialog()</code> popups blocked synchronous automation; and afternoon VPN/TCP drops interrupted long-running batches.</li>
+              <li><strong>Complex Permission Matrices:</strong> Client Excel matrices span merged multi-section headers, child documents, <code>No Access</code> blanks, and distinct UI actions (<code>Apply roles</code> checkboxes vs. top-level <code>Make site admin</code> button vs. <code>Remove selected users</code>).</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="cs-section-title">2. Task (The Engineering Objective)</div>
+        <ul class="cs-list">
+          <li><strong>Engineering Objective:</strong> Build a reusable, hands-free batch automation tool that any team member can configure from client Excel sheets (Sites list + Users &amp; Permissions Matrix) and run safely across multiple sections with zero external installs.</li>
+          <li><strong>Design Principles:</strong> 
+            <ul class="cs-list" style="margin-top: 4px;">
+              <li><strong>Zero Friction &amp; Offline-First:</strong> Pure built-in Windows PowerShell 5.1 and a single-file offline HTML/JS <code>.xlsx</code> parser (<code>DecompressionStream('deflate-raw')</code> + <code>DOMParser</code>) &mdash; zero installs, zero cloud uploads.</li>
+              <li><strong>Fail-Closed Production Safety:</strong> Server window-title lock (<code>@ server-EU</code> + <code>WindowsForms*</code> class), read-only dry-run preview, strict role-checkbox verification, full <code>Confirm action</code> dialog inspection (blocking unintended <code>Remove</code> / <code>delete</code> / wrong-role actions), and exclusion filters (<code>Delete</code>, <code>UAT</code>, <code>DO NOT USE</code>).</li>
+              <li><strong>Resilience &amp; Executive Auditability:</strong> Automatic transient TCP-drop retry (up to 3 attempts), per-batch JSON checkpointing (<code>R</code> to resume), Windows keep-awake (<code>SetThreadExecutionState</code>), and shareable Glider-branded HTML run reports.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="cs-section-title">3. Action (The Architectural Implementation)</div>
+        <div class="ascii-chart" style="margin-top: 6px; margin-bottom: 10px; background: var(--surface);">[ Users Matrix .xlsx ] + [ Sites List .xlsx / .csv ]
+         |
+         +-&gt; Offline Browser Job Builder (Merged Headers -&gt; Stages, Site Admin vs Roles, Skip 'No Access')
+         v
+[ job.json + 1-Click .bat Launcher ] -&gt; [ Read-Only Dry-Run Preview ]
+         |
+         +-&gt; PowerShell 5.1 UIA + Win32 Engine (VK_SPACE Cascade, Non-Blocking BM_CLICK, Confirm Inspection)
+         v
+[ Edocs Global Admin V2 ] -&gt; [ Batch Checkpoint + Auto-Retry ] -&gt; [ Glider HTML Audit Report ]</div>
+        <ul class="cs-list">
+          <li><strong>Offline Excel-to-Stage Builder (Glider Brand Standard):</strong> Built <code>Edocs-GlobalAdmin-Automation-Hub.html</code> matching Glider's internal LOI Upload Checker visual template. Dropping a client permissions <code>.xlsx</code> parses merged section headers and child columns locally in-browser, automatically separates <code>Site Admin</code> (<code>MakeSiteAdmin</code> at <code>SITE_LEVEL</code>) from security roles (<code>Read Only</code>, <code>Reviewer</code>, <code>Reviewer with Edit</code>, <code>Document Admin</code>, <code>User Admin</code>), skips <code>No Access</code> / blank rows, and exports paired <code>job.json</code> + 1-click <code>.bat</code> files.</li>
+          <li><strong>Hardened Win32 / UI Automation Runner (<code>Invoke-EdocsUniversalJob.ps1</code>):</strong> Solved WinForms tree-cascade bugs via <code>SelectionItemPattern.Select()</code> + native Win32 <code>SendMessage(WM_KEYDOWN/WM_CHAR/WM_KEYUP, VK_SPACE)</code>, used non-blocking <code>PostMessage(BM_CLICK)</code> to inspect and confirm modal dialogs safely, verified email read-back and grid selection state, and added <code>Export-LogToHtmlReport.ps1</code> to turn raw <code>%LOCALAPPDATA%\Edocs.GlobalAdmin\Logs</code> audit files into clean HTML reports.</li>
+          <li><strong>Turnkey Team Distribution:</strong> Packaged the complete tool (<code>Edocs-GlobalAdmin-Automation-Tool.zip</code>) with a plain-English <code>README.txt</code>, sample config, and built-in workflow playbook + measured run-time benchmarks so colleagues can adopt it without touching PowerShell.</li>
+        </ul>
+
+        <div class="cs-section-title">4. Result &amp; Business Impact (The Metrics)</div>
+        <ul class="cs-list">
+          <li><strong>Verified Live Production Run (18 Dec 2026):</strong> Completed <strong>2,003 Unite Students users</strong> (<code>2,004</code> total user grants across <strong>23 completed batches</strong>) over <strong>149 live properties (447 documents)</strong> on <code>server-EU</code>, executing <strong>895,788 database steps with 0 failures</strong>. One afternoon VPN disconnect (<code>14:27</code>, stopped at <code>17,246</code> steps) recovered automatically on retry with zero data loss.</li>
+          <li><strong>Measured Performance &amp; Estimated Time Saved:</strong> Captured real production throughput benchmarks (<code>38m 30s - 39m 20s</code> per 100 users overnight with 0 errors vs. <code>46m - 56m</code> during afternoon peak). Replaced ~<strong>16 hours</strong> of manual batch supervision on a single 2,000-user section load with ~<strong>5 minutes</strong> of Excel drop-in setup (<strong>~15+ operator hours saved per 2,000-user run</strong>, scaling linearly across multi-section rollouts) and packaged the tool as a turnkey ZIP for team-wide reuse.</li>
+        </ul>
+
+        <div class="next-action" style="margin-top: 14px; background: var(--surface); border-color: var(--accent);">
+          <div class="next-action-label" style="color: var(--accent);">💡 1-SENTENCE SUMMARY FOR LINKEDIN / CV BULLETS</div>
+          <div class="next-action-text" style="font-size: 13px; font-weight: 400; font-style: italic;">
+            "Built a zero-dependency Windows UI Automation and offline Excel-to-JSON batch engine for Edocs Global Admin V2 &mdash; executing 895,788 live permission steps across 2,003 users and 149 properties with 0 failures, saving ~15+ operator hours per 2,000-user run with automatic VPN-drop recovery and HTML audit reports."
+          </div>
+        </div>
       </div>
+    </details>
+  </div>
 
       <div id="cs-empty-state" style="display:none;padding:24px;border:1px solid var(--rule);background:var(--paper-raised);font-family:var(--font-mono);font-size:12px;color:var(--ink-3);text-align:center;">
         No case studies match your current search filter.
