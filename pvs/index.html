@@ -2823,76 +2823,49 @@
           <summary>
             <div class="cs-num">CS 05</div>
             <div class="cs-title">
-              <strong>Automated Personal Vision System &amp; GitOps Knowledge Hub:</strong> Engineered a decoupled, terminal-first multi-subsystem operational portal with autonomous CLI GitOps synchronization and zero-backend state persistence.
+              <strong>Personal Vision System &amp; Automated Dashboard Hub:</strong> Built a single-repo personal operating system that updates live on GitHub Pages in seconds from one terminal command &mdash; no manual copy-pasting or backend servers required.
             </div>
             <div class="cs-toggle-badge">STAR Breakdown &#9662;</div>
           </summary>
           <div class="cs-body">
             <div class="role-meta" style="margin-top: 0; margin-bottom: 12px;">
-              <div class="role-pill highlight">Target: ConTech Solutions Architect (£85k–£110k+) / Domain Data Engineer ($140k–$180k)</div>
-              <div class="role-pill">Methodology: PLAN &rarr; BUILD &rarr; ANALYSE (PBA) Operational Engine</div>
-              <div class="role-pill">Stack: Git, GitHub Pages, Google Sites (sandboxed iframes), Antigravity CLI (agy), PowerShell, HTML5/CSS3, JS (localStorage)</div>
+              <div class="role-pill highlight">Live Production: 7 Integrated Dashboards on GitHub Pages</div>
+              <div class="role-pill">Stack: Git, GitHub Pages, HTML/CSS/JS, LocalStorage, CLI Automation</div>
             </div>
 
-            <div class="cs-section-title">1. Situation (The Problem &amp; Operational Context)</div>
+            <div class="cs-section-title">1. Situation</div>
             <ul class="cs-list">
-              <li><strong>The Strategic Need:</strong> Managing a multi-year career trajectory (DDM onboarding &rarr; Solutions Architect dual track, Spain DNV mobility, technical study queues, and habit momentum) required a unified, high-signal dashboard.</li>
-              <li><strong>The Manual Friction:</strong>
-                <ul class="cs-list" style="margin-top: 4px;">
-                  <li>Early iterations required manual HTML copy-pasting into Google Sites or GitHub's browser editor with every task or habit streak increment.</li>
-                  <li>Sandboxed Google Sites iframes stripped raw HTML script executions, while cross-origin security rules (<code>X-Frame-Options</code>) prevented embedding raw GitHub repositories directly.</li>
-                  <li>Managing separate repositories for individual trackers created context switching and maintenance overhead.</li>
-                </ul>
-              </li>
+              <li>Tracking career goals, technical certifications, habit streaks, and side projects across separate tools created constant context-switching and manual HTML copy-pasting on every update.</li>
+              <li>Google Sites blocked embedded scripts and raw GitHub pages, making live dashboards hard to maintain.</li>
             </ul>
 
-            <div class="cs-section-title">2. Task (The Engineering Objective)</div>
+            <div class="cs-section-title">2. Task</div>
             <ul class="cs-list">
-              <li><strong>Design an Automated, Decoupled Architecture:</strong> Build an automated personal operating system (PVS) with zero friction between local terminal activity, version-controlled cloud storage, and public-facing visual dashboards.</li>
-              <li><strong>Constraints &amp; Principles:</strong>
-                <ul class="cs-list" style="margin-top: 4px;">
-                  <li><strong>Zero Code-Rot:</strong> Strict preservation of design tokens, CSS variables (<code>--accent</code>, <code>--surface</code>), and DOM structure.</li>
-                  <li><strong>State Continuity:</strong> Browser <code>localStorage</code> persistence across embedded iframes using an explicit namespace (<code>habakuk_os_</code>) to prevent key collisions.</li>
-                  <li><strong>Terminal-First Execution:</strong> Eliminate browser logins and manual file management through autonomous CLI execution.</li>
-                </ul>
-              </li>
+              <li>Combine all trackers into one fast, zero-cost web hub that keeps personal progress saved in the browser and publishes updates automatically from the command line.</li>
             </ul>
 
-            <div class="cs-section-title">3. Action (The Architectural Implementation)</div>
-            <div class="ascii-chart" style="margin-top: 6px; margin-bottom: 10px; background: var(--surface);">[ Antigravity CLI (Local Terminal) ]
-   │
-   ├─► Plain-Text Agent Prompt / PowerShell Alias (`Sync-PVS`)
-   ▼
-[ Local Workspace: pvs-dashboard/ ]
-   ├── index.html                   (Master Launchpad Hub)
-   ├── pvs/index.html               (ConTech DDM &amp; Solutions Architect OS v29)
-   ├── spanish/index.html           (Daily Fluency &amp; DNV Relocation Tracker)
-   ├── mercor/index.html            (AI Contracting &amp; Buffer Engine)
-   └── health/index.html            (Physical OS &amp; Habit Discipline)
-   │
-   ├─► agy: Updates DOM in-place &amp; executes GitOps cycle
-   ▼
-[ GitHub Pages Build: https://johnaiyenuro-hash.github.io/pvs-dashboard/ ]
-   │ (~30s Cloud Deployment)
-   ▼
-[ Google Sites Portal: Real-Time Dynamic Iframe Embed ]</div>
+            <div class="cs-section-title">3. Action</div>
+            <div class="ascii-chart" style="margin-top: 6px; margin-bottom: 10px; background: var(--surface);">[ Local Terminal / CLI ] -&gt; [ Single Monorepo (Hub, PVS, Apps, P2P, Spanish, Mercor, Health) ]
+                                                    |
+                                           git push (~30s build)
+                                                    v
+                            [ Live GitHub Pages Site &amp; Embedded Portal ]</div>
             <ul class="cs-list">
-              <li><strong>Multi-Subsystem Monorepo Layout:</strong> Consolidated discrete tracking applications into a structured single repository (<code>pvs-dashboard</code>), linking four primary engines: Professional, Spanish, Mercor, and Health through a central, styled Master Launchpad (<code>index.html</code>).</li>
-              <li><strong>Decoupled Deployment Pipeline:</strong> Configured GitHub Pages to host the compiled directory while embedding the root domain into Google Sites via sandboxed iframes&mdash;ensuring that downstream visual representations refresh automatically upon any upstream push.</li>
-              <li><strong>Autonomous CLI Automation via Antigravity:</strong> Integrated Antigravity CLI (<code>agy --yolo</code>) with Windows PowerShell profile scripting (<code>$PROFILE</code>), enabling plain-English terminal commands to execute file parsing, streak calculations, Git staging, and remote pushes autonomously.</li>
+              <li><strong>Unified Monorepo:</strong> Brought 7 dashboards together under one shared theme system and Launchpad (<code>index.html</code>).</li>
+              <li><strong>Zero-Backend Persistence:</strong> Saved daily levers, streaks, and theme preferences cleanly in browser storage with automatic midnight reset.</li>
+              <li><strong>One-Command Publishing:</strong> Automated edits, Git commits, and GitHub Pages deployments directly from the terminal.</li>
             </ul>
 
-            <div class="cs-section-title">4. Result &amp; Business Impact (The Metrics)</div>
+            <div class="cs-section-title">4. Result</div>
             <ul class="cs-list">
-              <li><strong>Deployment Friction Eliminated:</strong> Reduced the dashboard update and publish cycle from a multi-minute, 5-step manual copy-paste sequence &rarr; a single terminal command executed in under 10 seconds.</li>
-              <li><strong>Persistent State Integrity:</strong> Maintained 100% data continuity across 28-day habit streaks and multi-tier certification queues without database hosting overhead, utilizing domain-bound client serialization.</li>
-              <li><strong>Architectural Mastery:</strong> Demonstrated practical proficiency in GitOps, decoupled front-end architectures, local agent CLI orchestration, and cross-platform embedding.</li>
+              <li>Cut dashboard publishing from a multi-minute manual copy-paste routine to a <strong>single &lt;10-second command</strong> (~30s live cloud refresh).</li>
+              <li>Runs at <strong>&pound;0 hosting cost</strong> with consistent design and reliable local progress tracking across all 7 dashboards.</li>
             </ul>
 
             <div class="next-action" style="margin-top: 14px; background: var(--surface); border-color: var(--accent2);">
-              <div class="next-action-label" style="color: var(--accent2);">💡 1-SENTENCE SUMMARY FOR LINKEDIN / CV BULLETS</div>
+              <div class="next-action-label" style="color: var(--accent2);">💡 LINKEDIN / CV 1-LINER</div>
               <div class="next-action-text" style="font-size: 13px; font-weight: 400; font-style: italic;">
-                "Engineered a GitOps-driven Personal Vision System and multi-subsystem portal using Antigravity CLI, GitHub Pages, and sandboxed iframe orchestration&mdash;automating local-to-cloud visual dashboard synchronization through autonomous terminal pipelines."
+                "Built a multi-dashboard Personal Operating System hosted on GitHub Pages with automated CLI publishing and zero-backend state tracking, replacing manual updates with a 10-second terminal workflow."
               </div>
             </div>
           </div>
@@ -2902,78 +2875,53 @@
           <summary>
             <div class="cs-num" style="background: #2a3a1a; color: var(--accent);">CS 06</div>
             <div class="cs-title">
-              <strong>Aconex Off-Peak Pull, ISO 19650 Model Ingest &amp; Automated QA Suite (Glider &mdash; Live v2):</strong> Engineered an end-to-end unattended overnight CDE pipeline combining a Python Playwright Aconex downloader (<code>aconex-offpeak-pull</code>), an offline Glider-branded HTML Job Builder Hub (<code>CDE_Model_Ingest_Hub.html</code>), zero-dependency Node.js ISO 19650 filing/QA engines, and an Antigravity AI skill &mdash; automating model pulls, dated originator folders, <em>All models</em> IFC federation packs, and executive 2-page PDF QA reports.
+              <strong>Aconex Off-Peak Model Downloader, ISO 19650 Filer &amp; QA Reporter (Glider &mdash; Live v2):</strong> Built an overnight Aconex download-to-filing workflow with an offline Glider web builder that sorts multi-GB BIM models into dated ISO 19650 folders, packages an <em>All models</em> federation set, and flags naming errors in a 2-page PDF report.
             </div>
             <div class="cs-toggle-badge">STAR Breakdown &#9662;</div>
           </summary>
           <div class="cs-body">
             <div class="role-meta" style="margin-top: 0; margin-bottom: 12px;">
-              <div class="role-pill highlight">Live Production Proof: Project GOAT &mdash; HSBC Fit-Out (26 Models / ~16 GB Ingest + 5 Live Playwright Pulls)</div>
-              <div class="role-pill">Target: ConTech Solutions Architect (£85k–£110k+)</div>
-              <div class="role-pill">Stack: Python + Playwright (SSO/MFA Off-Peak Pull), Node.js (Zero-Dep ESM), Offline HTML/JS Job Hub, Native ZIP/XML (.xlsx), ISO 19650-2 Regex, Headless Edge/Chrome PDF, Robocopy, Antigravity Skill</div>
+              <div class="role-pill highlight">Live Proof: Project GOAT &mdash; HSBC Fit-Out (26 Models / ~16 GB + 5 Live Pulls)</div>
+              <div class="role-pill">Stack: Python, Playwright, Node.js, Offline HTML Hub, Edge/Chrome PDF, Robocopy</div>
             </div>
 
-            <div class="cs-section-title">1. Situation (The Problem &amp; Operational Context)</div>
+            <div class="cs-section-title">1. Situation</div>
             <ul class="cs-list">
-              <li><strong>The CDE Friction:</strong> Under ISO 19650-2, Oracle Aconex intentionally omits revision and suitability codes from downloaded model filenames (keeping them in CDE metadata), while Aconex's server-side ZIP downloads frequently throttle or time out on multi-gigabyte batches. During S2 coordination cycles on Tier-1 projects (e.g., Project GOAT &mdash; HSBC Fit-Out), pulling and filing 26+ multi-gigabyte <code>.ifc</code> and <code>.rvt</code> models into dated revision folders required slow manual browser downloads and tedious cross-referencing against Aconex registers or screenshots.</li>
-              <li><strong>Real-World Dirty Data &amp; IT Constraints:</strong>
-                <ul class="cs-list" style="margin-top: 4px;">
-                  <li>Enterprise IT/tenant restrictions blocked direct Aconex API Integration IDs and SharePoint CLI access, requiring strictly sanctioned SSO/MFA browser sessions and local zero-friction execution.</li>
-                  <li>Subcontractor uploads routinely contained subtle metadata defects: <code>M03</code> (digit zero) vs <code>MO3</code> (letter O), <code>MO3</code> vs <code>MRF</code> type-code mismatches, trailing periods in Document Numbers, baked-in <code>.rvt</code>/<code>.ifc</code> extensions, <code>-RVT</code>/<code>-IFC</code> suffixes, and swapped Aconex <code>Type</code> tags.</li>
-                </ul>
-              </li>
+              <li>Oracle Aconex strips revision and status codes from downloaded model filenames, and its bulk ZIP downloads regularly slow down or time out on multi-GB batches.</li>
+              <li>On Project GOAT (HSBC Fit-Out), filing 26+ large <code>.ifc</code> and <code>.rvt</code> models into dated ISO 19650 folders meant slow manual downloads, tedious register lookups, and frequent subcontractor naming typos (like <code>M03</code> vs <code>MO3</code> or swapped type codes).</li>
+              <li>IT rules blocked direct Aconex API access, so any tool had to run safely inside standard SSO sign-in on a locked-down work laptop.</li>
             </ul>
 
-            <div class="cs-section-title">2. Task (The Engineering Objective)</div>
+            <div class="cs-section-title">2. Task</div>
             <ul class="cs-list">
-              <li><strong>Ship a Complete End-to-End Pull &rarr; Ingest &rarr; QA Engine:</strong> Automate off-peak Aconex model downloading, register metadata capture, ISO 19650 folder filing, IFC federation packaging, optional network/OneDrive sync, and naming/metadata QA PDF reporting without waiting on cloud API approvals.</li>
-              <li><strong>Constraints &amp; Design Principles:</strong>
-                <ul class="cs-list" style="margin-top: 4px;">
-                  <li><strong>Zero Credential Storage &amp; Unattended Safety:</strong> Uses the user's normal Oracle Lobby SSO/MFA sign-in in Chrome/Edge, prevents Windows sleep while locked (<code>Win + L</code> via <code>SetThreadExecutionState</code>), isolates <code>.part</code> streams off OneDrive, and supports per-folder &amp; weekly-delta resume (<code>download_history.json</code>).</li>
-                  <li><strong>Zero-Dep Filing &amp; Reversible Auditability:</strong> Pure Node.js standard library (including a custom ZIP Central Directory + XML parser for native Aconex <code>.xlsx</code> exports), mandatory <code>--dry-run</code> preview, ambiguous multi-revision guardrails, and a JSON undo manifest (<code>--undo</code>).</li>
-                  <li><strong>Zero-Typing Team Adoption:</strong> Offline Glider-branded HTML Job Builder Hub (<code>CDE_Model_Ingest_Hub.html</code>) exporting <code>ingest_job.json</code> for 1-click <code>Run_Ingest.bat</code> execution, alongside <code>Run_Pull_And_Ingest.bat</code>, <code>Undo_Last_Ingest.bat</code>, and the <code>cde-model-ingest</code> AI skill.</li>
-                </ul>
-              </li>
+              <li>Automate the entire cycle &mdash; pulling models off-peak, matching revisions from the Aconex register, creating standardized folders + an <code>All models</code> federation folder, and generating a clear QA typo report &mdash; in a tool any DDM colleague can run with zero coding.</li>
             </ul>
 
-            <div class="cs-section-title">3. Action (The Architectural Implementation)</div>
-            <div class="ascii-chart" style="margin-top: 6px; margin-bottom: 10px; background: var(--surface);">[ CDE_Model_Ingest_Hub.html (Offline Glider UI) ] -&gt; [ ingest_job.json ] -&gt; [ Run_Ingest.bat / run_job.mjs ]
-                                                                                     |
-   +--- Mode A (Pull + Ingest): aconex_pull.py (Playwright SSO, Concurrency=2, WindowsAwakeGuard)
-   |      -&gt; Streams models + exports aconex_register_*.csv (exact filenames) -&gt; --auto-ingest
-   |
-   +--- Mode B (Existing Folder): Local Models + Aconex Export (.xlsx / .csv / .tsv) / Vision Fallback
-                                                                                     v
-                       [ scan_ingest.mjs + register_parser.mjs (6-Tier ISO 19650 Matcher + Manual Overrides) ]
-                                                                                     |
-                       [ Dry-Run Preview Gate &amp; Ambiguous Revision Guardrail ] ------+
-                                                                                     v
-                       [ organize_ingest.mjs (--combine-originators --all-models --drop-rvt-for) ]
-                                                                                     v
-[ Standardized Output Architecture + Optional Robocopy /MT:4 Sync ]
-   ├── All models/                         (Copies of all .ifc models for Solibri/Revizto federation)
-   ├── 30_11_26 CEL ifc S2 rvt S2 P31/     (Combined IFC + RVT — matching rev)
-   ├── 30_11_26 TCG ifc S2 P19 rvt S2 P20/ (Combined IFC + RVT — differing revs)
-   ├── 30_11_26 BPC S2 ifc P19 P20 P25/    (Multi-rev IFC consolidated; RVT scoped out)
-   ├── _ingest_manifest_DD_MM_YY.json      (Full audit trail + 1-click --undo)
-   └── _ingest_qa_report_DD_MM_YY.pdf      (2-page executive QA &amp; typo report)</div>
+            <div class="cs-section-title">3. Action</div>
+            <div class="ascii-chart" style="margin-top: 6px; margin-bottom: 10px; background: var(--surface);">[ Offline Glider HTML Hub ] -&gt; [ 1-Click Run_Ingest.bat ]
+                                       |
+         +--&gt; Overnight Aconex Pull (Playwright SSO, PC stays awake, skips slow ZIPs)
+         +--&gt; Or Existing Download Folder + Aconex Excel/CSV Export
+                                       v
+[ ISO 19650 Matcher &amp; Dry-Run Preview ] -&gt; [ Dated Originator Folders + All models/ ]
+                                       |
+                                       +--&gt; [ 2-Page PDF Naming QA Report + 1-Click Undo ]</div>
             <ul class="cs-list">
-              <li><strong>Off-Peak Playwright Downloader (<code>aconex_pull.py</code>):</strong> Built a Python + Playwright puller skipping Aconex's slow server-side ZIP creation, streaming 2 models concurrently with retry and per-folder existence checks (<code>is_already_in_staging</code>) + optional <code>--global-history</code> weekly delta mode, writing exact downloaded filenames into <code>aconex_register_*.csv</code>, chaining directly into <code>--auto-ingest</code> inside <code>WindowsAwakeGuard</code>, and optionally running <code>robocopy /MT:4</code> (<code>--copy-to</code>).</li>
-              <li><strong>Offline Glider HTML Job Builder Hub &amp; Zero-Typing Runner (v2):</strong> Built a 135 KB self-contained Glider-branded UI (<code>CDE_Model_Ingest_Hub.html</code>, matching Glider's corporate light theme with embedded logo) supporting both <em>Ingest Existing Folder</em> and <em>Pull + Auto-Ingest</em> modes, live folder/QA previews, and inline manual overrides &mdash; exporting <code>ingest_job.json</code> executed automatically by <code>run_job.mjs</code> / <code>Run_Ingest.bat</code>.</li>
-              <li><strong>6-Tier Resilient Matcher, Automated PDF QA &amp; Colleague Bundle:</strong> Built <code>register_parser.mjs</code> and <code>generate_qa_report.mjs</code> to detect High/Moderate/Low naming defects (including <code>M03</code>/<code>MO3</code> and <code>MO3</code>/<code>MRF</code> mismatches even on exact downloaded filename matches), render 2-page PDFs via local headless Edge/Chrome, and packaged the full suite as a synced Glider OneDrive tool + 428 KB portable ZIP (<code>CDE-Model-Ingest-Tool.zip</code>).</li>
+              <li><strong>Overnight Aconex Puller:</strong> Built a Playwright downloader using normal SSO/MFA login that streams 2 models at a time while the PC stays locked, tracks history for safe resumes, saves exact filenames into CSV, and syncs to OneDrive/network folders via Robocopy.</li>
+              <li><strong>Smart ISO 19650 Filing &amp; QA:</strong> Built a zero-install Node.js engine that matches models against Aconex exports, catches common naming/metadata typos, builds combined IFC/RVT originator folders + <code>All models</code>, supports 1-click Undo, and exports a 2-page PDF QA report.</li>
+              <li><strong>Colleague-Ready Web Builder:</strong> Wrapped everything in an offline Glider-branded HTML Hub (<code>CDE_Model_Ingest_Hub.html</code>) and portable ZIP so teammates preview folders visually and run with one click.</li>
             </ul>
 
-            <div class="cs-section-title">4. Result &amp; Business Impact (The Metrics)</div>
+            <div class="cs-section-title">4. Result</div>
             <ul class="cs-list">
-              <li><strong>Live Tier-1 Ingest Validation (Project GOAT &mdash; HSBC Fit-Out, 30 Nov 2026):</strong> Processed <strong>26/26 models (~16 GB)</strong> with <strong>100% automated match accuracy</strong> and <strong>0 errors</strong> &mdash; consolidating into <strong>9 dated originator folders</strong>, copying all <strong>15 <code>.ifc</code> models</strong> into <code>All models</code>, and cleanly removing 9 out-of-scope native <code>.rvt</code> files (~4.7 GB saved).</li>
-              <li><strong>18 Actionable Subcontractor QA Defects Surfaced Automatically:</strong> Flagged <strong>2 High</strong> mismatches (<code>CEL</code> <code>M03</code>/<code>MO3</code> typo, <code>WAV</code> <code>MO3</code>/<code>MRF</code> &amp; title typo), <strong>13 Moderate</strong> Document No format errors (<code>BPC</code> trailing dot, <code>CEL</code>/<code>THP</code> baked-in extensions, 9 <code>TCL</code> format suffixes), and <strong>3 Low</strong> Aconex Type tagging inconsistencies.</li>
-              <li><strong>Live v2 Pull &amp; HTML Hub Proof (22 Dec 2026):</strong> Verified live Playwright SSO pulling on <strong>5 Project GOAT IFC models (~229 MB: <code>COO</code>, <code>JBH</code>, <code>LDD</code>, <code>LBU</code>, <code>GBC</code>)</strong> directly into staging with exact filename CSV capture, plus full end-to-end verification of <code>CDE_Model_Ingest_Hub.html</code> &rarr; <code>run_job.mjs</code> &rarr; <code>organize_ingest.mjs</code> &rarr; <code>--undo</code> &mdash; enabling colleagues to run unattended overnight Pull &rarr; Ingest &rarr; PDF QA pipelines with zero AI or command-line typing.</li>
+              <li><strong>HSBC Fit-Out Ingest (30 Nov 2026):</strong> Sorted <strong>26/26 models (~16 GB)</strong> with <strong>100% match accuracy and 0 errors</strong> into 9 dated folders, copied all <strong>15 IFCs</strong> to <code>All models</code>, removed 9 out-of-scope RVTs (<strong>~4.7 GB saved</strong>), and flagged <strong>18 subcontractor naming defects</strong> (2 High, 13 Moderate, 3 Low).</li>
+              <li><strong>v2 Live Pull &amp; Hub Proof (22 Dec 2026):</strong> Pulled <strong>5 live Project GOAT IFC models (~229 MB)</strong> directly through SSO into auto-filing with full end-to-end undo verification &mdash; cutting repetitive S2 filing down to under a minute for colleagues.</li>
             </ul>
 
             <div class="next-action" style="margin-top: 14px; background: var(--surface); border-color: var(--accent);">
-              <div class="next-action-label" style="color: var(--accent);">💡 1-SENTENCE SUMMARY FOR LINKEDIN / CV BULLETS</div>
+              <div class="next-action-label" style="color: var(--accent);">💡 LINKEDIN / CV 1-LINER</div>
               <div class="next-action-text" style="font-size: 13px; font-weight: 400; font-style: italic;">
-                "Engineered an end-to-end Aconex Off-Peak Playwright Puller, offline Glider-branded HTML Job Builder Hub, and zero-dependency ISO 19650 Model Ingest &amp; QA suite &mdash; automating unattended overnight model downloads, dated originator folder governance, IFC federation packaging (26/26 models / ~16 GB at 100% accuracy), reversible audit trails, and 2-page PDF naming-defect reports with zero IT/API friction."
+                "Built an overnight Aconex model puller, offline HTML job builder, and ISO 19650 auto-filing tool &mdash; sorting 26 models (~16 GB) at 100% accuracy, flagging 18 naming errors in an automated PDF QA report, and packaging it for 1-click team use."
               </div>
             </div>
           </div>
@@ -2983,75 +2931,50 @@
           <summary>
             <div class="cs-num" style="background: #2a3a1a; color: var(--accent);">CS 07</div>
             <div class="cs-title">
-              <strong>Edocs &lt;-&gt; Asite Bulk File Sync Engine &amp; Template-Copier Chrome Extension (Glider &mdash; Live):</strong> Reverse-engineered Edocs's authenticated Document Editor API and Asite Integrations layer to automate 329 certificate sync configurations across 6 building levels in seconds, then productized the workflow into a project-agnostic 1-click Manifest V3 Chrome Extension, Glider-branded 5-minute automation playbook, and reusable AI skill.
+              <strong>Edocs &harr; Asite Bulk Sync Chrome Extension (Glider &mdash; Live):</strong> Built a 1-click Chrome extension (Template Copier) that automated 329 certificate sync rules across 6 building levels on York House in seconds &mdash; turning hours of manual clicking into a reusable team tool.
             </div>
             <div class="cs-toggle-badge">STAR Breakdown &#9662;</div>
           </summary>
           <div class="cs-body">
             <div class="role-meta" style="margin-top: 0; margin-bottom: 12px;">
-              <div class="role-pill highlight">Live Production Proof: York House (342 Sections / 6 Levels)</div>
-              <div class="role-pill">Target: ConTech Solutions Architect (£85k–£110k+)</div>
-              <div class="role-pill">Stack: JavaScript (ES2022), Chrome Extension MV3 (world: MAIN), Edocs api2, Asite Integrations API, Antigravity Skill</div>
+              <div class="role-pill highlight">Live Proof: York House (342 Sections / 6 Levels)</div>
+              <div class="role-pill">Stack: JavaScript, Chrome Extension (MV3), Edocs &amp; Asite APIs, HTML Playbook</div>
             </div>
 
-            <div class="cs-section-title">1. Situation (The Problem &amp; Operational Context)</div>
+            <div class="cs-section-title">1. Situation</div>
             <ul class="cs-list">
-              <li><strong>The Operational Problem:</strong> In Edocs (<code>edocumentsbuild.com</code>) Document Editor for <code>York House</code> (<code>16502 : Level 1 - 4 Cat B Office</code> &rarr; <code>07 Certificates</code>), configuring <strong>Manage Asite File Sync</strong> required opening a modal per leaf section (~6–10s load), manually adding 3 metadata filters (<code>File Type/Form = TC0–TC5</code>, <code>Purpose of Issue = For Approval</code>, <code>Doc Status = A - Approved</code>), setting <code>File Options = Both</code>, navigating 5 folder levels under <code>05 Commissioning</code>, toggling <code>Sync Enabled = ON</code> (<code>Include Child Folders = OFF</code>), and saving. At <strong>~90 seconds per section</strong> across <strong>342 leaf sections</strong> (6 levels x 18 disciplines), manual configuration takes hours of repetitive, error-prone clicking with no native bulk-sync UI.</li>
-              <li><strong>Real-World Enterprise &amp; Data Constraints:</strong>
-                <ul class="cs-list" style="margin-top: 4px;">
-                  <li><strong>Undocumented Internal Web APIs &amp; Auth Boundaries:</strong> Edocs uses session-authenticated <code>getApi2</code> / <code>postApi2</code> helpers requiring <code>CSRFKey</code> headers and <code>application/x-www-form-urlencoded</code> bodies (with stringified <code>filterOptions</code> JSON), while Asite folder retrieval uses a separate Digest-authenticated Integrations API (<code>Asitefolders/GetFolders</code>) &mdash; with strict SSO session timeouts and no public bulk endpoint.</li>
-                  <li><strong>UI Tree Blind Spots &amp; Naming Drift:</strong> Asite's lazy UI tree (<code>getFoldersTree</code>) failed to render subfolders on 9 Level 04 discipline branches, while real-world project templates contained minor naming mismatches (<code>Soundmasking</code> vs <code>Sound Masking</code>, trailing <code>v</code> typo in <code>UPS Dead Testing (TC2)v</code>, double spaces in <code>Pipework Pressure Testing  (TC2)</code>).</li>
-                </ul>
-              </li>
+              <li>On York House (342 certificate sections across 6 levels), setting up Asite File Sync in Edocs had no bulk option &mdash; every section needed ~90 seconds of manual modal clicks, filters, and folder navigation.</li>
+              <li>Real project folders also had naming inconsistencies (such as <code>Soundmasking</code> vs <code>Sound Masking</code> and minor typos), and parts of the Asite UI tree didn't load subfolders cleanly.</li>
             </ul>
 
-            <div class="cs-section-title">2. Task (The Engineering Objective)</div>
+            <div class="cs-section-title">2. Task</div>
             <ul class="cs-list">
-              <li><strong>Engineering Objective:</strong> Automate bulk Asite File Sync configuration across all 6 levels safely inside the user's authenticated browser session &mdash; skipping pre-configured sections, flagging surplus Edocs sections absent from Asite (central source of truth) for deletion, and generalizing the solution so any colleague can replicate it on future Edocs documents (O&amp;Ms, As-Builts, Warranties, Certificates) in 1 click.</li>
-              <li><strong>Solutions Architect Design Principles:</strong>
-                <ul class="cs-list" style="margin-top: 4px;">
-                  <li><strong>Zero-Friction Enterprise Delivery:</strong> Runs natively inside Chrome under the user's existing SSO session (<code>world: "MAIN"</code>) &mdash; zero API keys, zero IT tickets, zero external servers.</li>
-                  <li><strong>3-Gate Safety Rail:</strong> Mandatory read-only <strong>Dry-Run summary table</strong> &rarr; <strong>1-section live smoke test</strong> (<code>limit: 1</code>) &rarr; throttled <strong>Bulk Apply</strong> (<code>GET: 3</code>, <code>SET: 2</code>, <code>100ms</code> delay) with <code>HasError === false</code> verification.</li>
-                  <li><strong>Project-Agnostic Template-Copier Pattern:</strong> Eliminates hardcoded filter/attribute IDs by reading 1 manually configured template section via <code>ProjectFormCDEOptions/Get</code>, auto-inferring the Asite root folder from its path depth, and copying its exact rule payload across all matching sections.</li>
-                </ul>
-              </li>
+              <li>Automate bulk Asite File Sync safely inside a normal signed-in Chrome session, skip already-configured sections, flag extra Edocs sections missing from Asite, and make it reusable on any future Edocs project.</li>
             </ul>
 
-            <div class="cs-section-title">3. Action (The Architectural Implementation)</div>
-            <div class="ascii-chart" style="margin-top: 6px; margin-bottom: 10px; background: var(--surface);">[ Edocs #outlook Section Tree (342 Leaves) ]     [ Asite GetFolders API (Flat Tree) ]
-                     |                                            |
-                     +--- Strip TOC Prefix + Normalize Typos -----+
-                                           |
-                                           v
-               [ Gate 1: Read-Only Dry-Run Audit (ProjectFormCDEOptions/Get) ]
-                    |-- Skip: Already Sync Enabled (11)
-                    |-- Flag: Surplus in Edocs -&gt; Delete (2)
-                    +-- Queue: Matched &amp; Ready (329)
-                                           |
-                                           v
-               [ Gate 2: Live Smoke Test (limit: 1) -&gt; UI Spot Check ]
-                                           |
-                                           v
-               [ Gate 3: Throttled Bulk Apply (postApi2 / Set, Concurrency=2) ]
-                                           |
-                                           v
-      [ MV3 Chrome Extension (.zip) + Glider HTML Playbook + Reusable AI Skill ]</div>
+            <div class="cs-section-title">3. Action</div>
+            <div class="ascii-chart" style="margin-top: 6px; margin-bottom: 10px; background: var(--surface);">[ Configure 1 Template Section ] -&gt; [ Match 342 Edocs Sections to Asite Folders ]
+                                                      |
+         [ Gate 1: Dry-Run Audit ] -&gt; [ Gate 2: Test 1 Section ] -&gt; [ Gate 3: Bulk Apply ]
+                                                      |
+                                                      v
+                     [ Reusable Chrome Extension + 5-Min Team Playbook ]</div>
             <ul class="cs-list">
-              <li><strong>Live API Discovery &amp; Deterministic Matching Engine:</strong> Inspected Edocs's <code>Scripts/core/core.js</code> and <code>components/ASiteFileSync/ASiteFileSync.js</code> to align byte-for-byte with native <code>getApi2</code> / <code>postApi2</code> calls, handle <code>core.js</code>'s <code>Result: null</code> quirk via <code>res.raw.HasError === false</code>, and query the flat <code>Asitefolders/GetFolders</code> API (which surfaced all <strong>57 Level 04 folders</strong> missed by lazy UI expansion). Built path-keyed normalization (<code>Level / Discipline / Leaf</code>) that strips dot-anchored TOC prefixes without corrupting titles like <code>100mb 1st Fix Air Test</code>, normalizes <code>Soundmasking</code> &lt;-&gt; <code>Sound Masking</code> (15 sections) and <code>(TC2)v</code> typos (5 sections), and avoids collisions across repeated <code>TC1</code> subfolders.</li>
-              <li><strong>Productized 1-Click Manifest V3 Chrome Extension (Template Copier):</strong> Upgraded the Console script into an unpacked Manifest V3 extension (<code>Glider Edocs &mdash; Asite Sync Template Copier v1.0.0</code>, 9-file bundle / <code>18 KB</code> zip) injecting <code>engine.js</code> into <code>world: "MAIN"</code>. Users configure 1 section manually on any Edocs project, open the popup to pick that template (auto-detecting the Asite root folder), review the live per-level Dry-Run table, run <strong>Test 1 Section</strong>, and click <strong>Apply All</strong> with a live progress bar that continues uninterrupted even if the popup closes.</li>
-              <li><strong>Team Enablement Playbook &amp; Reusable AI Skill:</strong> Authored a standalone Glider-branded HTML <strong>5-Minute Web Automation Playbook</strong> (<code>glider-5min-automation-guide.html</code>, ~490 KB with the extension <code>.zip</code> base64-embedded for zero-broken-link sharing over Teams/email) teaching non-developers the 60-second <code>Copy as fetch</code> &rarr; 3-Gate AI automation pattern, and persisted all Edocs/Asite architecture knowledge into a reusable global Antigravity skill (<code>edocs-asite-sync</code>).</li>
+              <li><strong>Smart Folder Matching:</strong> Used Edocs and Asite's own session calls to pull the full flat folder list (uncovering 57 Level 04 folders hidden in the UI) and normalize minor spacing/spelling differences automatically.</li>
+              <li><strong>Template-Copier Chrome Extension:</strong> Packaged a project-agnostic 1-click extension &mdash; colleagues set up just 1 section manually, preview the full Dry-Run table, run a 1-section live test, and click Apply All.</li>
+              <li><strong>Team Playbook:</strong> Created a shareable Glider-branded 5-minute HTML guide (with the extension ZIP embedded) so teammates can adopt the same pattern without IT setup.</li>
             </ul>
 
-            <div class="cs-section-title">4. Result &amp; Business Impact (The Metrics)</div>
+            <div class="cs-section-title">4. Result</div>
             <ul class="cs-list">
-              <li><strong>Verified Live Production Outcome (York House &mdash; 07 Certificates):</strong> Executed live across all <strong>342 certificate leaf sections</strong> spanning 6 levels (<code>Level 01</code> through <code>Level 04</code>): <strong>1-section smoke test</strong> passed (<code>{succeeded: 1, failed: 0}</code>), <strong>329 sections configured automatically</strong> (<code>46</code> L01, <code>56</code> L02E, <code>56</code> L02W, <code>57</code> L03E, <code>57</code> L03W, <code>57</code> L04), <strong>11 pre-configured Level 01 sections</strong> safely detected and skipped, and <strong>2 surplus Edocs sections</strong> (<code>Water Treatment Final Report (TC3)</code> on L02 East &amp; West) flagged for deletion against Asite as the central source of truth.</li>
-              <li><strong>Business &amp; Team Impact:</strong> Compressed a multi-hour manual CDE configuration task into ~1 hour end-to-end (including full reverse-engineering and tooling build) and <strong>under a minute</strong> for repeat runs. Delivered a reusable, project-agnostic Chrome Extension and 5-minute automation playbook that empowers DDM teams to automate repetitive web workflows across Edocs, Asite, Aconex, and ACC without engineering bottlenecks.</li>
+              <li><strong>York House Live Run:</strong> Automatically configured <strong>329 sections</strong> across 6 levels with <strong>0 errors</strong>, safely skipped <strong>11 pre-configured sections</strong>, and flagged <strong>2 surplus Edocs sections</strong> for removal against Asite.</li>
+              <li>Cut a multi-hour repetitive setup task to <strong>under 1 minute</strong> for repeat projects and gave the DDM team a reusable Chrome extension for O&amp;Ms, Certificates, and As-Builts.</li>
             </ul>
 
             <div class="next-action" style="margin-top: 14px; background: var(--surface); border-color: var(--accent);">
-              <div class="next-action-label" style="color: var(--accent);">💡 1-SENTENCE SUMMARY FOR LINKEDIN / CV BULLETS</div>
+              <div class="next-action-label" style="color: var(--accent);">💡 LINKEDIN / CV 1-LINER</div>
               <div class="next-action-text" style="font-size: 13px; font-weight: 400; font-style: italic;">
-                "Engineered a project-agnostic Edocs &lt;-&gt; Asite bulk sync engine &amp; Manifest V3 Chrome Extension (Template Copier) &mdash; automating 329 certificate sync configurations across 6 building levels on York House with dry-run auditing, automatic naming-drift normalization, and a shareable 5-minute web automation playbook for DDM teams."
+                "Built a project-agnostic Chrome extension (Template Copier) for Edocs &harr; Asite bulk syncing &mdash; automating 329 certificate sync rules across 6 levels on York House with dry-run checks, typo matching, and a shareable team playbook."
               </div>
             </div>
           </div>
@@ -3061,147 +2984,106 @@
           <summary>
             <div class="cs-num" style="background: #2a3a1a; color: var(--accent);">CS 08</div>
             <div class="cs-title">
-              <strong>Dual-Tier Revit DDM Model Health Audit Engine (MCP AI Skill + pyRevit Extension &mdash; Live):</strong> Engineered a two-tier Digital Design Management (DDM) Revit audit platform &mdash; combining a private Revit 2027 MCP AI audit skill with a zero-AI, team-shareable pyRevit extension and Glider-branded interactive HTML/PDF report engine &mdash; to diagnose a 900 MB subcontractor model and produce BEP- &amp; LOIN-safe trade cleanup briefs upstream of Solibri.
+              <strong>Revit Model Health Audit Tool &mdash; AI Skill + pyRevit Extension (Glider &mdash; Live):</strong> Built a read-only Revit health audit platform (private Revit MCP skill + zero-AI team pyRevit toolbar) that pinpointed why a 900 MB subcontractor model was bloated and generated BEP- &amp; LOIN-safe cleanup briefs.
             </div>
             <div class="cs-toggle-badge">STAR Breakdown &#9662;</div>
           </summary>
           <div class="cs-body">
             <div class="role-meta" style="margin-top: 0; margin-bottom: 12px;">
-              <div class="role-pill highlight">Live Production Proof: 900 MB Subcontractor Revit 2027 Model (599 Elements / 230 Families)</div>
-              <div class="role-pill">Target: ConTech Solutions Architect (£85k–£110k+)</div>
-              <div class="role-pill">Stack: Autodesk Revit 2027 MCP, pyRevit (IronPython 2.7 / CPython 3), Revit API, Node.js, HTML/Print-PDF, ISO 19650 LOIN</div>
+              <div class="role-pill highlight">Live Proof: 900 MB Subcontractor Revit 2027 Model (599 Elements / 230 Families)</div>
+              <div class="role-pill">Stack: Revit 2027 MCP, pyRevit (Python), Revit API, Node.js, HTML/PDF Reports</div>
             </div>
 
-            <div class="cs-section-title">1. Situation (The Problem &amp; Operational Context)</div>
+            <div class="cs-section-title">1. Situation</div>
             <ul class="cs-list">
-              <li><strong>The Operational Problem:</strong> A specialist joinery subcontractor's Revit 2027 model (<code>1006874-THP-XX-ZZZ-MO3-X-00001.rvt</code>) ballooned to <strong>~900 MB</strong>, degrading Revit performance and producing overly heavy IFC exports. Downstream Solibri checks could only see the exported <code>.ifc</code> output and could not diagnose why the native <code>.rvt</code> database was bloated or tell the trade contractor which specific Revit families needed remediation.</li>
-              <li><strong>Real-World Constraints:</strong>
-                <ul class="cs-list" style="margin-top: 4px;">
-                  <li><strong>BEP-Locked IFC Settings:</strong> Project-wide IFC export settings were fixed in the BEP, meaning file-size reduction had to be solved strictly upstream inside the source <code>.rvt</code> and <code>.rfa</code> families.</li>
-                  <li><strong>ISO 19650 LOIN Protection:</strong> Cleanup instructions could not strip required project LOIN geometrical detail or COBie/Uniclass alphanumerical parameters (<code>42</code> Type + <code>15-16</code> Instance shared parameters per element).</li>
-                  <li><strong>Heavy-Model API Limits &amp; Team Adoption:</strong> Unfiltered whole-model queries timed out on 900 MB models, Autodesk's Read-Tools MCP does not expose native <code>Document.GetWarnings()</code> or <code>.rfa</code> disk sizes, and colleagues across the BIM team needed a zero-AI tool runnable directly inside Revit.</li>
-                </ul>
-              </li>
+              <li>A joinery subcontractor's Revit 2027 model ballooned to <strong>~900 MB</strong>, slowing Revit down and producing oversized IFC exports.</li>
+              <li>Downstream Solibri checks only inspect the exported IFC &mdash; they couldn't diagnose which native Revit families caused the bloat, and project IFC export settings were locked by the BEP while LOIN/COBie data had to stay intact.</li>
             </ul>
 
-            <div class="cs-section-title">2. Task (The Engineering Objective)</div>
+            <div class="cs-section-title">2. Task</div>
             <ul class="cs-list">
-              <li><strong>Engineering Objective:</strong> Diagnose the live 900 MB Revit model with zero guesswork, then productize the audit methodology into a reusable <strong>two-tier DDM Audit Engine</strong>: a <strong>Level 1 Private AI Skill</strong> (for live Revit MCP audits and deep JSON synthesis) and a <strong>Level 2 Shareable pyRevit Extension</strong> (for any BIM/DDM colleague without AI tools).</li>
-              <li><strong>Design Principles:</strong>
-                <ul class="cs-list" style="margin-top: 4px;">
-                  <li><strong>100% Read-Only &amp; Zero Hallucination:</strong> Never modify or save the <code>.rvt</code>; back every count, family name, parameter count, and Element ID with live Revit API / MCP telemetry.</li>
-                  <li><strong>Upstream + Downstream Quality Gate:</strong> Audit the native <code>.rvt</code> database (families, <code>.rfa</code> MB weights, embedded CAD/meshes, warnings, views, materials) <em>before</em> federation so Solibri focuses on clashes and final IDS/COBie compliance.</li>
-                  <li><strong>Zero-Friction Team Rollout:</strong> IronPython 2.7 + CPython 3 compatible pyRevit ribbon buttons, zero-dependency Node.js/Python CLI report renderers, Glider-themed Print-to-PDF HTML reports, one-click SDDM/Trade email brief copy, and a standalone visual install guide.</li>
-                </ul>
-              </li>
+              <li>Pinpoint the exact root causes inside the live 900 MB model with 100% read-only accuracy, then turn the audit into a reusable pyRevit ribbon tool any colleague can run without AI tools.</li>
             </ul>
 
-            <div class="cs-section-title">3. Action (The Architectural Implementation)</div>
+            <div class="cs-section-title">3. Action</div>
             <div class="ascii-chart" style="margin-top: 6px; margin-bottom: 10px; background: var(--surface);">[ Open Revit Model (.rvt) ]
-   |
-   +--&gt; LEVEL 1 (Private AI): Autodesk Revit 2027 MCP -&gt; Incremental Batches -&gt; Node.js Aggregator
-   |
-   +--&gt; LEVEL 2 (Team pyRevit): [DDM Quick Audit] + [Deep RFA Size Scan] (Native Revit API)
-           |-- Part 1: CAD, Media, In-Place, Loaded Families, Params, Shared-Nested, Groups
-           |-- Part 2: Views, Shadows/Style, Links, Point Clouds, Native GetWarnings(), Rooms
-           +-- Deep Scan: EditFamily() -&gt; Temp SaveAs -&gt; Exact .RFA MB + Embedded CAD/Meshes
-   v
-[ Standardized audit.json + Severity Scoring (Critical / Moderate / Healthy) + Top 5 Fixes ]
-   |
-   +--&gt; Glider-Themed Interactive HTML Report (Print-to-PDF + Filterable Tables + Checklist)
-   +--&gt; One-Click SDDM -&gt; Client -&gt; Trade Brief (BEP-Locked &amp; LOIN-Compliant)
-   +--&gt; Clean Upstream .RVT -&gt; Lighter .IFC -&gt; Downstream Solibri Federation QA</div>
+   |--&gt; Level 1 (Private AI): Revit 2027 MCP Timeout-Safe Batch Audit
+   +--&gt; Level 2 (Team pyRevit): [DDM Quick Audit] + [Deep RFA Size Scan]
+                                      v
+      [ Glider HTML/PDF Health Report + 1-Click SDDM / Trade Cleanup Brief ]</div>
             <ul class="cs-list">
-              <li><strong>Live MCP Forensic Audit &amp; Level 1 Private Skill (<code>revit-ddm-audit</code>):</strong> Registered <strong>Autodesk Revit 2027 MCP Server Read-Tools Technical Preview</strong> (<code>Autodesk.RevitMcpServer.Stdio.exe</code>) in Antigravity and engineered an incremental, timeout-safe audit runbook (<code>maxResults: 0</code> category probes, <code>&lt;=150</code>-ID metadata batches, <code>&lt;=20</code>-ID <code>AllParameters</code> batches, and local Node.js aggregation) to exhaustively inspect all <strong>605 ElementTypes</strong>, <strong>599 placed component instances</strong>, <strong>28 views</strong>, <strong>1 sheet</strong>, <strong>2 schedules</strong>, <strong>310 materials</strong>, and <strong>599/599 bounding boxes</strong>.</li>
-              <li><strong>Level 2 Shareable pyRevit Extension (<code>DDMAudit.extension</code> &rarr; <code>C:\Users\johna\revit-ddm-audit</code>):</strong> Built a 100% read-only pyRevit extension (Revit 2022-2027) with two ribbon tools: <strong>DDM Quick Audit</strong> (<code>ddm_collector.py</code> capturing Part 1 + Part 2 + native <code>Document.GetWarnings()</code>, exact <code>Family.IsInPlace</code>, <code>SuperComponent</code> shared-nested flags, <code>Group.GetMemberIds()</code> nested-group checks, and <code>View.DisplayStyle</code> / <code>AreShadowsOn</code>) and <strong>Deep RFA Size Scan</strong> (<code>ddm_rfa_scanner.py</code> opening editable model families in memory, measuring exact <code>.rfa</code> MB weights, counting embedded <code>ImportInstance</code> / <code>FreeFormElement</code> / <code>DirectShape</code> meshes, and auto-cleaning temp files).</li>
-              <li><strong>Glider-Branded Self-Contained Report Engine &amp; Team Onboarding Guide:</strong> Authored matching IronPython/Python (<code>ddm_report_engine.py</code>) and zero-dependency Node.js (<code>cli/generate_report.mjs</code>) renderers producing offline interactive HTML reports (Glider obsidian/magenta/wireframe-cyan UI with clean white <code>@media print</code> PDF styling, filterable tables, checkable Revit Maintenance Checklist, and one-click <strong>Copy SDDM / Trade Email Brief</strong>), plus a standalone <strong>Team Install &amp; User Guide HTML</strong> (<code>DDM_Audit_Team_Guide.html</code>) with direct pyRevit 6.4+ and .NET 8 Runtime links.</li>
+              <li><strong>Live Forensic Audit (Level 1):</strong> Connected Autodesk Revit 2027 MCP and built a timeout-safe batched audit to inspect all 605 types, 599 instances, 28 views, and 310 materials without crashing on heavy models.</li>
+              <li><strong>Team pyRevit Extension (Level 2):</strong> Built a read-only pyRevit toolbar (Revit 2022&ndash;2027) with <strong>DDM Quick Audit</strong> (warnings, CAD/meshes, views, families, nested groups) and <strong>Deep RFA Size Scan</strong> (exact per-family MB weights).</li>
+              <li><strong>Interactive Report &amp; Trade Brief:</strong> Built an offline Glider-branded HTML/PDF report with filterable tables, a Revit maintenance checklist, 1-click email brief copy, and a visual team install guide.</li>
             </ul>
 
-            <div class="cs-section-title">4. Result &amp; Business Impact (The Metrics)</div>
+            <div class="cs-section-title">4. Result</div>
             <ul class="cs-list">
-              <li><strong>Verified Live Forensic Findings on the 900 MB Model:</strong> Ruled out project-level false leads (<code>0</code> project-level CAD imports, <code>0</code> Model In-Place families across <code>281/281</code> verified loadable symbols, <code>0</code> PDFs, <code>0</code> Revit Links/Point Clouds, <code>0</code> nested groups, <code>0</code> exact duplicate-location instances) and isolated the true root cause: <strong>230 separate <code>.rfa</code> families</strong> for only <strong>599 instances</strong> (<strong>167 / 72.6% single-use one-offs</strong>, including <strong>101 of 104 Door families</strong> and <strong>38/38</strong> 1:1 types in <code>THP_DOR_SeloRiserDDoor</code> at <code>141</code> params), empirical Door regeneration lag of <strong>~3.7 sec/door</strong> (<code>9 min 5 sec</code> for <code>149</code> Door bounding boxes), Casework units up to <strong>108 m²/instance</strong> with embedded CAD <code>GraphicsStyle</code> layers, <strong>5 shared-nested appliances</strong> (<code>82</code> instances, including <code>0.00 m³</code> mesh suspects), <strong>310 materials</strong>, <strong>3 unplaced Rooms</strong>, <strong>1 empty Design Option Set</strong>, <strong>23 unused View Templates</strong>, and Element IDs reaching <strong>4,983,989</strong>.</li>
-              <li><strong>Team-Wide Delivery &amp; Portfolio Impact:</strong> Verified all JSON, IronPython 2.7 (<code>0</code> f-strings), and report generation scripts end-to-end against live <code>1006874-THP</code> telemetry, producing a <code>29.9 KB</code> interactive Glider-branded DDM HTML report, an executive SDDM &rarr; Client &rarr; Trade cleanup brief (preserving BEP IFC settings and project LOIN), and a reusable upstream Revit QA engine ready to share across the entire BIM/DDM team.</li>
+              <li><strong>Root Cause Isolated on 900 MB Model:</strong> Ruled out false leads (0 project CAD imports, 0 in-place families, 0 links) and pinpointed <strong>230 separate families for just 599 elements</strong> (<strong>167 / 72.6% single-use one-offs</strong>), <strong>~3.7 sec/door</strong> regen lag, heavy embedded CAD/meshes, 310 materials, and 23 unused view templates.</li>
+              <li>Delivered a clear, BEP- and LOIN-safe subcontractor cleanup brief and a reusable upstream Revit QA toolbar ready for the whole BIM/DDM team.</li>
             </ul>
 
             <div class="next-action" style="margin-top: 14px; background: var(--surface); border-color: var(--accent);">
-              <div class="next-action-label" style="color: var(--accent);">💡 1-SENTENCE SUMMARY FOR LINKEDIN / CV BULLETS</div>
+              <div class="next-action-label" style="color: var(--accent);">💡 LINKEDIN / CV 1-LINER</div>
               <div class="next-action-text" style="font-size: 13px; font-weight: 400; font-style: italic;">
-                "Engineered a dual-tier Revit DDM Model Health Audit Engine (Revit 2027 MCP AI Skill + zero-AI pyRevit Extension &amp; Glider-branded HTML/PDF reporter) &mdash; diagnosing a 900 MB / 599-element model down to 167 one-off .rfa families, ~3.7s/door regen bottlenecks, and embedded CAD/meshes to issue BEP- and LOIN-compliant trade cleanup briefs upstream of Solibri."
+                "Built a read-only Revit Model Health Audit toolkit (Revit 2027 MCP + team-shareable pyRevit extension) &mdash; diagnosing a 900 MB subcontractor model down to 167 one-off families and ~3.7s/door bottlenecks to issue BEP/LOIN-safe cleanup briefs."
               </div>
             </div>
           </div>
         </details>
 
-    <details class="cs-details">
-      <summary>
-        <div class="cs-num" style="background: #2a3a1a; color: var(--accent);">CS 09</div>
-        <div class="cs-title">
-          <strong>Edocs Global Admin Bulk Permission Automation Suite (Glider &mdash; Live):</strong> Zero-dependency Windows UI Automation engine and offline Excel-to-JSON Job Builder for Edocs Global Admin V2, automating multi-section bulk user grants, Site Admin promotions, and removals across hundreds of live properties with 895,788 verified DB steps and 0 failures.
-        </div>
-        <div class="cs-toggle-badge">STAR Breakdown &#9662;</div>
-      </summary>
-      <div class="cs-body">
-        <div class="role-meta" style="margin-top: 0; margin-bottom: 12px;">
-          <div class="role-pill highlight">Live Production Proof: 2,003 Users / 149 Sites / 895,788 Steps (0 Failed)</div>
-          <div class="role-pill">Target: ConTech Solutions Architect (£85k–£110k+)</div>
-          <div class="role-pill">Stack: Windows PowerShell 5.1, UI Automation, Win32 API, Offline HTML/JS (.xlsx)</div>
-        </div>
+        <details class="cs-details">
+          <summary>
+            <div class="cs-num" style="background: #2a3a1a; color: var(--accent);">CS 09</div>
+            <div class="cs-title">
+              <strong>Edocs Global Admin Bulk Permission Tool (Glider &mdash; Live):</strong> Built a hands-free Windows automation runner and offline Excel job builder that completed 895,788 live user-permission steps across 2,003 users and 149 sites with 0 failures, saving ~15+ hours per run.
+            </div>
+            <div class="cs-toggle-badge">STAR Breakdown &#9662;</div>
+          </summary>
+          <div class="cs-body">
+            <div class="role-meta" style="margin-top: 0; margin-bottom: 12px;">
+              <div class="role-pill highlight">Live Proof: Unite Students &mdash; 2,003 Users / 149 Sites / 895,788 Steps (0 Failed)</div>
+              <div class="role-pill">Stack: Windows PowerShell, UI Automation, Offline HTML/Excel Builder, HTML Audit Reports</div>
+            </div>
 
-        <div class="cs-section-title">1. Situation (The Problem &amp; Operational Context)</div>
-        <ul class="cs-list">
-          <li><strong>The Operational Problem:</strong> Onboarding large client portfolios in <code>Edocs.GlobalAdmin.V2.exe</code> (a compiled WinForms desktop admin tool) required manually searching properties, ticking hundreds of section checkboxes, pasting batches of 100 emails, setting security roles, and typing the server confirmation name for every batch. At 39 to 56 minutes per 100-user batch on <code>server-EU</code>, a 2,003-user onboarding load spanned over 14 hours of repetitive, error-prone manual babysitting.</li>
-          <li><strong>Real-World Constraints:</strong> 
-            <ul class="cs-list" style="margin-top: 4px;">
-              <li><strong>No Source Code or Backend API Access:</strong> Compiled desktop <code>.exe</code> writing directly to production databases, ruling out exe patching or direct SQL access and requiring strictly sanctioned UI-level automation.</li>
-              <li><strong>WinForms UI Automation Pitfalls:</strong> Standard UIA <code>TogglePattern</code> failed to fire WinForms <code>AfterCheck</code> child-document cascading; modal <code>ShowDialog()</code> popups blocked synchronous automation; and afternoon VPN/TCP drops interrupted long-running batches.</li>
-              <li><strong>Complex Permission Matrices:</strong> Client Excel matrices span merged multi-section headers, child documents, <code>No Access</code> blanks, and distinct UI actions (<code>Apply roles</code> checkboxes vs. top-level <code>Make site admin</code> button vs. <code>Remove selected users</code>).</li>
+            <div class="cs-section-title">1. Situation</div>
+            <ul class="cs-list">
+              <li>Onboarding large client portfolios in <code>Edocs Global Admin V2</code> (a desktop admin app with no backend API) required manually ticking hundreds of checkboxes, pasting 100-user batches, and babysitting confirmation prompts.</li>
+              <li>At 39&ndash;56 minutes per 100-user batch, a 2,003-user onboarding took ~16 hours of repetitive supervision and was vulnerable to afternoon VPN drops.</li>
             </ul>
-          </li>
-        </ul>
 
-        <div class="cs-section-title">2. Task (The Engineering Objective)</div>
-        <ul class="cs-list">
-          <li><strong>Engineering Objective:</strong> Build a reusable, hands-free batch automation tool that any team member can configure from client Excel sheets (Sites list + Users &amp; Permissions Matrix) and run safely across multiple sections with zero external installs.</li>
-          <li><strong>Design Principles:</strong> 
-            <ul class="cs-list" style="margin-top: 4px;">
-              <li><strong>Zero Friction &amp; Offline-First:</strong> Pure built-in Windows PowerShell 5.1 and a single-file offline HTML/JS <code>.xlsx</code> parser (<code>DecompressionStream('deflate-raw')</code> + <code>DOMParser</code>) &mdash; zero installs, zero cloud uploads.</li>
-              <li><strong>Fail-Closed Production Safety:</strong> Server window-title lock (<code>@ server-EU</code> + <code>WindowsForms*</code> class), read-only dry-run preview, strict role-checkbox verification, full <code>Confirm action</code> dialog inspection (blocking unintended <code>Remove</code> / <code>delete</code> / wrong-role actions), and exclusion filters (<code>Delete</code>, <code>UAT</code>, <code>DO NOT USE</code>).</li>
-              <li><strong>Resilience &amp; Executive Auditability:</strong> Automatic transient TCP-drop retry (up to 3 attempts), per-batch JSON checkpointing (<code>R</code> to resume), Windows keep-awake (<code>SetThreadExecutionState</code>), and shareable Glider-branded HTML run reports.</li>
+            <div class="cs-section-title">2. Task</div>
+            <ul class="cs-list">
+              <li>Build a safe, zero-install batch automation tool any colleague can configure by dropping in client Excel sheets (Sites + Permissions Matrix), with strict guardrails against wrong-role or accidental delete actions.</li>
             </ul>
-          </li>
-        </ul>
 
-        <div class="cs-section-title">3. Action (The Architectural Implementation)</div>
-        <div class="ascii-chart" style="margin-top: 6px; margin-bottom: 10px; background: var(--surface);">[ Users Matrix .xlsx ] + [ Sites List .xlsx / .csv ]
-         |
-         +-&gt; Offline Browser Job Builder (Merged Headers -&gt; Stages, Site Admin vs Roles, Skip 'No Access')
-         v
-[ job.json + 1-Click .bat Launcher ] -&gt; [ Read-Only Dry-Run Preview ]
-         |
-         +-&gt; PowerShell 5.1 UIA + Win32 Engine (VK_SPACE Cascade, Non-Blocking BM_CLICK, Confirm Inspection)
-         v
-[ Edocs Global Admin V2 ] -&gt; [ Batch Checkpoint + Auto-Retry ] -&gt; [ Glider HTML Audit Report ]</div>
-        <ul class="cs-list">
-          <li><strong>Offline Excel-to-Stage Builder (Glider Brand Standard):</strong> Built <code>Edocs-GlobalAdmin-Automation-Hub.html</code> matching Glider's internal LOI Upload Checker visual template. Dropping a client permissions <code>.xlsx</code> parses merged section headers and child columns locally in-browser, automatically separates <code>Site Admin</code> (<code>MakeSiteAdmin</code> at <code>SITE_LEVEL</code>) from security roles (<code>Read Only</code>, <code>Reviewer</code>, <code>Reviewer with Edit</code>, <code>Document Admin</code>, <code>User Admin</code>), skips <code>No Access</code> / blank rows, and exports paired <code>job.json</code> + 1-click <code>.bat</code> files.</li>
-          <li><strong>Hardened Win32 / UI Automation Runner (<code>Invoke-EdocsUniversalJob.ps1</code>):</strong> Solved WinForms tree-cascade bugs via <code>SelectionItemPattern.Select()</code> + native Win32 <code>SendMessage(WM_KEYDOWN/WM_CHAR/WM_KEYUP, VK_SPACE)</code>, used non-blocking <code>PostMessage(BM_CLICK)</code> to inspect and confirm modal dialogs safely, verified email read-back and grid selection state, and added <code>Export-LogToHtmlReport.ps1</code> to turn raw <code>%LOCALAPPDATA%\Edocs.GlobalAdmin\Logs</code> audit files into clean HTML reports.</li>
-          <li><strong>Turnkey Team Distribution:</strong> Packaged the complete tool (<code>Edocs-GlobalAdmin-Automation-Tool.zip</code>) with a plain-English <code>README.txt</code>, sample config, and built-in workflow playbook + measured run-time benchmarks so colleagues can adopt it without touching PowerShell.</li>
-        </ul>
+            <div class="cs-section-title">3. Action</div>
+            <div class="ascii-chart" style="margin-top: 6px; margin-bottom: 10px; background: var(--surface);">[ Drop Client Excel Matrix + Sites ] -&gt; [ Offline Glider HTML Job Builder ]
+                                                       |
+                    [ job.json + 1-Click .bat ] -&gt; [ Dry-Run Preview &amp; Safety Checks ]
+                                                       v
+        [ Hands-Free Batch Runner (Auto-Retry + Checkpoint Resume) ] -&gt; [ HTML Audit Report ]</div>
+            <ul class="cs-list">
+              <li><strong>Offline Excel Job Builder:</strong> Built a single-file Glider HTML tool that reads client spreadsheets locally, separates Site Admin vs. security roles, skips <code>No Access</code> blanks, and exports a ready-to-run job + 1-click launcher.</li>
+              <li><strong>Fail-Closed Automation Runner:</strong> Built a built-in PowerShell UI Automation runner with server-name locks, dry-run previews, confirmation-dialog safety checks, automatic VPN-drop retries, checkpoint resume, and keep-awake support.</li>
+              <li><strong>Audit Reports &amp; Turnkey ZIP:</strong> Added automatic HTML run reports from Edocs logs and packaged a self-contained ZIP with plain-English instructions and real speed benchmarks for the team.</li>
+            </ul>
 
-        <div class="cs-section-title">4. Result &amp; Business Impact (The Metrics)</div>
-        <ul class="cs-list">
-          <li><strong>Verified Live Production Run (18 Dec 2026):</strong> Completed <strong>2,003 Unite Students users</strong> (<code>2,004</code> total user grants across <strong>23 completed batches</strong>) over <strong>149 live properties (447 documents)</strong> on <code>server-EU</code>, executing <strong>895,788 database steps with 0 failures</strong>. One afternoon VPN disconnect (<code>14:27</code>, stopped at <code>17,246</code> steps) recovered automatically on retry with zero data loss.</li>
-          <li><strong>Measured Performance &amp; Estimated Time Saved:</strong> Captured real production throughput benchmarks (<code>38m 30s - 39m 20s</code> per 100 users overnight with 0 errors vs. <code>46m - 56m</code> during afternoon peak). Replaced ~<strong>16 hours</strong> of manual batch supervision on a single 2,000-user section load with ~<strong>5 minutes</strong> of Excel drop-in setup (<strong>~15+ operator hours saved per 2,000-user run</strong>, scaling linearly across multi-section rollouts) and packaged the tool as a turnkey ZIP for team-wide reuse.</li>
-        </ul>
+            <div class="cs-section-title">4. Result</div>
+            <ul class="cs-list">
+              <li><strong>Live Unite Students Run (18 Dec 2026):</strong> Onboarded <strong>2,003 users across 149 live sites (447 documents, 23 batches)</strong> &mdash; executing <strong>895,788 database steps with 0 failures</strong>, including automatic recovery from a mid-afternoon VPN drop with zero data loss.</li>
+              <li>Replaced <strong>~16 hours</strong> of manual supervision with <strong>~5 minutes</strong> of Excel drop-in setup (<strong>~15+ hours saved per 2,000-user run</strong>), packaged as a reusable team tool.</li>
+            </ul>
 
-        <div class="next-action" style="margin-top: 14px; background: var(--surface); border-color: var(--accent);">
-          <div class="next-action-label" style="color: var(--accent);">💡 1-SENTENCE SUMMARY FOR LINKEDIN / CV BULLETS</div>
-          <div class="next-action-text" style="font-size: 13px; font-weight: 400; font-style: italic;">
-            "Built a zero-dependency Windows UI Automation and offline Excel-to-JSON batch engine for Edocs Global Admin V2 &mdash; executing 895,788 live permission steps across 2,003 users and 149 properties with 0 failures, saving ~15+ operator hours per 2,000-user run with automatic VPN-drop recovery and HTML audit reports."
+            <div class="next-action" style="margin-top: 14px; background: var(--surface); border-color: var(--accent);">
+              <div class="next-action-label" style="color: var(--accent);">💡 LINKEDIN / CV 1-LINER</div>
+              <div class="next-action-text" style="font-size: 13px; font-weight: 400; font-style: italic;">
+                "Built an offline Excel-to-automation tool for Edocs Global Admin &mdash; completing 895,788 live permission steps across 2,003 users and 149 sites with 0 failures and saving ~15+ hours per run with auto-recovery and HTML audit reports."
+              </div>
+            </div>
           </div>
-        </div>
+        </details>
       </div>
-    </details>
-  </div>
 
       <div id="cs-empty-state" style="display:none;padding:24px;border:1px solid var(--rule);background:var(--paper-raised);font-family:var(--font-mono);font-size:12px;color:var(--ink-3);text-align:center;">
         No case studies match your current search filter.
