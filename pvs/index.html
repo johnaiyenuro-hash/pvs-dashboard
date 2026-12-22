@@ -2254,7 +2254,7 @@
                   <div class="big-num-label" id="os-units-sub">TRACKED OS UNITS COMPLETED / SHIPPED</div>
                 </div>
                 <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3);text-align:right;">
-                  28 Streak + 8 Stack<br>5 Sprint + <span id="os-cs-label">6</span> Case Studies
+                  28 Streak + 8 Stack<br>5 Sprint + <span id="os-cs-label">5</span> Case Studies
                 </div>
               </div>
               <div class="os-unit-matrix" id="os-unit-matrix"></div>
@@ -2314,10 +2314,10 @@
         <div class="kpi-cell">
           <div class="kpi-eyebrow">Shipped Case Studies</div>
           <div class="kpi-val">
-            <span id="kpi-cases">6</span>
+            <span id="kpi-cases">5</span>
             <span class="kpi-delta" id="kpi-cases-star">5 STAR</span>
           </div>
-          <div class="kpi-foot">Verified evidence (CS 04&ndash;CS 09)</div>
+          <div class="kpi-foot">100% shipped STAR evidence (CS 05&ndash;CS 09)</div>
         </div>
       </div>
     </section>
@@ -2819,13 +2819,6 @@
       </div>
 
       <div class="card full" id="portfolio-card" style="margin-bottom: 20px;">
-        <div class="case-study-row">
-          <div class="cs-num">CS 04</div>
-          <div class="cs-title">
-            <strong>Ecosystem Integration Architecture (Proposed):</strong> Architected an automated event-driven compliance engine connecting Aconex, Solibri, SharePoint, and Asana via Azure middleware.
-          </div>
-        </div>
-
         <details class="cs-details">
           <summary>
             <div class="cs-num">CS 05</div>
@@ -2909,23 +2902,23 @@
           <summary>
             <div class="cs-num" style="background: #2a3a1a; color: var(--accent);">CS 06</div>
             <div class="cs-title">
-              <strong>Aconex ISO 19650 Model Ingest &amp; Automated QA Engine (Glider &mdash; Live):</strong> Engineered a zero-dependency Node.js CLI, Antigravity AI skill, and Glider-branded double-click desktop tool that ingests Oracle Aconex exports, consolidates per-originator IFC/RVT folders plus an <em>All models</em> federation pack, flags subcontractor naming defects, and renders executive 2-page PDF QA reports.
+              <strong>Aconex Off-Peak Pull, ISO 19650 Model Ingest &amp; Automated QA Suite (Glider &mdash; Live v2):</strong> Engineered an end-to-end unattended overnight CDE pipeline combining a Python Playwright Aconex downloader (<code>aconex-offpeak-pull</code>), an offline Glider-branded HTML Job Builder Hub (<code>CDE_Model_Ingest_Hub.html</code>), zero-dependency Node.js ISO 19650 filing/QA engines, and an Antigravity AI skill &mdash; automating model pulls, dated originator folders, <em>All models</em> IFC federation packs, and executive 2-page PDF QA reports.
             </div>
             <div class="cs-toggle-badge">STAR Breakdown &#9662;</div>
           </summary>
           <div class="cs-body">
             <div class="role-meta" style="margin-top: 0; margin-bottom: 12px;">
-              <div class="role-pill highlight">Live Production Proof: Project GOAT &mdash; HSBC Fit-Out (26 Models // ~16 GB)</div>
+              <div class="role-pill highlight">Live Production Proof: Project GOAT &mdash; HSBC Fit-Out (26 Models / ~16 GB Ingest + 5 Live Playwright Pulls)</div>
               <div class="role-pill">Target: ConTech Solutions Architect (£85k–£110k+)</div>
-              <div class="role-pill">Stack: Node.js (Zero-Dependency ESM), Native ZIP/XML (.xlsx) &amp; CSV/TSV Parsing, ISO 19650-2 Regex Engine, Headless Edge/Chrome PDF, Windows Batch Wizard, Antigravity Skill</div>
+              <div class="role-pill">Stack: Python + Playwright (SSO/MFA Off-Peak Pull), Node.js (Zero-Dep ESM), Offline HTML/JS Job Hub, Native ZIP/XML (.xlsx), ISO 19650-2 Regex, Headless Edge/Chrome PDF, Robocopy, Antigravity Skill</div>
             </div>
 
             <div class="cs-section-title">1. Situation (The Problem &amp; Operational Context)</div>
             <ul class="cs-list">
-              <li><strong>The CDE Friction:</strong> Under ISO 19650-2, Oracle Aconex intentionally omits revision and suitability codes from downloaded model filenames (keeping them in CDE metadata). During S2 coordination cycles on Tier-1 projects (e.g., Project GOAT &mdash; HSBC Fit-Out), filing 26+ multi-gigabyte <code>.ifc</code> and <code>.rvt</code> models into dated revision folders required manual cross-referencing against Aconex registers or screenshots.</li>
+              <li><strong>The CDE Friction:</strong> Under ISO 19650-2, Oracle Aconex intentionally omits revision and suitability codes from downloaded model filenames (keeping them in CDE metadata), while Aconex's server-side ZIP downloads frequently throttle or time out on multi-gigabyte batches. During S2 coordination cycles on Tier-1 projects (e.g., Project GOAT &mdash; HSBC Fit-Out), pulling and filing 26+ multi-gigabyte <code>.ifc</code> and <code>.rvt</code> models into dated revision folders required slow manual browser downloads and tedious cross-referencing against Aconex registers or screenshots.</li>
               <li><strong>Real-World Dirty Data &amp; IT Constraints:</strong>
                 <ul class="cs-list" style="margin-top: 4px;">
-                  <li>Enterprise IT/tenant restrictions blocked direct Aconex REST API and SharePoint CLI access, stalling cloud middleware deployment.</li>
+                  <li>Enterprise IT/tenant restrictions blocked direct Aconex API Integration IDs and SharePoint CLI access, requiring strictly sanctioned SSO/MFA browser sessions and local zero-friction execution.</li>
                   <li>Subcontractor uploads routinely contained subtle metadata defects: <code>M03</code> (digit zero) vs <code>MO3</code> (letter O), <code>MO3</code> vs <code>MRF</code> type-code mismatches, trailing periods in Document Numbers, baked-in <code>.rvt</code>/<code>.ifc</code> extensions, <code>-RVT</code>/<code>-IFC</code> suffixes, and swapped Aconex <code>Type</code> tags.</li>
                 </ul>
               </li>
@@ -2933,50 +2926,54 @@
 
             <div class="cs-section-title">2. Task (The Engineering Objective)</div>
             <ul class="cs-list">
-              <li><strong>Ship a Production-Safe Ingest &amp; QA Engine Today:</strong> Automate ISO 19650 model filing, IFC federation packaging, and naming/metadata QA auditing without waiting on cloud API approvals.</li>
+              <li><strong>Ship a Complete End-to-End Pull &rarr; Ingest &rarr; QA Engine:</strong> Automate off-peak Aconex model downloading, register metadata capture, ISO 19650 folder filing, IFC federation packaging, optional network/OneDrive sync, and naming/metadata QA PDF reporting without waiting on cloud API approvals.</li>
               <li><strong>Constraints &amp; Design Principles:</strong>
                 <ul class="cs-list" style="margin-top: 4px;">
-                  <li><strong>Zero Dependencies &amp; Zero IT Friction:</strong> Pure Node.js standard library (including a custom ZIP Central Directory + XML parser for native Aconex <code>.xlsx</code> exports) so it runs on any locked-down Windows work laptop.</li>
-                  <li><strong>Safety &amp; Auditability:</strong> Mandatory <code>--dry-run</code> preview before touching files, ambiguous multi-revision guardrails, and a JSON undo manifest (<code>--undo</code>) with Google Drive DriveFS <code>desktop.ini</code> cleanup.</li>
-                  <li><strong>Team-Wide Adoption:</strong> Dual-mode delivery &mdash; an Antigravity AI skill (with multimodal screenshot fallback) plus a double-click <code>Run_Ingest.bat</code> wizard and Glider-branded HTML Quick Start guide for non-technical DDM colleagues.</li>
+                  <li><strong>Zero Credential Storage &amp; Unattended Safety:</strong> Uses the user's normal Oracle Lobby SSO/MFA sign-in in Chrome/Edge, prevents Windows sleep while locked (<code>Win + L</code> via <code>SetThreadExecutionState</code>), isolates <code>.part</code> streams off OneDrive, and supports per-folder &amp; weekly-delta resume (<code>download_history.json</code>).</li>
+                  <li><strong>Zero-Dep Filing &amp; Reversible Auditability:</strong> Pure Node.js standard library (including a custom ZIP Central Directory + XML parser for native Aconex <code>.xlsx</code> exports), mandatory <code>--dry-run</code> preview, ambiguous multi-revision guardrails, and a JSON undo manifest (<code>--undo</code>).</li>
+                  <li><strong>Zero-Typing Team Adoption:</strong> Offline Glider-branded HTML Job Builder Hub (<code>CDE_Model_Ingest_Hub.html</code>) exporting <code>ingest_job.json</code> for 1-click <code>Run_Ingest.bat</code> execution, alongside <code>Run_Pull_And_Ingest.bat</code>, <code>Undo_Last_Ingest.bat</code>, and the <code>cde-model-ingest</code> AI skill.</li>
                 </ul>
               </li>
             </ul>
 
             <div class="cs-section-title">3. Action (The Architectural Implementation)</div>
-            <div class="ascii-chart" style="margin-top: 6px; margin-bottom: 10px; background: var(--surface);">[ Oracle Aconex Download Folder + Search Export (.xlsx / .csv / .tsv) ]
-   │
-   ├─► scan_ingest.mjs + register_parser.mjs (Banner-skip + 6-tier ISO 19650 matching)
-   │   └─ Fallback: Multimodal Screenshot Vision (when run via Antigravity skill)
-   ▼
-[ Dry-Run Preview Gate &amp; Ambiguous Revision Guardrail ]
-   │
-   ├─► organize_ingest.mjs (--combine-originators --all-models --drop-rvt-for)
-   ▼
-[ Standardized Output Architecture ]
-   ├── All models/                         (Copies of all 15 .ifc models for federation)
+            <div class="ascii-chart" style="margin-top: 6px; margin-bottom: 10px; background: var(--surface);">[ CDE_Model_Ingest_Hub.html (Offline Glider UI) ] -&gt; [ ingest_job.json ] -&gt; [ Run_Ingest.bat / run_job.mjs ]
+                                                                                     |
+   +--- Mode A (Pull + Ingest): aconex_pull.py (Playwright SSO, Concurrency=2, WindowsAwakeGuard)
+   |      -&gt; Streams models + exports aconex_register_*.csv (exact filenames) -&gt; --auto-ingest
+   |
+   +--- Mode B (Existing Folder): Local Models + Aconex Export (.xlsx / .csv / .tsv) / Vision Fallback
+                                                                                     v
+                       [ scan_ingest.mjs + register_parser.mjs (6-Tier ISO 19650 Matcher + Manual Overrides) ]
+                                                                                     |
+                       [ Dry-Run Preview Gate &amp; Ambiguous Revision Guardrail ] ------+
+                                                                                     v
+                       [ organize_ingest.mjs (--combine-originators --all-models --drop-rvt-for) ]
+                                                                                     v
+[ Standardized Output Architecture + Optional Robocopy /MT:4 Sync ]
+   ├── All models/                         (Copies of all .ifc models for Solibri/Revizto federation)
    ├── 30_11_26 CEL ifc S2 rvt S2 P31/     (Combined IFC + RVT — matching rev)
    ├── 30_11_26 TCG ifc S2 P19 rvt S2 P20/ (Combined IFC + RVT — differing revs)
    ├── 30_11_26 BPC S2 ifc P19 P20 P25/    (Multi-rev IFC consolidated; RVT scoped out)
    ├── _ingest_manifest_DD_MM_YY.json      (Full audit trail + 1-click --undo)
    └── _ingest_qa_report_DD_MM_YY.pdf      (2-page executive QA &amp; typo report)</div>
             <ul class="cs-list">
-              <li><strong>6-Tier Resilient Register Matcher:</strong> Built <code>register_parser.mjs</code> to skip Aconex export banner rows, normalize verbose statuses (<code>"S2 - Suitable for Information"</code> &rarr; <code>S2</code>), enforce file-extension alignment, and deterministically resolve real-world typos while recording every discrepancy as a structured QA flag.</li>
-              <li><strong>Automated Executive QA Reporting:</strong> Built <code>generate_qa_report.mjs</code> to classify defects into High / Moderate / Low severity tables and auto-render a clean 2-page PDF via local headless Edge/Chrome.</li>
-              <li><strong>Portable Colleague Distribution:</strong> Packaged a self-contained 350 KB bundle (<code>CDE-Model-Ingest-Tool.zip</code>) with drag-and-drop <code>Run_Ingest.bat</code>, <code>Undo_Last_Ingest.bat</code>, and an offline Glider-branded <code>README_FOR_COLLEAGUES.html</code>.</li>
+              <li><strong>Off-Peak Playwright Downloader (<code>aconex_pull.py</code>):</strong> Built a Python + Playwright puller skipping Aconex's slow server-side ZIP creation, streaming 2 models concurrently with retry and per-folder existence checks (<code>is_already_in_staging</code>) + optional <code>--global-history</code> weekly delta mode, writing exact downloaded filenames into <code>aconex_register_*.csv</code>, chaining directly into <code>--auto-ingest</code> inside <code>WindowsAwakeGuard</code>, and optionally running <code>robocopy /MT:4</code> (<code>--copy-to</code>).</li>
+              <li><strong>Offline Glider HTML Job Builder Hub &amp; Zero-Typing Runner (v2):</strong> Built a 135 KB self-contained Glider-branded UI (<code>CDE_Model_Ingest_Hub.html</code>, matching Glider's corporate light theme with embedded logo) supporting both <em>Ingest Existing Folder</em> and <em>Pull + Auto-Ingest</em> modes, live folder/QA previews, and inline manual overrides &mdash; exporting <code>ingest_job.json</code> executed automatically by <code>run_job.mjs</code> / <code>Run_Ingest.bat</code>.</li>
+              <li><strong>6-Tier Resilient Matcher, Automated PDF QA &amp; Colleague Bundle:</strong> Built <code>register_parser.mjs</code> and <code>generate_qa_report.mjs</code> to detect High/Moderate/Low naming defects (including <code>M03</code>/<code>MO3</code> and <code>MO3</code>/<code>MRF</code> mismatches even on exact downloaded filename matches), render 2-page PDFs via local headless Edge/Chrome, and packaged the full suite as a synced Glider OneDrive tool + 428 KB portable ZIP (<code>CDE-Model-Ingest-Tool.zip</code>).</li>
             </ul>
 
             <div class="cs-section-title">4. Result &amp; Business Impact (The Metrics)</div>
             <ul class="cs-list">
-              <li><strong>Live Tier-1 Validation (Project GOAT &mdash; HSBC Fit-Out):</strong> Processed <strong>26/26 models (~16 GB)</strong> with <strong>100% automated match accuracy</strong> and <strong>0 errors</strong> &mdash; consolidating into <strong>9 dated originator folders</strong>, copying all <strong>15 <code>.ifc</code> models</strong> into <code>All models</code>, and cleanly removing 9 out-of-scope native <code>.rvt</code> files (~4.7 GB saved).</li>
+              <li><strong>Live Tier-1 Ingest Validation (Project GOAT &mdash; HSBC Fit-Out, 30 Nov 2026):</strong> Processed <strong>26/26 models (~16 GB)</strong> with <strong>100% automated match accuracy</strong> and <strong>0 errors</strong> &mdash; consolidating into <strong>9 dated originator folders</strong>, copying all <strong>15 <code>.ifc</code> models</strong> into <code>All models</code>, and cleanly removing 9 out-of-scope native <code>.rvt</code> files (~4.7 GB saved).</li>
               <li><strong>18 Actionable Subcontractor QA Defects Surfaced Automatically:</strong> Flagged <strong>2 High</strong> mismatches (<code>CEL</code> <code>M03</code>/<code>MO3</code> typo, <code>WAV</code> <code>MO3</code>/<code>MRF</code> &amp; title typo), <strong>13 Moderate</strong> Document No format errors (<code>BPC</code> trailing dot, <code>CEL</code>/<code>THP</code> baked-in extensions, 9 <code>TCL</code> format suffixes), and <strong>3 Low</strong> Aconex Type tagging inconsistencies.</li>
-              <li><strong>Force-Multiplier Adoption:</strong> Eliminated manual S2 folder creation and visual revision lookups while enabling any Glider DDM colleague to run the full pipeline in under 60 seconds with zero AI or command-line knowledge &mdash; directly proving the ingest &amp; QA layers of <code>CS 04</code> ahead of M12&ndash;24 Azure deployment.</li>
+              <li><strong>Live v2 Pull &amp; HTML Hub Proof (22 Dec 2026):</strong> Verified live Playwright SSO pulling on <strong>5 Project GOAT IFC models (~229 MB: <code>COO</code>, <code>JBH</code>, <code>LDD</code>, <code>LBU</code>, <code>GBC</code>)</strong> directly into staging with exact filename CSV capture, plus full end-to-end verification of <code>CDE_Model_Ingest_Hub.html</code> &rarr; <code>run_job.mjs</code> &rarr; <code>organize_ingest.mjs</code> &rarr; <code>--undo</code> &mdash; enabling colleagues to run unattended overnight Pull &rarr; Ingest &rarr; PDF QA pipelines with zero AI or command-line typing.</li>
             </ul>
 
             <div class="next-action" style="margin-top: 14px; background: var(--surface); border-color: var(--accent);">
               <div class="next-action-label" style="color: var(--accent);">💡 1-SENTENCE SUMMARY FOR LINKEDIN / CV BULLETS</div>
               <div class="next-action-text" style="font-size: 13px; font-weight: 400; font-style: italic;">
-                "Engineered and deployed a zero-dependency ISO 19650 Aconex model ingest and automated QA engine (Node.js CLI, AI skill, and double-click desktop wizard) on a live 26-model HSBC Fit-Out package&mdash;automating dated folder governance, IFC federation packaging, reversible audit trails, and 2-page PDF naming-defect reports with zero IT/API friction."
+                "Engineered an end-to-end Aconex Off-Peak Playwright Puller, offline Glider-branded HTML Job Builder Hub, and zero-dependency ISO 19650 Model Ingest &amp; QA suite &mdash; automating unattended overnight model downloads, dated originator folder governance, IFC federation packaging (26/26 models / ~16 GB at 100% accuracy), reversible audit trails, and 2-page PDF naming-defect reports with zero IT/API friction."
               </div>
             </div>
           </div>
@@ -3246,8 +3243,8 @@
 
     const PIPELINE_STAGES = [
       {
-        num: '01', short: 'Aconex CDE', title: 'STAGE 01 // ACONEX (CDE UPLOAD)', status: 'PROVEN VIA CS 06',
-        desc: 'ISO 19650-2 package ingestion from Oracle Aconex registers (.xlsx/.csv) with deterministic revision extraction, suitability validation, and naming-defect QA flagging.'
+        num: '01', short: 'Aconex CDE', title: 'STAGE 01 // ACONEX PULL & INGEST', status: 'PROVEN VIA CS 06 (V2)',
+        desc: 'Unattended overnight Playwright SSO model puller + offline Glider HTML Job Hub feeding ISO 19650-2 dated folder filing, All models IFC packaging, and automated 2-page PDF QA reports.'
       },
       {
         num: '02', short: 'Azure Logic', title: 'STAGE 02 // AZURE LOGIC APPS', status: 'M12–24 QUEUED',

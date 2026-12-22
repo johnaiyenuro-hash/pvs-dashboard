@@ -932,7 +932,7 @@
             </a>
             <a href="../pvs/index.html#sec-08" class="eco-item">
               <span>
-                <span class="eco-item-name">STAR Case Study Portfolio (CS 04&ndash;09)</span>
+                <span class="eco-item-name">STAR Case Study Portfolio (CS 05&ndash;09)</span>
                 <span class="eco-item-meta">/pvs/index.html#sec-08</span>
               </span>
               <span class="eco-item-arrow">&rarr;</span>
@@ -976,8 +976,8 @@
             </div>
             <div class="eco-item">
               <span>
-                <span class="eco-item-name">CDE Model Ingest Desktop Wizard</span>
-                <span class="eco-item-meta">Run_Ingest.bat + Undo_Last_Ingest.bat</span>
+                <span class="eco-item-name">CDE Model Ingest Hub &amp; Aconex Puller</span>
+                <span class="eco-item-meta">HTML Job Builder + Playwright Pull + Run_Ingest.bat</span>
               </span>
               <button type="button" class="copy-inline-btn" data-copy="C:\Users\johna\.gemini\antigravity\scratch\CDE-Model-Ingest-Tool">Path</button>
             </div>
@@ -1138,7 +1138,7 @@
         date: 'Dec 2026',
         caseStudy: 'CS 05',
         summary: 'ConTech Solutions Architect career command centre featuring interactive inline-SVG compensation trajectory & dumbbell charts, 28-day habit streak matrix, LinkedIn Learning Pareto sprint tracker, interactive CDE architecture map, and STAR portfolio.',
-        proof: 'Tracks 6 verified Case Studies (CS 04–CS 09, 5 STAR), 5-stage ConTech integration architecture, and automated CSV portfolio export.',
+        proof: 'Tracks 5 shipped STAR Case Studies (CS 05–CS 09), 5-stage ConTech integration architecture, and automated CSV portfolio export.',
         stack: ['Inline SVG DataViz', 'Folio CSS', 'localStorage', 'CSV Export', 'STAR Archive'],
         localPath: 'C:\\Users\\johna\\pvs-dashboard\\pvs\\index.html',
         runCmd: 'start https://johnaiyenuro-hash.github.io/pvs-dashboard/pvs/',
@@ -1223,22 +1223,22 @@
       /* ---------------- CONTECH & BIM AUTOMATION ENGINES ---------------- */
       {
         id: 'SYS-08',
-        name: 'Aconex ISO 19650 Model Ingest & QA Engine',
+        name: 'Aconex Off-Peak Pull, ISO 19650 Ingest & QA Suite (v2)',
         category: 'contech',
         surfaces: ['cli', 'extension', 'skill'],
         status: 'PRODUCTION PROVEN',
         statusTag: 'amber',
-        date: 'Nov 2026',
+        date: 'Dec 2026',
         caseStudy: 'CS 06',
-        summary: 'Zero-dependency Node.js CLI, Glider-branded double-click desktop wizard (Run_Ingest.bat), and Antigravity AI skill that parses Oracle Aconex exports (.xlsx/.csv/.tsv), organizes IFC/RVT files into dated revision folders + "All models" federation pack, and renders 2-page PDF QA reports.',
-        proof: 'Live on Project GOAT (HSBC Fit-Out): 26/26 models (~16 GB) matched at 100% accuracy, 0 errors, 18 subcontractor naming defects flagged, 4.7 GB out-of-scope RVTs cleanly dropped.',
-        stack: ['Node.js ESM (0 deps)', 'Native ZIP/XML .xlsx', 'ISO 19650-2 Regex', 'Headless Edge PDF', 'Batch Wizard'],
+        summary: 'End-to-end unattended overnight CDE pipeline combining a Python Playwright SSO Aconex downloader (aconex-offpeak-pull), an offline Glider-branded HTML Job Builder Hub (CDE_Model_Ingest_Hub.html), zero-dependency Node.js ISO 19650 filing/QA engines (run_job.mjs), and an Antigravity AI skill.',
+        proof: 'Project GOAT (HSBC Fit-Out): 26/26 models (~16 GB) filed at 100% accuracy (0 errors, 18 defects flagged, 4.7 GB RVTs dropped) + 5 live IFC models (~229 MB) pulled via Playwright SSO on 22 Dec with exact filename CSV capture & unattended --auto-ingest.',
+        stack: ['Python + Playwright', 'Node.js ESM (0 deps)', 'Offline HTML Job Hub', 'Native ZIP/XML .xlsx', 'Headless Edge PDF', 'Robocopy'],
         localPath: 'C:\\Users\\johna\\.gemini\\antigravity\\scratch\\CDE-Model-Ingest-Tool',
-        runCmd: 'C:\\Users\\johna\\.gemini\\antigravity\\scratch\\CDE-Model-Ingest-Tool\\Run_Ingest.bat',
+        runCmd: 'start C:\\Users\\johna\\.gemini\\antigravity\\scratch\\CDE-Model-Ingest-Tool\\CDE_Model_Ingest_Hub.html',
         deliverables: [
-          'scan_ingest.mjs, organize_ingest.mjs, generate_qa_report.mjs, and wizard.mjs',
-          'Double-click Run_Ingest.bat + reversible 1-click Undo_Last_Ingest.bat via JSON manifest',
-          'Offline Glider-branded README_FOR_COLLEAGUES.html + global cde-model-ingest AI skill'
+          'aconex-offpeak-pull\\aconex_pull.py: Playwright SSO downloader (concurrency=2, per-folder/delta resume, WindowsAwakeGuard, --auto-ingest, robocopy)',
+          'CDE_Model_Ingest_Hub.html (135 KB offline Glider UI) + run_job.mjs + Run_Ingest.bat / Run_Pull_And_Ingest.bat / Undo_Last_Ingest.bat',
+          'scan_ingest.mjs, organize_ingest.mjs, generate_qa_report.mjs, 428 KB portable ZIP + global cde-model-ingest AI skill'
         ],
         links: [
           { label: 'View CS 06 →', href: '../pvs/index.html#sec-08', primary: true, external: false }
