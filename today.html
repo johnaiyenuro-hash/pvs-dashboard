@@ -90,7 +90,7 @@
           <span class="spread-num">00T</span>
           <span>HABAKUK TODAY // PARETO 20% VITAL LEVER EXECUTION</span>
         </div>
-        <span>TRIAL COUNTDOWN: 22 DAYS (18 DEC)</span>
+        <span id="today-sprint-meta">LINKEDIN PAID MONTH: 29 DAYS LEFT (18 JAN)</span>
       </div>
 
       <div class="today-head-row" style="margin-bottom:28px;">
@@ -119,7 +119,7 @@
         <a href="./apps/index.html" class="quick-link-card" style="border-left:3px solid var(--sig-4);">
           <span>
             <span class="ql-title">Apps &amp; Automation Engines</span>
-            <span class="ql-sub">All 20 Shipped Apps, BIM Engines &amp; Skills</span>
+            <span class="ql-sub">All 21 Shipped Apps, BIM Engines &amp; Skills</span>
           </span>
           <span class="ql-arrow" style="color:var(--sig-4);">&rarr;</span>
         </a>
@@ -141,8 +141,8 @@
 
         <a href="./pvs/index.html#linkedin_sprint" class="quick-link-card" style="border-left:3px solid var(--sig-4);">
           <span>
-            <span class="ql-title">LinkedIn Sprint (22 Days)</span>
-            <span class="ql-sub">Power Two (~7.5h) &bull; Ends 18 Dec</span>
+            <span class="ql-title" id="today-sprint-title">LinkedIn Sprint (29 Days Left)</span>
+            <span class="ql-sub">1-Month Paid Extension &bull; Ends 18 Jan</span>
           </span>
           <span class="ql-arrow" style="color:var(--sig-4);">&rarr;</span>
         </a>
@@ -184,6 +184,15 @@
     window.addEventListener('DOMContentLoaded', () => {
       if (window.FolioOS) window.FolioOS.init({ appId: 'today', pageCode: '00T', label: 'Today Command', rootPrefix: './' });
       if (window.DailyRhythm) window.DailyRhythm.init('daily-rhythm-container');
+
+      const now = new Date();
+      const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const endMid = new Date(2027, 0, 18); // 18 Jan 2027
+      const days = Math.max(0, Math.round((endMid - todayMid) / 86400000));
+      const metaEl = document.getElementById('today-sprint-meta');
+      const titleEl = document.getElementById('today-sprint-title');
+      if (metaEl) metaEl.textContent = days > 0 ? ('LINKEDIN PAID MONTH: ' + days + ' DAYS LEFT (18 JAN)') : 'LINKEDIN PAID MONTH ENDED (18 JAN)';
+      if (titleEl) titleEl.textContent = days > 0 ? ('LinkedIn Sprint (' + days + ' Days Left)') : 'LinkedIn Sprint (Review / Cancel)';
     });
   </script>
 </body>

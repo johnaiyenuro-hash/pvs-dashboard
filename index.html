@@ -280,7 +280,7 @@
           <span class="spread-num">000</span>
           <span>HABAKUK OS v29 &mdash; MASTER LAUNCHPAD</span>
         </div>
-        <span>PARETO 20% VITAL FOCUS // TRIAL ENDS 18 DEC</span>
+        <span>PARETO 20% VITAL FOCUS // PAID MONTH ENDS 18 JAN</span>
       </div>
 
       <div class="hub-hero-row">
@@ -321,10 +321,10 @@
         <div class="kpi-cell">
           <div class="kpi-eyebrow">Sprint Countdown</div>
           <div class="kpi-val">
-            <span>22d</span>
-            <span class="kpi-delta warn">18 Dec</span>
+            <span id="hub-sprint-days">29d</span>
+            <span class="kpi-delta warn">18 Jan</span>
           </div>
-          <div class="kpi-foot">Power Two (~7.5h) &bull; Cancel before renewal</div>
+          <div class="kpi-foot">1-month paid sprint (~7.5h Power Two) &bull; Cancel before renewal</div>
         </div>
         <div class="kpi-cell">
           <div class="kpi-eyebrow">Shipped Systems</div>
@@ -356,19 +356,19 @@
           <span class="spread-num">002</span>
           <span>LINKEDIN LEARNING ACCELERATION SPRINT // PARETO &ldquo;POWER TWO&rdquo;</span>
         </div>
-        <span>22 DAYS LEFT &bull; TRIAL ENDS 18 DEC</span>
+        <span id="hub-sprint-meta">29 DAYS LEFT &bull; PAID MONTH ENDS 18 JAN</span>
       </div>
 
       <div class="sprint-panel">
         <div class="sprint-top">
           <div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-              <span class="folio-tag violet">22 Days Left &bull; Ends 18 Dec</span>
+              <span class="folio-tag violet" id="hub-sprint-pill">29 Days Left &bull; Paid Month Ends 18 Jan</span>
               <span class="folio-tag amber">Pareto &ldquo;Power Two&rdquo; Priority</span>
             </div>
             <h2 class="display-h2" style="margin-bottom:6px;">LinkedIn Learning Acceleration Sprint</h2>
             <p class="editorial-lead" style="font-size:13.5px;">
-              Zero-Waste Protocol: Master the <strong>vital 20%</strong> (~7.5h total // ~20 min/day) to unlock 80% of Solutions Architect capability before trial expiration.
+              Zero-Waste Protocol (1-Month Paid Extension): Master the <strong>vital 20%</strong> (~7.5h total // ~20 min/day) plus Solibri/SQL/Python Senior DDM tracks before the <strong>18 Jan</strong> renewal cutoff.
             </p>
           </div>
           <a href="./pvs/index.html#linkedin_sprint" class="folio-btn">Open Sprint Tracker &rarr;</a>
@@ -424,7 +424,7 @@
             </div>
             <div class="hub-title">Professional Vision System (PVS)</div>
             <div class="hub-desc">
-              Glider DDM &rarr; ConTech Solutions Architect (&pound;85k&ndash;&pound;110k+). Automated CDE data pipelines (Power Query), Solibri IFC rule validation, REST API integration middleware, and CS 01&ndash;CS 08 STAR portfolio.
+              Glider DDM &rarr; ConTech Solutions Architect (&pound;85k&ndash;&pound;110k+). Automated CDE data pipelines (Power Query), Solibri IFC rule validation, REST API integration middleware, and CS 04&ndash;CS 09 STAR portfolio.
             </div>
           </div>
           <div class="card-footer">
@@ -669,6 +669,17 @@
           if (pct) pct.textContent = Math.round((streak / 28) * 100) + '%';
         }
       } catch (e) {}
+
+      const now = new Date();
+      const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const endMid = new Date(2027, 0, 18); // 18 Jan 2027
+      const days = Math.max(0, Math.round((endMid - todayMid) / 86400000));
+      const daysEl = document.getElementById('hub-sprint-days');
+      const metaEl = document.getElementById('hub-sprint-meta');
+      const pillEl = document.getElementById('hub-sprint-pill');
+      if (daysEl) daysEl.textContent = days + 'd';
+      if (metaEl) metaEl.innerHTML = days > 0 ? (days + ' DAYS LEFT &bull; PAID MONTH ENDS 18 JAN') : 'RENEWAL CUTOFF REACHED (18 JAN)';
+      if (pillEl) pillEl.innerHTML = days > 0 ? (days + (days === 1 ? ' Day Left' : ' Days Left') + ' &bull; Paid Month Ends 18 Jan') : 'Renewal Cutoff Reached &bull; 18 Jan';
     }
 
     window.addEventListener('DOMContentLoaded', () => {
