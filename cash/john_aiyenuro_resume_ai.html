@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>John Aiyenuro — ARB Registered Architect | BIM, ISO 19650 &amp; ConTech Automation</title>
+  <style>
+    :root {
+      --primary-color: #1e3a8a;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --border-color: #e5e7eb;
+      --bg-accent: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.48;
+      color: var(--text-main);
+      background-color: #f3f4f6;
+      padding: 1.75rem 1rem;
+    }
+
+    .toolbar {
+      max-width: 860px;
+      margin: 0 auto 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+
+    .toolbar a,
+    .toolbar button {
+      background: #1e3a8a;
+      color: #ffffff;
+      border: none;
+      padding: 0.5rem 0.9rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .toolbar a.secondary {
+      background: #ffffff;
+      color: #1e3a8a;
+      border: 1px solid #cbd5e1;
+    }
+
+    .resume-container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 2.25rem 2.75rem;
+      border-radius: 6px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+    }
+
+    header {
+      border-bottom: 2px solid var(--primary-color);
+      padding-bottom: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.2rem;
+    }
+
+    .professional-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 0.65rem;
+    }
+
+    .contact-info {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.35rem;
+    }
+
+    .contact-info a {
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    section { margin-bottom: 1.35rem; }
+    section:last-child { margin-bottom: 0; }
+
+    h2 {
+      font-size: 1.02rem;
+      color: var(--primary-color);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.3rem;
+      margin-bottom: 0.7rem;
+    }
+
+    p {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      margin-bottom: 0.45rem;
+    }
+
+    ul {
+      list-style-type: disc;
+      margin-left: 1.2rem;
+      font-size: 0.91rem;
+    }
+
+    li {
+      margin-bottom: 0.32rem;
+      color: var(--text-main);
+    }
+
+    .toolkit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .toolkit-card {
+      background: var(--bg-accent);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--primary-color);
+      border-radius: 4px;
+      padding: 0.65rem 0.85rem;
+    }
+
+    .toolkit-card h3 {
+      font-size: 0.88rem;
+      color: var(--primary-color);
+      margin-bottom: 0.25rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .toolkit-card p {
+      font-size: 0.86rem;
+      color: var(--text-main);
+      margin-bottom: 0;
+      line-height: 1.4;
+    }
+
+    .job { margin-bottom: 1.05rem; }
+    .job:last-child { margin-bottom: 0; }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 0.3rem;
+    }
+
+    .job-title { font-weight: 700; color: #0f172a; font-size: 0.96rem; }
+    .job-company { color: var(--text-muted); font-size: 0.92rem; font-weight: 600; }
+    .job-meta { font-size: 0.84rem; color: #64748b; font-weight: 600; }
+
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 0.38rem;
+      font-size: 0.91rem;
+    }
+
+    .edu-title { font-weight: 700; color: #0f172a; }
+    .edu-inst { color: var(--text-muted); }
+
+    @media (max-width: 680px) {
+      .toolkit-grid { grid-template-columns: 1fr; }
+      .resume-container { padding: 1.5rem 1.25rem; }
+    }
+
+    @media print {
+      body { background-color: #ffffff; padding: 0; }
+      .toolbar { display: none; }
+      .resume-container { box-shadow: none; padding: 0; max-width: 100%; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <a href="./index.html" class="secondary">&larr; Back to Surplus Cash Engine</a>
+    <button type="button" onclick="window.print()">Print / Save as PDF (for Micro1 &amp; DataAnnotation)</button>
+  </div>
+
+  <div class="resume-container">
+    <header>
+      <h1>John Aiyenuro</h1>
+      <div class="professional-title">ARB Registered Architect | BIM, ISO 19650 CDE &amp; ConTech Automation Specialist</div>
+      <div class="contact-info">
+        <span>Reading, UK (Remote Worldwide)</span>
+        <span>07706847493</span>
+        <span><a href="mailto:johnaiyenuro@gmail.com">johnaiyenuro@gmail.com</a></span>
+        <span><a href="https://linkedin.com/in/oluwaseun-john-aiyenuro-061510128" target="_blank">linkedin.com/in/oluwaseun-john-aiyenuro-061510128</a></span>
+      </div>
+    </header>
+
+    <section>
+      <h2>Executive Profile</h2>
+      <p>
+        <strong>ARB Registered Architect (RIBA Part 3)</strong> and Digital Delivery Manager with 6+ years of UK construction and architectural delivery experience spanning <strong>Revit BIM authoring, AutoCAD technical drafting, 3D laser scan point clouds, ISO 19650 Common Data Environments (CDE), and ConTech workflow automation</strong>. Bridges licensed architectural &amp; regulatory compliance judgment (UK Building Regulations, EIR/AIR, COBie, IFC4 schemas) with hands-on technical automation (<strong>Python, pyRevit, Excel Power Query ETL, REST APIs, and Chrome Extensions</strong>) for high-precision technical QA, rubric design, and agentic workflow evaluation.
+      </p>
+    </section>
+
+    <section>
+      <h2>Technical Toolkit &amp; Domain Expertise</h2>
+      <div class="toolkit-grid">
+        <div class="toolkit-card">
+          <h3>Architecture, BIM &amp; 3D CAD</h3>
+          <p>Autodesk Revit (BIM Authoring &amp; Model Auditing), AutoCAD (WCS / Technical Drafting), IFC4 &amp; COBie Schema Validation, 3D Laser Scan Point Clouds (&plusmn;2mm tolerance), Clash Detection, RIBA Stages 0&ndash;6 Tender Packs.</p>
+        </div>
+        <div class="toolkit-card">
+          <h3>BIM Automation, Scripting &amp; AI</h3>
+          <p>Python, pyRevit, Revit MCP Model Audits, IFC4/glTF 3D Compilation, Excel Power Query &amp; Relational Data Models (DAX), REST APIs (JSON / BCF), Manifest V3 Chrome Extensions, Node.js, LLM Rubric Evaluation &amp; Adversarial QA.</p>
+        </div>
+        <div class="toolkit-card">
+          <h3>ISO 19650 &amp; CDE Governance</h3>
+          <p>ISO 19650-1/2 Information Management, Common Data Environments (GliderBIM, Aconex, Asite, Edocs), EIR/AIR &amp; BEP Auditing, Status Codes (S0&ndash;S4 / A1), Metadata QA &amp; Handover Asset Information Models (AIM).</p>
+        </div>
+        <div class="toolkit-card">
+          <h3>Regulatory &amp; Technical Delivery</h3>
+          <p>UK Building Regulations Compliance, Heritage/Listed Building Precision Modeling, Statutory Authority Submissions, Multi-Disciplinary Consultant Coordination, Technical QA &amp; Zero-Defect Sign-Off.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected ConTech Automation &amp; Technical Systems (Shipped)</h2>
+      <ul>
+        <li><strong>Dual-Tier Revit Model Health Audit Engine (Revit MCP + pyRevit):</strong> Built automated Level 1/2 Revit database and geometry QA auditing workflows flagging bloat, broken views, link issues, and schema defects for subcontractor remediation.</li>
+        <li><strong>ISO 19650 CDE Model Ingest Pipeline (Python / Power Query):</strong> Engineered automated parsing of Aconex/CDE register exports (.csv/.xlsx) and ISO 19650 model filenames to validate revisions, suitability status codes, and naming QA anomalies in seconds.</li>
+        <li><strong>CDE-to-CDE Sync Automation (Manifest V3 Chrome Extension):</strong> Built a Dry-Run + Apply browser automation extension eliminating repetitive manual Asite/Edocs file-sync configuration across project hierarchies.</li>
+        <li><strong>IFC4 / glTF 3D Web Compiler &amp; Technical QA Tooling:</strong> Developed lightweight 3D geometry compilation and browser-based validation utilities supporting non-BIM stakeholder model reviews.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Professional Experience</h2>
+
+      <div class="job">
+        <div class="job-header">
+          <div>
+            <span class="job-title">Digital Delivery Manager / Information Manager</span> &ndash; <span class="job-company">Glider Technology</span>
+          </div>
+          <div class="job-meta">Remote / UK | May 2026 &ndash; Present</div>
+        </div>
+        <ul>
+          <li>Configure and govern ISO 19650-compliant Common Data Environment (CDE) data architectures, naming conventions, metadata status transitions, and permission workflows for enterprise UK construction clients.</li>
+          <li>Audit and validate multi-disciplinary consultant BIM/CAD deliverables against Employer&rsquo;s Information Requirements (EIR) and Asset Information Requirements (AIR), achieving zero handover compliance failures.</li>
+          <li>Automate visual QA and structured data verification across IFC4, COBie, and Excel Power Query registers to detect naming, classification, and schema defects prior to handover.</li>
+          <li>Lead cross-disciplinary clash coordination, model federation, and technical information governance across architecture, structural, and MEP delivery teams.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div>
+            <span class="job-title">Project Delivery Lead (ARB Architect)</span> &ndash; <span class="job-company">The Harris Partnership</span>
+          </div>
+          <div class="job-meta">Reading, UK | Feb 2025 &ndash; May 2026</div>
+        </div>
+        <ul>
+          <li>Led end-to-end regulatory coordination with an external statutory authority (UK police authority) to achieve a nationally recognised Gold-level compliance certification.</li>
+          <li>Delivered and audited RIBA Stage 4 technical architectural tender and procurement drawing packs across external structural, MEP, and specialist consultants under strict deadlines.</li>
+          <li>Maintained ISO 19650-aligned CDE revision control, formal information-request resolution, and technical error-checking across live construction projects.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div>
+            <span class="job-title">Independent Architectural Contractor</span> &ndash; <span class="job-company">P+W=A</span>
+          </div>
+          <div class="job-meta">Reading, UK | Feb 2025 &ndash; Oct 2025</div>
+        </div>
+        <ul>
+          <li>Independently produced UK Building Regulations-compliant technical drawing packages, tender sets, and coordinated specifications for residential and community projects from concept through technical design.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div>
+            <span class="job-title">Project Delivery Lead &amp; Architectural Designer</span> &ndash; <span class="job-company">Colony Architects</span>
+          </div>
+          <div class="job-meta">Theale, UK | Sep 2021 &ndash; Feb 2025</div>
+        </div>
+        <ul>
+          <li>Delivered a protected heritage building project using precision 3D CAD modeling and 3D laser scan point cloud surveys (&plusmn;2mm tolerance) with zero tolerance for site dimensional error.</li>
+          <li>Owned technical coordination, formal RFI/data extraction, tender/procurement packs, and contractor/supplier schedules from concept to construction handover across concurrent projects.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education &amp; Professional Credentials</h2>
+      <div class="edu-item">
+        <span class="edu-title">ARB Registered Architect (Architects Registration Board, UK &mdash; RIBA Part 3)</span>
+        <span class="edu-inst">Sep 2023 &ndash; Present</span>
+      </div>
+      <div class="edu-item">
+        <span class="edu-title">Postgraduate Diploma in Architectural Professional Practice (RIBA Part 3)</span>
+        <span class="edu-inst">Kingston University | 2022 &ndash; 2023</span>
+      </div>
+      <div class="edu-item">
+        <span class="edu-title">Master of Architecture (MArch &mdash; RIBA Part 2)</span>
+        <span class="edu-inst">London South Bank University | 2019 &ndash; 2021</span>
+      </div>
+      <div class="edu-item">
+        <span class="edu-title">Bachelor of Architecture &mdash; BArch (Hons) (RIBA Part 1)</span>
+        <span class="edu-inst">Nottingham Trent University | 2014 &ndash; 2017</span>
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>

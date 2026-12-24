@@ -17,7 +17,7 @@
     const isInsidePvs = p.includes('/pvs/') || p.endsWith('/pvs') || p.endsWith('/pvs/index.html');
     const isInsideP2p = p.includes('/p2p/') || p.endsWith('/p2p') || p.endsWith('/p2p/index.html');
     const isInsideSpanish = p.includes('/spanish/') || p.endsWith('/spanish') || p.endsWith('/spanish/index.html');
-    const isSubdir = isInsidePvs || isInsideP2p || isInsideSpanish || p.includes('/mercor/') || p.includes('/health/') || p.includes('/apps/');
+    const isSubdir = isInsidePvs || isInsideP2p || isInsideSpanish || p.includes('/cash/') || p.includes('/mercor/') || p.includes('/health/') || p.includes('/apps/');
     const rootPrefix = isSubdir ? '../' : './';
     return { isInsidePvs, isInsideP2p, isInsideSpanish, isSubdir, rootPrefix };
   }
