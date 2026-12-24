@@ -10,7 +10,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../daily-rhythm.css?v=20261217">
   <style>
     /* ==========================================================================
        FOLIO // SWISS-EDITORIAL PERSONAL VISION SYSTEM (v29)
@@ -1049,189 +1048,132 @@
     }
 
     /* ==========================================================================
-       DAILY RHYTHM HUD — FOLIO EDITORIAL OVERRIDES (KEEPS daily-rhythm.js 100%)
+       INTERACTIVE RULES WIDGETS & COLLAPSIBLE PORTFOLIO
        ========================================================================== */
-    #daily-rhythm-container .rhythm-wrapper {
-      max-width: 100%;
-      margin-bottom: 0;
+    .rule-interactive-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .rule-input {
+      flex: 1;
+      min-width: 190px;
+      padding: 6px 10px;
       background: var(--paper-raised);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: 1px solid var(--rule);
-      border-radius: 0;
-      box-shadow: none;
-      padding: 24px;
-    }
-
-    #daily-rhythm-container .rhythm-badge {
-      font-family: var(--font-mono);
-      border-radius: 0;
-      background: color-mix(in srgb, var(--sig-5) 14%, transparent);
-      color: var(--sig-5);
-      border: 1px solid var(--sig-5);
-      font-size: 10px;
-      padding: 3px 9px;
-    }
-
-    #daily-rhythm-container .rhythm-title {
-      font-family: var(--font-sans);
-      color: var(--ink);
-      font-size: 24px;
-      letter-spacing: -0.025em;
-    }
-
-    #daily-rhythm-container .rhythm-subtitle {
-      font-family: var(--font-mono);
-      color: var(--ink-3);
-      font-size: 11px;
-    }
-
-    #daily-rhythm-container .date-pill,
-    #daily-rhythm-container .score-pill,
-    #daily-rhythm-container .rhythm-reset-btn,
-    #daily-rhythm-container .rule-tag,
-    #daily-rhythm-container .lever-pillar-badge {
-      font-family: var(--font-mono);
-      border-radius: 0;
-      box-shadow: none;
-    }
-
-    #daily-rhythm-container .date-pill {
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      color: var(--ink-2);
-    }
-
-    #daily-rhythm-container .score-pill {
-      background: color-mix(in srgb, var(--sig-4) 12%, transparent);
-      border: 1px solid var(--sig-4);
-      color: var(--sig-4);
-    }
-
-    #daily-rhythm-container .score-pill.perfect {
-      background: var(--sig-4);
-      color: var(--paper);
-      box-shadow: none;
-    }
-
-    #daily-rhythm-container .rhythm-reset-btn {
-      background: var(--paper);
       border: 1px solid var(--rule-strong);
-      color: var(--ink-2);
-    }
-
-    #daily-rhythm-container .rhythm-reset-btn:hover {
-      color: var(--sig-2);
-      border-color: var(--sig-2);
-      background: color-mix(in srgb, var(--sig-2) 10%, transparent);
-    }
-
-    #daily-rhythm-container .rhythm-progress-track {
-      height: 6px;
-      background: var(--paper-inset);
-      border: 1px solid var(--rule);
-      border-radius: 0;
-    }
-
-    #daily-rhythm-container .rhythm-progress-fill {
-      border-radius: 0;
-    }
-
-    #daily-rhythm-container .section-heading {
-      font-family: var(--font-mono);
-      color: var(--ink-3);
-    }
-
-    #daily-rhythm-container .dot-indicator {
-      border-radius: 0;
-      box-shadow: none;
-      background: var(--sig-5);
-    }
-
-    #daily-rhythm-container .rule-tag {
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      color: var(--ink-3);
-    }
-
-    #daily-rhythm-container .lever-card {
-      background: var(--paper);
-      backdrop-filter: none;
-      border: 1px solid var(--rule);
-      border-radius: 0;
-      box-shadow: none;
-    }
-
-    #daily-rhythm-container .lever-card:hover {
-      transform: none;
-      border-color: var(--rule-strong);
-      box-shadow: none;
-    }
-
-    #daily-rhythm-container .lever-card.pvs-card { border-left: 3px solid var(--sig-5); }
-    #daily-rhythm-container .lever-card.p2p-card { border-left: 3px solid var(--sig-rose); }
-    #daily-rhythm-container .lever-card.spanish-card { border-left: 3px solid var(--sig-1); }
-
-    #daily-rhythm-container .lever-card.completed {
-      background: var(--paper-inset);
-      border-color: var(--sig-4);
-    }
-
-    #daily-rhythm-container .tag-prof {
-      background: color-mix(in srgb, var(--sig-5) 14%, transparent);
-      color: var(--sig-5);
-      border: 1px solid var(--sig-5);
-    }
-
-    #daily-rhythm-container .tag-p2p {
-      background: color-mix(in srgb, var(--sig-rose) 14%, transparent);
-      color: var(--sig-rose);
-      border: 1px solid var(--sig-rose);
-    }
-
-    #daily-rhythm-container .tag-spanish {
-      background: color-mix(in srgb, var(--sig-1) 14%, transparent);
-      color: var(--sig-1);
-      border: 1px solid var(--sig-1);
-    }
-
-    #daily-rhythm-container .lever-title-link {
-      font-family: var(--font-sans);
       color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
     }
 
-    #daily-rhythm-container .lever-desc,
-    #daily-rhythm-container .lever-tag,
-    #daily-rhythm-container .lever-status-label {
+    .rule-input:focus {
+      outline: 1px solid var(--sig-5);
+      border-color: var(--sig-5);
+    }
+
+    .rule-timer-readout {
       font-family: var(--font-mono);
-      color: var(--ink-2);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--sig-5);
+      min-width: 54px;
     }
 
-    #daily-rhythm-container .lever-footer {
-      border-top: 1px solid var(--rule);
-    }
+    .rule-timer-readout.done { color: var(--sig-4); }
 
-    #daily-rhythm-container .pillar-jump-link {
-      font-family: var(--font-mono);
-      color: var(--sig-1);
-    }
-
-    #daily-rhythm-container .rhythm-checkbox {
-      border-radius: 0;
-      border: 1.5px solid var(--rule-strong);
-      background: var(--paper-raised);
-      box-shadow: none;
-    }
-
-    #daily-rhythm-container .rhythm-checkbox.checked {
+    .mini-btn.active-ok {
       background: var(--sig-4);
       border-color: var(--sig-4);
       color: var(--paper);
-      box-shadow: none;
+    }
+
+    .sprint-inline-bar {
+      background: var(--paper-raised);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--sig-1);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .sprint-inline-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .task-subnote {
+      font-size: 12px;
+      color: var(--ink-3);
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
+    .pdr-compact-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .pdr-compact-card {
+      background: var(--paper-raised);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--sig-5);
+      padding: 12px 14px;
+    }
+
+    .pdr-compact-card.alt { border-left-color: var(--sig-1); }
+
+    .pdr-compact-card .task-item {
+      border: none;
+      padding: 0 0 6px 0;
+    }
+
+    .pdr-compact-card .task-item:hover { background: transparent; }
+
+    .portfolio-toggle-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule-strong);
+      cursor: pointer;
+    }
+
+    .portfolio-toggle-head h2 {
+      font-size: clamp(22px, 2.4vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .portfolio-toggle-head p {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+      margin-top: 5px;
+    }
+
+    .portfolio-collapsible {
+      margin-top: 18px;
+    }
+
+    .portfolio-collapsible.collapsed {
+      display: none;
     }
 
     /* ==========================================================================
-       INTERACTIVE TASKS & TIERS (SECTION 03 & SECTION 04)
+       INTERACTIVE TASKS & TIERS
        ========================================================================== */
     .tier { margin-bottom: 22px; }
     .tier:last-child { margin-bottom: 0; }
@@ -2020,13 +1962,10 @@
         <nav class="folio-sec-pills" aria-label="Section quick jump">
           <span class="folio-sec-label">Sec</span>
           <a href="#sec-01" class="folio-pill active" data-sec="sec-01" title="01 Overview">01</a>
-          <a href="#sec-02" class="folio-pill" data-sec="sec-02" title="02 Daily Rhythm">02</a>
-          <a href="#sec-03" class="folio-pill" data-sec="sec-03" title="03 Tooling Stack">03</a>
-          <a href="#linkedin_sprint" class="folio-pill" data-sec="linkedin_sprint" title="04 LinkedIn Sprint">04</a>
-          <a href="#sec-05" class="folio-pill" data-sec="sec-05" title="05 Architecture & Rules">05</a>
-          <a href="#sec-06" class="folio-pill" data-sec="sec-06" title="06 Career Trajectory">06</a>
-          <a href="#sec-07" class="folio-pill" data-sec="sec-07" title="07 Pin2Plate Venture">07</a>
-          <a href="#sec-08" class="folio-pill" data-sec="sec-08" title="08 Case Studies">08</a>
+          <a href="#sec-03" class="folio-pill" data-sec="sec-03" title="02 Active Stack">02</a>
+          <a href="#sec-05" class="folio-pill" data-sec="sec-05" title="03 Systems & Rules">03</a>
+          <a href="#sec-06" class="folio-pill" data-sec="sec-06" title="04 Roadmap & PDR">04</a>
+          <a href="#sec-08" class="folio-pill" data-sec="sec-08" title="05 Case Studies">05</a>
         </nav>
 
         <span class="folio-divider"></span>
@@ -2144,12 +2083,11 @@
         <div class="drawer-label"><span>Monorepo Navigation</span></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
           <a href="../index.html" style="padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);text-decoration:none;font-family:var(--font-mono);font-size:11px;font-weight:600;display:flex;justify-content:space-between;"><span>Hub</span><span style="opacity:0.6;">000</span></a>
-          <a href="../today.html" style="padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);text-decoration:none;font-family:var(--font-mono);font-size:11px;font-weight:600;display:flex;justify-content:space-between;"><span>Today</span><span style="opacity:0.6;">00T</span></a>
           <a href="../apps/index.html" style="padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);text-decoration:none;font-family:var(--font-mono);font-size:11px;font-weight:600;display:flex;justify-content:space-between;"><span>Apps</span><span style="opacity:0.6;">00A</span></a>
           <a href="./index.html" style="padding:8px 10px;border:1px solid var(--sig-5);background:var(--paper);color:var(--sig-5);text-decoration:none;font-family:var(--font-mono);font-size:11px;font-weight:600;display:flex;justify-content:space-between;"><span>PVS</span><span style="opacity:0.6;">001</span></a>
           <a href="../spanish/index.html" style="padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);text-decoration:none;font-family:var(--font-mono);font-size:11px;font-weight:600;display:flex;justify-content:space-between;"><span>Spanish</span><span style="opacity:0.6;">010</span></a>
           <a href="../p2p/index.html" style="padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);text-decoration:none;font-family:var(--font-mono);font-size:11px;font-weight:600;display:flex;justify-content:space-between;"><span>P2P</span><span style="opacity:0.6;">020</span></a>
-          <a href="../mercor/index.html" style="padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);text-decoration:none;font-family:var(--font-mono);font-size:11px;font-weight:600;display:flex;justify-content:space-between;"><span>Mercor</span><span style="opacity:0.6;">030</span></a>
+          <a href="../cash/index.html" style="padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);text-decoration:none;font-family:var(--font-mono);font-size:11px;font-weight:600;display:flex;justify-content:space-between;"><span>Cash</span><span style="opacity:0.6;">030</span></a>
           <a href="../health/index.html" style="padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);text-decoration:none;font-family:var(--font-mono);font-size:11px;font-weight:600;display:flex;justify-content:space-between;"><span>Health</span><span style="opacity:0.6;">040</span></a>
         </div>
       </div>
@@ -2176,54 +2114,48 @@
   <main class="folio-main">
 
     <!-- ======================================================================
-         SECTION 01 // OVERVIEW, MANDATE & EXECUTION UNIT MATRIX
+         SECTION 01 // OVERVIEW & HABIT STREAK
          ====================================================================== -->
     <section class="spread" id="sec-01" data-page="001" data-label="Overview">
       <div class="spread-meta">
         <div class="spread-meta-left">
           <span class="spread-num">001</span>
-          <span>SECTION 01 &mdash; ACTIVE ROLE, MANDATE &amp; EXECUTION TELEMETRY</span>
+          <span>OVERVIEW</span>
         </div>
-        <span>DDM &rarr; SOLUTIONS ARCHITECT // TARGET &pound;85K&ndash;&pound;110K+</span>
+        <span>DDM &rarr; SOLUTIONS ARCHITECT // &pound;85K&ndash;&pound;110K+</span>
       </div>
 
       <div class="spread-grid-2">
         <div class="spread-col-left">
           <h1 class="display-h1">HABAKUK<br>TWO TWO</h1>
           <p class="editorial-lead">
-            <strong>John Aiyenuro</strong> &mdash; Digital Delivery Manager bridging traditional architecture domain knowledge with cloud-based ecosystem automation, ISO 19650 governance, and enterprise data validation.
+            <strong>John Aiyenuro</strong> &mdash; Digital Delivery Manager at Glider. Building practical BIM &amp; CDE automation tools and working toward ConTech Solutions Architecture.
           </p>
 
-          <div class="editorial-cols">
-            <p>
-              Structured around the <strong>PLAN &rarr; BUILD &rarr; ANALYSE (PBA)</strong> operating loop, this personal vision system tracks live capability shifts from operational CDE management toward ConTech Solutions Architecture.
-            </p>
-            <p>
-              Every certification, daily lever, and shipped automation case study updates live metrics in client storage while keeping the local-to-GitHub Pages publishing pipeline zero-dependency.
-            </p>
-          </div>
+          <p style="font-size:14px;color:var(--ink-2);line-height:1.55;margin-bottom:20px;max-width:56ch;">
+            <strong>Plan &rarr; Build &rarr; Analyse.</strong> Tracking habits, active skills, and shipped tools in one place.
+          </p>
 
           <div class="meta-strip">
-            <span class="folio-tag hl">Glider DDM (Live // Confirmed)</span>
+            <span class="folio-tag hl">Glider DDM</span>
             <span class="folio-tag amber">Target: Solutions Architect</span>
             <span class="folio-tag">&pound;85k&ndash;&pound;110k+ ConTech</span>
-            <span class="folio-tag violet">PBA Loop Active</span>
           </div>
 
           <div class="focus-callout">
-            <div class="focus-callout-eyebrow">Active Operational Focus</div>
+            <div class="focus-callout-eyebrow">Current Focus</div>
             <div class="focus-callout-text">
-              Master Power Query data transformation &amp; Solibri IFC automated rule checking while delivering live CDE governance.
+              Master Power Query, Power BI QA dashboards &amp; Postman/REST APIs while delivering live CDE work.
             </div>
           </div>
         </div>
 
         <div class="spread-col-right">
           <div class="fig-header">
-            <span class="fig-id">FIG. 01 // HABIT &amp; OS EXECUTION MATRIX</span>
+            <span class="fig-id">HABIT STREAK</span>
             <div class="seg-bar" id="fig01-mode">
               <button type="button" class="seg-btn active" data-mode="streak">28-Day Streak</button>
-              <button type="button" class="seg-btn" data-mode="os">Full OS Matrix</button>
+              <button type="button" class="seg-btn" data-mode="os">Overview</button>
             </div>
           </div>
 
@@ -2233,130 +2165,66 @@
               <div class="streak-readout">
                 <div>
                   <div class="big-num"><span id="streak-count">19</span><span style="font-size:22px;color:var(--ink-3);font-weight:500;">/28</span></div>
-                  <div class="big-num-label">DAY ACTIVE STREAK &mdash; CLICK ANY CELL TO TOGGLE</div>
+                  <div class="big-num-label">DAY STREAK &mdash; CLICK ANY CELL TO TOGGLE</div>
                 </div>
                 <div class="streak-controls">
-                  <button type="button" class="mini-btn" id="streak-dec">&minus;1 Day</button>
-                  <button type="button" class="mini-btn" id="streak-inc">+1 Day</button>
+                  <button type="button" class="mini-btn" id="streak-dec">&minus;1</button>
+                  <button type="button" class="mini-btn" id="streak-inc">+1</button>
+                  <button type="button" class="mini-btn" id="streak-reset" title="Reset streak to 0">Reset</button>
                 </div>
               </div>
               <div class="streak-days" id="streak-grid"></div>
-              <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink-2);">
-                <strong style="color:var(--ink);">Daily Micro-Standard:</strong> 20m Spanish Fluency + 30m ConTech Data Stack (Excel / SQL / REST APIs).
+              <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink-2);">
+                <strong style="color:var(--ink);">Daily Standard:</strong> ConTech stack + Surplus Cash.
               </div>
             </div>
 
-            <!-- Mode B: Full OS Unit Matrix (Streak + Stack + Sprint + Portfolio) -->
+            <!-- Mode B: Full OS Unit Matrix -->
             <div id="fig01-os-view" style="display:none;">
               <div class="streak-readout">
                 <div>
                   <div class="big-num" id="os-units-done">--</div>
-                  <div class="big-num-label" id="os-units-sub">TRACKED OS UNITS COMPLETED / SHIPPED</div>
+                  <div class="big-num-label" id="os-units-sub">TRACKED UNITS COMPLETED / SHIPPED</div>
                 </div>
                 <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3);text-align:right;">
-                  28 Streak + 8 Stack<br>5 Sprint + <span id="os-cs-label">5</span> Case Studies
+                  28 Streak + <span id="os-stack-label">7</span> Stack<br><span id="os-cs-label">5</span> Case Studies
                 </div>
               </div>
               <div class="os-unit-matrix" id="os-unit-matrix"></div>
               <div class="matrix-legend">
-                <span class="legend-item"><span class="legend-swatch" style="background:var(--sig-4);border-color:var(--sig-4);"></span>Completed / Done</span>
-                <span class="legend-item"><span class="legend-swatch" style="background:var(--sig-5);border-color:var(--sig-5);"></span>Active Streak</span>
-                <span class="legend-item"><span class="legend-swatch" style="background:var(--sig-1);border-color:var(--sig-1);"></span>Queued Next</span>
-                <span class="legend-item"><span class="legend-swatch" style="background:var(--sig-3);border-color:var(--sig-3);"></span>Shipped Case Study</span>
-                <span class="legend-item"><span class="legend-swatch" style="background:transparent;"></span>Remaining</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--sig-4);border-color:var(--sig-4);"></span>Done</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--sig-5);border-color:var(--sig-5);"></span>Streak</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--sig-1);border-color:var(--sig-1);"></span>Next</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--sig-3);border-color:var(--sig-3);"></span>Shipped CS</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:transparent;"></span>Open</span>
               </div>
             </div>
           </div>
-
-          <div class="fig-caption">
-            <strong>Interactive unit lattice synced to browser storage (<code>habakuk_os_</code>).</strong>
-            Source: Live DOM telemetry across Streak, Tooling Queue, LinkedIn Sprint, and Portfolio.
-          </div>
-
-          <button type="button" class="table-toggle-btn" data-toggle-table="tbl-fig-01">Show data table &darr;</button>
-          <div class="data-table-wrap" id="tbl-fig-01">
-            <table class="folio-table">
-              <thead>
-                <tr><th>OS Pillar</th><th class="num">Completed</th><th class="num">Total</th><th class="num">Share</th></tr>
-              </thead>
-              <tbody id="tbl-fig-01-body"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4-Column Hairline KPI Strip -->
-      <div class="kpi-strip">
-        <div class="kpi-cell">
-          <div class="kpi-eyebrow">Active Habit Streak</div>
-          <div class="kpi-val">
-            <span id="kpi-streak">19</span>
-            <span class="kpi-delta" id="kpi-streak-pct">68%</span>
-          </div>
-          <div class="kpi-foot">Target: 28-day consistency cycle</div>
-        </div>
-        <div class="kpi-cell">
-          <div class="kpi-eyebrow">Tooling &amp; Certs Done</div>
-          <div class="kpi-val">
-            <span id="kpi-stack">4/8</span>
-            <span class="kpi-delta" id="kpi-stack-pct">50%</span>
-          </div>
-          <div class="kpi-foot">NOW + NEXT active queue (+5 parked)</div>
-        </div>
-        <div class="kpi-cell">
-          <div class="kpi-eyebrow">LinkedIn Sprint</div>
-          <div class="kpi-val">
-            <span id="kpi-sprint">0/5</span>
-            <span class="kpi-delta warn" id="kpi-sprint-pct">0%</span>
-          </div>
-          <div class="kpi-foot">Power Two (~7.5h) &bull; Paid month ends 18 Jan</div>
-        </div>
-        <div class="kpi-cell">
-          <div class="kpi-eyebrow">Shipped Case Studies</div>
-          <div class="kpi-val">
-            <span id="kpi-cases">5</span>
-            <span class="kpi-delta" id="kpi-cases-star">5 STAR</span>
-          </div>
-          <div class="kpi-foot">100% shipped STAR evidence (CS 05&ndash;CS 09)</div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         SECTION 02 // DAILY RHYTHM EXECUTION HUD
+         SECTION 02 // ACTIVE STACK & INTEGRATED LINKEDIN SPRINT
          ====================================================================== -->
-    <section class="spread" id="sec-02" data-page="012" data-label="Daily Rhythm">
+    <section class="spread" id="sec-03" data-page="002" data-label="Active Stack">
       <div class="spread-meta">
         <div class="spread-meta-left">
-          <span class="spread-num">012</span>
-          <span>SECTION 02 &mdash; DAILY RHYTHM EXECUTION HUD</span>
+          <span class="spread-num">002</span>
+          <span>SKILLS &amp; LEARNING</span>
         </div>
-        <span>AUTO-RESETS AT MIDNIGHT // SYNCED WITH PVS &amp; PIN2PLATE PILLARS</span>
-      </div>
-      <div id="daily-rhythm-container" style="width: 100%;"></div>
-    </section>
-
-    <!-- ======================================================================
-         SECTION 03 // TOOLING & CERTIFICATION QUEUE + 100% STACKED BAR
-         ====================================================================== -->
-    <section class="spread" id="sec-03" data-page="024" data-label="Tooling Stack">
-      <div class="spread-meta">
-        <div class="spread-meta-left">
-          <span class="spread-num">024</span>
-          <span>SECTION 03 &mdash; TOOLING &amp; CERTIFICATION QUEUE</span>
-        </div>
-        <span>MAX 2 ACTIVE SKILLS RULE // CLICK ITEMS TO PERSIST COMPLETION</span>
+        <span>MAX 2 ACTIVE // CLICK TO SAVE</span>
       </div>
 
       <div class="spread-grid-2">
         <div class="spread-col-left">
-          <h2 class="display-h2">Competency<br>Breakdown</h2>
+          <h2 class="display-h2">Active Stack</h2>
           <p class="editorial-lead">
-            Sequenced capability acquisition separating live Glider delivery tools from Year 2+ enterprise middleware. Checking any certification on the right recalculates the stack distribution immediately.
+            Live work tools first, everything else parked. Tick items to save progress.
           </p>
 
           <div class="fig-header">
-            <span class="fig-id">FIG. 02 // 100% STACKED SKILL ALLOCATION</span>
+            <span class="fig-id">STACK PROGRESS</span>
             <div class="seg-bar" id="stack-filter-bar">
               <button type="button" class="seg-btn active" data-tier="all">All</button>
               <button type="button" class="seg-btn" data-tier="now">Now</button>
@@ -2367,64 +2235,48 @@
 
           <div class="svg-box" id="fig02-svg-box"></div>
 
-          <div class="fig-caption">
-            <strong>100% stacked breakdown across 13 tracked ConTech stack capabilities.</strong>
-            Source: Live checklist state (4 categories: Done, Active Now, Bridge Next, Parked Later).
-          </div>
-
-          <button type="button" class="table-toggle-btn" data-toggle-table="tbl-fig-02">Show data table &darr;</button>
-          <div class="data-table-wrap" id="tbl-fig-02">
-            <table class="folio-table">
-              <thead>
-                <tr><th>Tier / Status</th><th class="num">Count</th><th class="num">Share (%)</th></tr>
-              </thead>
-              <tbody id="tbl-fig-02-body"></tbody>
-            </table>
+          <!-- Integrated LinkedIn Sprint Summary Strip -->
+          <div class="sprint-inline-bar" id="linkedin_sprint" style="margin-top:18px;margin-bottom:0;">
+            <div class="sprint-inline-top">
+              <span style="color:var(--sig-1);font-weight:700;" id="lil-countdown-pill">25 Days Left &bull; Cancel LinkedIn 18 Jan</span>
+              <span id="lil-status-badge" class="folio-tag violet" style="padding:2px 8px;font-size:10px;">0 / 2 POWER TWO</span>
+            </div>
+            <div class="sprint-meter-track" style="height:5px;margin-bottom:8px;">
+              <div id="lil-progress-bar" class="bar-fill" style="width:0%;"></div>
+            </div>
+            <div style="font-size:12px;color:var(--ink-2);line-height:1.45;">
+              Paid month ends <strong style="color:var(--ink);">18 Jan</strong>. Finish <strong style="color:var(--ink);">Power Query (~5.4h)</strong> + <strong style="color:var(--ink);">Postman/REST (~2.5h)</strong>, then cancel before renewal.
+            </div>
           </div>
         </div>
 
         <div class="spread-col-right" id="tooling-queue-list">
           <div class="tier tier-now" data-tier-group="now">
-            <div class="tier-label">NOW // ACTIVE STACK</div>
-            <div class="task-item done" onclick="toggle(this)" data-task-id="revizto_l1">
+            <div class="tier-label">NOW // ACTIVE STACK (MAX 2)</div>
+            <div class="task-item" id="excel_adv" onclick="toggle(this)" data-task-id="excel_adv" data-sprint="power" data-status="now" data-pillar="pvs" data-lever-title="Excel Power Query, Relational Models &amp; Power BI QA" data-lever-desc="CDE export cleanups &amp; Power BI QA dashboards" data-lever-tag="NOW // FOCUS">
               <div class="checkbox"></div>
-              <div class="task-text">Revizto Academy Level 1 Certification</div>
-              <div class="task-tag tag-5">DONE // LINKEDIN</div>
+              <div class="task-text">
+                <strong>Excel Power Query, Relational Models &amp; Power BI QA</strong>
+                <div class="task-subnote">
+                  <span style="color:var(--sig-4);">&#10003; Rischin (~51m)</span> &middot; &rarr; Oz du Soleil Power Query (~3.5h) &middot; + Chris Dutton Data Modeling (~1.1h)
+                </div>
+              </div>
+              <div class="task-tag tag-20">P1 // ~5.4H</div>
             </div>
-            <div class="task-item done" onclick="toggle(this)" data-task-id="revizto_l2">
+            <div class="task-item" onclick="toggle(this)" data-task-id="postman_rest" data-sprint="power">
               <div class="checkbox"></div>
-              <div class="task-text">Revizto Live Delivery: Expert Level 2 (Clash &amp; Search Sets)</div>
-              <div class="task-tag tag-5">DONE // LIVE</div>
-            </div>
-            <div class="task-item done" onclick="toggle(this)" data-task-id="asana_foundations">
-              <div class="checkbox"></div>
-              <div class="task-text">Asana Foundations Skill Badge</div>
-              <div class="task-tag tag-5">DONE</div>
-            </div>
-            <div class="task-item done" id="aconex_cert" onclick="toggle(this)" data-task-id="aconex_cert" data-status="done" data-pillar="pvs" data-lever-title="Oracle Aconex: Professional Accreditation" data-lever-desc="Oracle Aconex CDE certification &amp; metadata workflows" data-lever-tag="DONE // ACCREDITED">
-              <div class="checkbox"></div>
-              <div class="task-text">Oracle Aconex: Professional Accreditation</div>
-              <div class="task-tag tag-5">DONE // ACCREDITED</div>
-            </div>
-            <div class="task-item" id="excel_adv" onclick="toggle(this)" data-task-id="excel_adv" data-status="now" data-pillar="pvs" data-lever-title="Excel Power Query, Relational Data Models &amp; Power BI QA" data-lever-desc="Automating CDE export cleanups &amp; multi-project Power BI QA dashboards" data-lever-tag="NOW // FOCUS">
-              <div class="checkbox"></div>
-              <div class="task-text">Excel Power Query, Relational Models &amp; Power BI QA Dashboards</div>
-              <div class="task-tag tag-20">NOW // FOCUS</div>
-            </div>
-            <div class="task-item" id="solibri_qa" onclick="toggle(this)" data-task-id="solibri_qa" data-pillar="pvs" data-lever-title="Solibri Office: QA/QC Model Checking &amp; ITO (LinkedIn Learning)" data-lever-desc="IFC model validation, classifications, revisions &amp; Information Takeoff" data-lever-tag="NOW // LINKEDIN">
-              <div class="checkbox"></div>
-              <div class="task-text">Solibri Office: QA/QC Model Checking &amp; ITO (LinkedIn Learning)</div>
-              <div class="task-tag tag-5">NOW // LINKEDIN</div>
+              <div class="task-text">
+                <strong>Postman &amp; REST APIs (CDE / BCF JSON Payloads)</strong>
+                <div class="task-subnote">
+                  Dave Westerveld (~2.5h) &mdash; HTTP verbs, Bearer/OAuth2 auth &amp; BCF JSON payloads
+                </div>
+              </div>
+              <div class="task-tag tag-60">P2 // ~2.5H</div>
             </div>
           </div>
 
           <div class="tier tier-next" data-tier-group="next">
-            <div class="tier-label">NEXT // THE DATA &amp; MIDDLEWARE BRIDGE</div>
-            <div class="task-item" onclick="toggle(this)" data-task-id="postman_rest">
-              <div class="checkbox"></div>
-              <div class="task-text">Postman &amp; REST APIs (Inspecting CDE / BCF JSON Payloads)</div>
-              <div class="task-tag tag-60">NEXT</div>
-            </div>
+            <div class="tier-label">NEXT</div>
             <div class="task-item" onclick="toggle(this)" data-task-id="plannerly_l3">
               <div class="checkbox"></div>
               <div class="task-text">BRE / BSI ISO 19650 Accreditation or Plannerly L3 (EIR / BEP / MIDP)</div>
@@ -2432,213 +2284,84 @@
             </div>
           </div>
 
+          <div class="tier tier-now" data-tier-group="now">
+            <div class="tier-label" style="border-color:var(--sig-4);color:var(--sig-4);background:color-mix(in srgb, var(--sig-4) 10%, transparent);">DONE // COMPLETED</div>
+            <div class="task-item done" onclick="toggle(this)" data-task-id="revizto_l1">
+              <div class="checkbox"></div>
+              <div class="task-text">Revizto Academy Level 1 Certification</div>
+              <div class="task-tag tag-5">DONE</div>
+            </div>
+            <div class="task-item done" onclick="toggle(this)" data-task-id="revizto_l2">
+              <div class="checkbox"></div>
+              <div class="task-text">Revizto Live Delivery: Expert Level 2 (Clash &amp; Search Sets)</div>
+              <div class="task-tag tag-5">DONE</div>
+            </div>
+            <div class="task-item done" onclick="toggle(this)" data-task-id="asana_foundations">
+              <div class="checkbox"></div>
+              <div class="task-text">Asana Foundations Skill Badge</div>
+              <div class="task-tag tag-5">DONE</div>
+            </div>
+            <div class="task-item done" id="aconex_cert" onclick="toggle(this)" data-task-id="aconex_cert" data-status="done" data-pillar="pvs" data-lever-title="Oracle Aconex: Professional Accreditation" data-lever-desc="Oracle Aconex CDE certification &amp; metadata workflows" data-lever-tag="DONE">
+              <div class="checkbox"></div>
+              <div class="task-text">Oracle Aconex: Professional Accreditation</div>
+              <div class="task-tag tag-5">DONE</div>
+            </div>
+          </div>
+
           <div class="tier tier-later" data-tier-group="later">
-            <div class="tier-label">LATER // SOLUTIONS ARCHITECTURE STACK</div>
-            <div class="parked-item">Asana Workflow Specialist (Subscription Dropped &mdash; Foundations Active) <span>PARKED</span></div>
-            <div class="parked-item">AI Engineering &amp; Custom LLM Architecture (Vibe Coding Active // Evals in Year 2+) <span>PARKED</span></div>
-            <div class="parked-item">Azure Integration Services (Logic Apps &amp; Functions) <span>MONTH 6+</span></div>
-            <div class="parked-item">SQL &amp; Relational Databases (PostgreSQL for Asset Metadata) <span>MONTH 6+</span></div>
-            <div class="parked-item">Python / Pandas (Programmatic IFC / BCF Parsing) <span>MONTH 12+</span></div>
+            <div class="tier-label">LATER // PARKED &amp; BONUS</div>
+            <div class="parked-item">SQL &amp; PostgreSQL (Bill Weinman &middot; ~3.5h LinkedIn Bonus) <span>BONUS</span></div>
+            <div class="parked-item">Python &amp; Pandas (IFC / BCF &amp; CSV Parsing &middot; ~4.0h) <span>MONTH 12+</span></div>
+            <div class="parked-item">AI Engineering &amp; Custom LLM Architecture <span>PARKED</span></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         SECTION 04 // LINKEDIN LEARNING ACCELERATION SPRINT (PARETO 80/20)
+         SECTION 03 // SHIPPED AUTOMATION STACK & INTERACTIVE RULES
          ====================================================================== -->
-    <section class="spread" id="linkedin_sprint" data-page="036" data-label="LinkedIn Sprint">
+    <section class="spread" id="sec-05" data-page="003" data-label="Systems & Rules">
       <div class="spread-meta">
         <div class="spread-meta-left">
-          <span class="spread-num">036</span>
-          <span>SECTION 04 &mdash; LINKEDIN LEARNING ACCELERATION SPRINT</span>
+          <span class="spread-num">003</span>
+          <span>SHIPPED SYSTEMS &amp; RULES</span>
         </div>
-        <span>1-MONTH PAID EXTENSION (ENDS 18 JAN) // PARETO 80/20</span>
-      </div>
-
-      <div class="sprint-header-row">
-        <div>
-          <div class="meta-strip" style="margin-bottom:10px;">
-            <span class="folio-tag violet" id="lil-countdown-pill">29 Days Left &bull; Paid Month Ends 18 Jan</span>
-            <span class="folio-tag amber">Pareto 80/20 Prioritized</span>
-          </div>
-          <h2 class="display-h2" style="margin-bottom:8px;">Solutions Architect Bridge Sprint</h2>
-          <p class="editorial-lead" style="margin-bottom:0;">
-            Time-boxed 1-month paid sprint extension. Master the <strong>Power Two</strong> (~7.5h total // ~20m/day) plus Solibri/SQL/Python Senior DDM bridge tracks before the <strong>18th January</strong> renewal cutoff.
-          </p>
-        </div>
-        <div style="text-align:right;">
-          <span id="lil-status-badge" class="folio-tag violet" style="display:inline-block;font-weight:700;padding:6px 12px;">0 / 5 TRACKS (0%)</span>
-          <div id="lil-progress-text" style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3);margin-top:6px;">0 of 5 tracks completed (0%)</div>
-        </div>
-      </div>
-
-      <div class="sprint-meter-track">
-        <div id="lil-progress-bar" class="bar-fill" style="width:0%;"></div>
-      </div>
-
-      <!-- FIG. 03: Pareto Effort vs. Tier SVG Chart -->
-      <div style="margin-bottom:28px;">
-        <div class="fig-header">
-          <span class="fig-id">FIG. 03 // SPRINT HOURS BY TRACK (SOLID = VITAL 20%, HATCHED = BONUS / DEFERRED)</span>
-          <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3);">Total catalog: ~17.9h &middot; Power Two: ~7.9h</span>
-        </div>
-        <div class="svg-box" id="fig03-svg-box"></div>
-        <button type="button" class="table-toggle-btn" data-toggle-table="tbl-fig-03">Show data table &darr;</button>
-        <div class="data-table-wrap" id="tbl-fig-03">
-          <table class="folio-table">
-            <thead>
-              <tr><th>Track</th><th>Tier</th><th class="num">Est. Hours</th><th>Status</th></tr>
-            </thead>
-            <tbody id="tbl-fig-03-body"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Tier 1: Power Two -->
-      <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--sig-5);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px;">
-        &#9733; TIER 1: THE VITAL 20% // &ldquo;THE POWER TWO&rdquo; (~7.5H TOTAL &bull; 80% CAREER LEVERAGE)
-      </div>
-
-      <div class="sprint-grid-tier1">
-        <div class="sprint-card p1">
-          <div class="task-item" onclick="toggle(this)" data-task-id="lil_excel_pq">
-            <div class="checkbox"></div>
-            <div class="task-text" style="font-weight:700;">Track 02: Excel Power Query &amp; Relational Data</div>
-            <div class="task-tag tag-20">PRIORITY 1 // ~5.4H</div>
-          </div>
-          <div class="sprint-notes">
-            <div class="ok">&#10003; Cert Earned: <em>Excel: Working Together with Power Query and Power Pivot</em> &bull; Joshua Rischin (~51m)</div>
-            <div><span class="hi">&rarr; Next: <em>Excel: Power Query (Get &amp; Transform)</em> &bull; Oz du Soleil (~3.5h)</span></div>
-            <div style="padding-left:10px;">ETL Pipeline: Automated CDE multi-folder export ingests, cleaning &amp; unpivoting</div>
-            <div><span class="hi">+ Add: <em>Excel Business Intelligence: Data Modeling</em> &bull; Chris Dutton (~1.1h)</span></div>
-            <div style="padding-left:10px;">Data Model: Star schema design, fact vs. lookup tables, one-to-many relationships</div>
-            <div style="font-size:11.5px;color:var(--ink-3);"><em>Park until after Postman:</em> Chris Dutton <em>Power Pivot &amp; DAX</em> (skim CALCULATE / RELATED before 17 Jan)</div>
-            <div class="ok" style="margin-top:4px;">&#10003; Active Daily Lever at Glider</div>
-          </div>
-        </div>
-
-        <div class="sprint-card p2">
-          <div class="task-item" onclick="toggle(this)" data-task-id="lil_postman">
-            <div class="checkbox"></div>
-            <div class="task-text" style="font-weight:700;">Track 03: Postman &amp; REST APIs (CDE / BCF Payloads)</div>
-            <div class="task-tag tag-60">PRIORITY 2 // ~2.5H</div>
-          </div>
-          <div class="sprint-notes">
-            <div><span class="hi">Course: <em>Postman Essential Training</em> &bull; Dave Westerveld</span></div>
-            <div>&bull; HTTP Verbs: GET, POST, PUT, DELETE against REST endpoints</div>
-            <div>&bull; Auth &amp; Headers: Bearer tokens, OAuth2, 3-legged CDE authentication</div>
-            <div>&bull; Payloads: Parsing JSON responses, inspecting BCF API topic models</div>
-            <div class="ok" style="margin-top:6px;">&#10003; Defining Leap from DDM &rarr; Solutions Architect</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tier 2 & 3 -->
-      <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px;">
-        TIER 2 &amp; 3: SUPPORTING DDM &amp; BONUS TRACKS (PARK IF TIME SQUEEZED)
-      </div>
-
-      <div class="sprint-grid-tier2">
-        <div class="sprint-card">
-          <div class="task-item" onclick="toggle(this)" data-task-id="lil_solibri">
-            <div class="checkbox"></div>
-            <div class="task-text" style="font-weight:700;font-size:13px;">Track 01: Solibri Office QA/QC &amp; ITO</div>
-            <div class="task-tag">~2.5H</div>
-          </div>
-          <div class="sprint-notes">
-            <div><span class="hi"><em>Learning Solibri Office</em> &bull; Shaun Bryant</span></div>
-            <div>Rulesets, classifications (Uniclass/NRM), Information Takeoff schedules into Excel/BCF.</div>
-          </div>
-        </div>
-
-        <div class="sprint-card">
-          <div class="task-item" onclick="toggle(this)" data-task-id="lil_sql">
-            <div class="checkbox"></div>
-            <div class="task-text" style="font-weight:700;font-size:13px;">Track 04: SQL &amp; PostgreSQL</div>
-            <div class="task-tag">~3.5H // BONUS</div>
-          </div>
-          <div class="sprint-notes">
-            <div><span class="hi"><em>SQL Essential Training</em> &bull; Bill Weinman</span></div>
-            <div>Relational queries, JOINs, GROUP BY, COBie component tables. <em>(Park if time squeezed)</em></div>
-          </div>
-        </div>
-
-        <div class="sprint-card">
-          <div class="task-item" onclick="toggle(this)" data-task-id="lil_python">
-            <div class="checkbox"></div>
-            <div class="task-text" style="font-weight:700;font-size:13px;">Track 05: Python &amp; Pandas DataFrames</div>
-            <div class="task-tag">~4.0H // BONUS</div>
-          </div>
-          <div class="sprint-notes">
-            <div><span class="hi"><em>Python &amp; Pandas</em> &bull; Bill Weinman &amp; Jonathan Fernandes</span></div>
-            <div>Syntax, Pandas DataFrames, CSV/JSON filtering. <em>(Scheduled for Month 12+)</em></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Exit Protocol -->
-      <div class="exit-banner">
-        <div style="flex:1;min-width:260px;">
-          <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--sig-1);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;">
-            ZERO-WASTE SUBSCRIPTION EXIT PROTOCOL // CANCEL BEFORE 18TH JANUARY
-          </div>
-          <div style="font-size:13px;color:var(--ink-2);line-height:1.5;">
-            LinkedIn Learning is on a deliberate <strong style="color:var(--ink);">1-month paid extension</strong> (renews 18th January 2027). Lock in the Power Two (Power Query + Postman/REST) by <strong style="color:var(--ink);">5th January</strong>, clear Solibri QA/ITO &amp; SQL/Python Senior DDM bridge tracks by <strong style="color:var(--ink);">16th January</strong>, and <strong style="color:var(--ink);">cancel on 17/18 January</strong>. Transition immediately into Azure Integration Services (AZ-900 / Logic Apps) and live Glider pipelines.
-          </div>
-        </div>
-        <span class="folio-tag violet" style="font-weight:700;">1-MONTH PAID &rarr; CANCEL 18 JAN</span>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SECTION 05 // SYSTEM ARCHITECTURE VISION & OPERATING RULES
-         ====================================================================== -->
-    <section class="spread" id="sec-05" data-page="048" data-label="Architecture">
-      <div class="spread-meta">
-        <div class="spread-meta-left">
-          <span class="spread-num">048</span>
-          <span>SECTION 05 &mdash; SYSTEM ARCHITECTURE &amp; ANTI-PROCRASTINATION RULES</span>
-        </div>
-        <span>EVENT-DRIVEN CDE INTEGRATION PIPELINE // 6 NON-NEGOTIABLE RULES</span>
+        <span>LIVE WORKFLOWS // INTERACTIVE GUARDRAILS</span>
       </div>
 
       <div class="spread-grid-2">
         <div class="spread-col-left">
-          <h2 class="display-h2">Integration<br>Architecture</h2>
+          <h2 class="display-h2">Shipped<br>Automation</h2>
           <p class="editorial-lead">
-            End-to-end ConTech automation target connecting CDE uploads to automated model QA and task orchestration. Click any pipeline node below to inspect stage scope and live proof status.
+            Live ConTech tools already built and proven across Glider projects. Click a stage to inspect.
           </p>
-
-          <div class="fig-header">
-            <span class="fig-id">FIG. 04 // PROPOSED AUTOMATED CDE PIPELINE (INTERACTIVE)</span>
-          </div>
 
           <div class="svg-box" id="fig04-svg-box"></div>
 
           <div class="pipeline-detail" id="pipeline-detail">
             <div class="pipeline-detail-head">
-              <span id="pipe-stage-title">STAGE 01 // ACONEX (CDE UPLOAD)</span>
-              <span id="pipe-stage-status">PROVEN VIA CS 06</span>
+              <span id="pipe-stage-title">01 // ACONEX PULL &amp; FILING</span>
+              <span id="pipe-stage-status">SHIPPED &middot; CS 06</span>
             </div>
             <div id="pipe-stage-desc" style="color:var(--ink-2);">
-              ISO 19650-2 package ingestion from Oracle Aconex registers (.xlsx/.csv) with deterministic revision extraction, suitability validation, and naming-defect QA flagging.
+              Overnight Playwright SSO puller + ISO 19650 auto-filing, All models packaging, and 2-page PDF QA reports.
             </div>
           </div>
 
           <div class="horizon-row">
             <div class="horizon-code">M0&ndash;12</div>
-            <div class="horizon-desc"><strong>Stabilize &amp; Multiply:</strong> Deliver live projects (Aconex/Revizto/Edocs); finish Power Query, Postman &amp; Solibri by 18 Jan; roll out team tools for Glider L4 Multiplier.</div>
+            <div class="horizon-desc"><strong>Multiply at Glider:</strong> Finish Power Query &amp; Postman by 18 Jan; roll out CS 06&ndash;09 team tools for L4 Multiplier.</div>
             <div class="horizon-status active">ACTIVE</div>
           </div>
           <div class="horizon-row">
             <div class="horizon-code">M12&ndash;24</div>
-            <div class="horizon-desc"><strong>Senior DDM Step-Up:</strong> Launch Power BI multi-project QA dashboard; co-author EIR/BEP/MIDP &amp; tender capability checks; earn BRE/BSI ISO 19650 cert; build Azure/Python IFC pipelines.</div>
+            <div class="horizon-desc"><strong>Senior DDM:</strong> Multi-project Power BI QA dashboard, EIR/BEP/MIDP ownership, BRE/BSI ISO 19650 cert, REST/Python scripts.</div>
             <div class="horizon-status queued">QUEUED</div>
           </div>
           <div class="horizon-row">
             <div class="horizon-code">M24&ndash;60</div>
-            <div class="horizon-desc"><strong>Enterprise Strategy:</strong> ConTech Solutions Architect governing multi-platform digital twins and cloud data exchanges.</div>
+            <div class="horizon-desc"><strong>Solutions Architect:</strong> Enterprise ConTech systems, API integrations &amp; digital delivery strategy.</div>
             <div class="horizon-status target">TARGET</div>
           </div>
         </div>
@@ -2646,233 +2369,178 @@
         <div class="spread-col-right">
           <h2 class="display-h2">Anti-Procrastination<br>Rules</h2>
           <p class="editorial-lead">
-            Six operational guardrails engineered to eliminate decision fatigue and guarantee daily compounding momentum.
+            Built into your daily flow &mdash; run the 2-minute start to add +1 streak, and set your next action before leaving.
           </p>
 
           <div class="rule-item">
             <div class="rule-num">01</div>
-            <div class="rule-text">Never leave a session without writing one specific next action.<span class="rule-sub">// future-you must not have to decide</span></div>
+            <div class="rule-text">
+              Leave every session with one clear next action.
+              <span class="rule-sub">// prompts automatically when leaving &mdash; synced with hub</span>
+              <div class="rule-interactive-row">
+                <input type="text" id="pvs-next-action-input" class="rule-input" placeholder="e.g. Finish 20m of Power Query module 3...">
+                <button type="button" class="mini-btn" id="pvs-next-action-save">Save</button>
+              </div>
+            </div>
           </div>
+
           <div class="rule-item">
             <div class="rule-num">02</div>
-            <div class="rule-text">The 2-minute start. Commit only to opening the tool.<span class="rule-sub">// starting beats stopping every time</span></div>
+            <div class="rule-text">
+              The 2-minute start &mdash; just open the tool.
+              <span class="rule-sub">// auto-runs on hub &middot; adds +1 to your streak when done</span>
+              <div class="rule-interactive-row">
+                <span class="rule-timer-readout" id="pvs-timer-readout">02:00</span>
+                <button type="button" class="mini-btn" id="pvs-timer-toggle">Start 2m</button>
+                <button type="button" class="mini-btn" id="pvs-timer-reset">Reset</button>
+              </div>
+            </div>
           </div>
+
           <div class="rule-item">
             <div class="rule-num">03</div>
-            <div class="rule-text">Learn it &rarr; use it within 7 days OR write/post about it.<span class="rule-sub">// every lesson must ship</span></div>
+            <div class="rule-text">Learn it &rarr; use it within 7 days or ship/post about it.<span class="rule-sub">// every lesson ships</span></div>
           </div>
+
           <div class="rule-item">
             <div class="rule-num">04</div>
-            <div class="rule-text">Track streaks not hours. Did something today? Yes/no.<span class="rule-sub">// consistency beats intensity</span></div>
+            <div class="rule-text">
+              Track streaks, not hours. Did something today?
+              <div class="rule-interactive-row">
+                <button type="button" class="mini-btn" id="pvs-today-done-btn">Yes &mdash; Log Today (+1)</button>
+              </div>
+            </div>
           </div>
+
           <div class="rule-item">
             <div class="rule-num">05</div>
-            <div class="rule-text">Max 2 active skills. Everything else is in the parking lot.<span class="rule-sub">// permission to ignore parked stacks</span></div>
+            <div class="rule-text">Max 2 active skills. Everything else is parked.</div>
           </div>
+
           <div class="rule-item">
             <div class="rule-num">06</div>
-            <div class="rule-text">If thinking &ldquo;what to learn&rdquo; &mdash; check this page.<span class="rule-sub">// decision is already made</span></div>
+            <div class="rule-text">Not sure what to work on? Check this page.</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         SECTION 06 // CAREER & COMPENSATION TRAJECTORY (INTERACTIVE SVG)
+         SECTION 04 // COMPACT ROADMAP & GLIDER 2027 PDR
          ====================================================================== -->
-    <section class="spread" id="sec-06" data-page="060" data-label="Trajectory">
+    <section class="spread" id="sec-06" data-page="004" data-label="Roadmap">
       <div class="spread-meta">
         <div class="spread-meta-left">
-          <span class="spread-num">060</span>
-          <span>SECTION 06 &mdash; CAREER TRAJECTORY &amp; COMPENSATION ROADMAP</span>
+          <span class="spread-num">004</span>
+          <span>ROADMAP &amp; GLIDER 2027 PDR</span>
         </div>
-        <span>CLICK ANY MILESTONE OR BAND TO CROSS-INSPECT</span>
+        <span>CLICK ANY MILESTONE TO INSPECT</span>
       </div>
 
       <div class="spread-grid-2">
         <div class="spread-col-left">
           <div class="fig-header">
-            <span class="fig-id">FIG. 05A // COMPENSATION TRAJECTORY CURVE (M0 &rarr; YEAR 10)</span>
+            <span class="fig-id">CAREER &amp; SALARY TRAJECTORY</span>
             <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3);">GBP (&pound;k)</span>
           </div>
           <div class="svg-box" id="fig05a-svg-box"></div>
 
           <div class="stage-inspector" id="stage-inspector">
             <div class="stage-inspector-top">
-              <div class="stage-inspector-title" id="stage-title">&#10003; Glider DDM (Confirmed Baseline)</div>
+              <div class="stage-inspector-title" id="stage-title">&#10003; Glider DDM (Live)</div>
               <div class="stage-inspector-salary" id="stage-salary">&pound;35k&ndash;&pound;37k</div>
             </div>
             <div class="stage-inspector-desc" id="stage-desc">
-              Month 0 live baseline. Deliver enterprise ISO 19650 CDE governance, ship zero-friction automation tools (CS 06&ndash;09), and lock in Power Query + REST API foundations.
+              Month 0 live baseline. Deliver ISO 19650 CDE work, roll out shipped tools (CS 06&ndash;09), and lock in Power Query + REST APIs.
             </div>
           </div>
         </div>
 
-        <div class="spread-col-right">
+        <div class="spread-col-right" id="pdr_objectives">
           <div class="fig-header">
-            <span class="fig-id">FIG. 05B // SALARY BAND DUMBBELLS (MIN &deg; &rarr; MAX &bull;)</span>
-            <div class="seg-bar" id="traj-sort-bar">
-              <button type="button" class="seg-btn active" data-sort="chrono">Chronological</button>
-              <button type="button" class="seg-btn" data-sort="top">By Top Band</button>
-            </div>
-          </div>
-          <div class="svg-box" id="fig05b-svg-box"></div>
-
-          <div class="fig-caption">
-            <strong>Hollow circles mark band floor; filled dots anchor band ceiling in &pound;k.</strong>
-            Source: Habakuk Career Roadmap (Part 2 Assistant &rarr; Enterprise Architect / Director).
+            <span class="fig-id">GLIDER 2027 PDR // 4 OBJECTIVES</span>
+            <span class="folio-tag hl" style="padding:2px 8px;font-size:10px;">L3 &rarr; L4 MULTIPLIER</span>
           </div>
 
-          <button type="button" class="table-toggle-btn" data-toggle-table="tbl-fig-05">Show data table &darr;</button>
-          <div class="data-table-wrap" id="tbl-fig-05">
-            <table class="folio-table">
-              <thead>
-                <tr><th>Stage</th><th>Horizon</th><th class="num">Min (&pound;k)</th><th class="num">Max (&pound;k)</th><th class="num">Uplift vs M0</th></tr>
-              </thead>
-              <tbody id="tbl-fig-05-body"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- Glider 2027 PDR: 4 Focused SDDM SMART Objectives -->
-      <div id="pdr_objectives" style="margin-top:34px;padding-top:26px;border-top:1px solid var(--rule-strong);">
-        <div class="fig-header" style="margin-bottom:14px;">
-          <span class="fig-id">GLIDER 2027 PDR // 4 FOCUSED SENIOR DDM SMART OBJECTIVES (CLICK TO PERSIST)</span>
-          <span class="folio-tag hl">AI-FIRST: L3 BUILDER &rarr; L4 MULTIPLIER</span>
-        </div>
-
-        <div class="sprint-grid-tier1" style="margin-bottom:0;">
-          <div class="sprint-card p1">
-            <div class="task-item" onclick="toggle(this)" data-task-id="pdr_obj_1">
-              <div class="checkbox"></div>
-              <div class="task-text" style="font-weight:700;">01 &middot; Company // AI-First L4 Multiplier</div>
-              <div class="task-tag tag-5">BY MAY REVIEW</div>
-            </div>
-            <div class="sprint-notes">
-              <div>Complete Glider&rsquo;s formal L1 AI training within 30 days, then reach <span class="hi">L4 Multiplier</span> by May by rolling out <span class="hi">CDE Model Ingest Hub</span> &amp; <span class="hi">DDMAudit (pyRevit)</span> to <span class="hi">3+ colleagues across 3+ projects</span>, running a team demo, and logging hours saved.</div>
-            </div>
-          </div>
-
-          <div class="sprint-card p2">
-            <div class="task-item" onclick="toggle(this)" data-task-id="pdr_obj_2">
-              <div class="checkbox"></div>
-              <div class="task-text" style="font-weight:700;">02 &middot; Departmental // Multi-Project QA Dashboard</div>
-              <div class="task-tag tag-20">BY MAY 2027</div>
-            </div>
-            <div class="sprint-notes">
-              <div>Launch a live <span class="hi">Power Query / Power BI QA Compliance Dashboard</span> aggregating ISO 19650 naming defects (<code>CS 06</code>), Revit health telemetry (<code>CS 08</code>), and <span class="hi">Solibri / COBie</span> checks across <span class="hi">3+ active projects</span> for SDDM/Director review.</div>
-            </div>
-          </div>
-
-          <div class="sprint-card p2">
-            <div class="task-item" onclick="toggle(this)" data-task-id="pdr_obj_3">
-              <div class="checkbox"></div>
-              <div class="task-text" style="font-weight:700;">03 &middot; Personal // ISO 19650 Governance &amp; Commercial</div>
-              <div class="task-tag tag-60">BY SEP 2027</div>
-            </div>
-            <div class="sprint-notes">
-              <div>Co-author and assure <span class="hi">1 full ISO 19650 governance pack</span> (BEP, MIDP &amp; TIDP aligned to EIR/AIR) and complete <span class="hi">2 tender-stage supplier BIM capability assessments &amp; digital resource forecasts</span> with SDDM sign-off.</div>
-            </div>
-          </div>
-
-          <div class="sprint-card p1">
-            <div class="task-item" onclick="toggle(this)" data-task-id="pdr_obj_4">
-              <div class="checkbox"></div>
-              <div class="task-text" style="font-weight:700;">04 &middot; Prof. Dev // Core Stack &amp; Accreditation</div>
-              <div class="task-tag tag-20">18 JAN &rarr; Q3</div>
-            </div>
-            <div class="sprint-notes">
-              <div>Complete <span class="hi">Power Query, Postman/REST &amp; Solibri QA/ITO</span> before the <span class="hi">18 Jan</span> LinkedIn cutoff, then earn <span class="hi">BRE / BSI ISO 19650 accreditation</span> (or Plannerly L3, Glider-sponsored) by Q3 2027.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SECTION 07 // VENTURE ACCELERATOR: PIN2PLATE (P2P OS)
-         ====================================================================== -->
-    <section class="spread" id="sec-07" data-page="072" data-label="Pin2Plate OS">
-      <div class="spread-meta">
-        <div class="spread-meta-left">
-          <span class="spread-num">072</span>
-          <span>SECTION 07 &mdash; VENTURE ACCELERATOR // PIN2PLATE (P2P OS)</span>
-        </div>
-        <span>D2C MEAL PLANNING &amp; AUTOMATED UK SUPERMARKET BASKET ENGINE</span>
-      </div>
-
-      <div class="venture-spread">
-        <div class="venture-top">
-          <div class="venture-id">
-            <div class="venture-logo-box">
-              <img id="pvs-forkpin-logo" src="../p2p/assets/forkpin.svg?v=20261123b" alt="Pin2Plate ForkPin Logo" style="width:42px;height:42px;object-fit:contain;">
-            </div>
-            <div>
-              <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:0.1em;color:var(--sig-rose);text-transform:uppercase;margin-bottom:4px;">
-                VENTURE ACCELERATOR // PIN2PLATE (P2P OS)
+          <div class="pdr-compact-list">
+            <div class="pdr-compact-card">
+              <div class="task-item" onclick="toggle(this)" data-task-id="pdr_obj_1">
+                <div class="checkbox"></div>
+                <div class="task-text" style="font-weight:700;font-size:13.5px;">01 &middot; AI-First L4 Multiplier</div>
+                <div class="task-tag tag-5">MAY 2027</div>
               </div>
-              <h2 style="font-size:24px;font-weight:800;letter-spacing:-0.02em;margin-bottom:4px;">1-Click Recipe Pin to UK Supermarket Carts</h2>
-              <p style="font-size:13.5px;color:var(--ink-2);line-height:1.5;">
-                D2C meal planning and automated shopping basket engine converting saved recipe pins into 1-click UK supermarket carts (Tesco, Sainsbury&rsquo;s, Asda).
-              </p>
+              <div class="task-subnote" style="padding-left:29px;">Roll out CDE Ingest Hub &amp; DDMAudit (pyRevit) to 3+ colleagues across 3+ projects + team demo.</div>
+            </div>
+
+            <div class="pdr-compact-card alt">
+              <div class="task-item" onclick="toggle(this)" data-task-id="pdr_obj_2">
+                <div class="checkbox"></div>
+                <div class="task-text" style="font-weight:700;font-size:13.5px;">02 &middot; Multi-Project Power BI QA Dashboard</div>
+                <div class="task-tag tag-20">MAY 2027</div>
+              </div>
+              <div class="task-subnote" style="padding-left:29px;">Aggregate ISO 19650 naming (CS 06), Revit health (CS 08) &amp; COBie checks across 3+ projects.</div>
+            </div>
+
+            <div class="pdr-compact-card alt">
+              <div class="task-item" onclick="toggle(this)" data-task-id="pdr_obj_3">
+                <div class="checkbox"></div>
+                <div class="task-text" style="font-weight:700;font-size:13.5px;">03 &middot; ISO 19650 Governance &amp; Tenders</div>
+                <div class="task-tag tag-60">SEP 2027</div>
+              </div>
+              <div class="task-subnote" style="padding-left:29px;">Co-author 1 full BEP/MIDP/TIDP pack + 2 tender supplier BIM capability assessments.</div>
+            </div>
+
+            <div class="pdr-compact-card">
+              <div class="task-item" onclick="toggle(this)" data-task-id="pdr_obj_4">
+                <div class="checkbox"></div>
+                <div class="task-text" style="font-weight:700;font-size:13.5px;">04 &middot; Core Stack &amp; Accreditation</div>
+                <div class="task-tag tag-20">18 JAN &rarr; Q3</div>
+              </div>
+              <div class="task-subnote" style="padding-left:29px;">Finish Power Query &amp; Postman/REST by 18 Jan, then BRE/BSI ISO 19650 (or Plannerly L3) by Q3.</div>
             </div>
           </div>
-
-          <div class="venture-actions">
-            <span class="folio-tag rose" style="font-weight:700;">TARGET: &pound;12.5K MRR</span>
-            <a href="https://pinterest-to-plate.vercel.app" target="_blank" class="folio-btn">Vercel App Ready &#8599;</a>
-            <a href="../p2p/index.html" class="folio-btn">Open Vision OS &rarr;</a>
-            <a href="/p2p/app/" class="folio-btn primary">Launch App &rarr;</a>
-          </div>
-        </div>
-
-        <div class="meta-strip" style="margin-bottom:0;">
-          <span class="folio-tag">BRAND: PIN2PLATE (P2P)</span>
-          <span id="pvs-logo-ver-badge" class="folio-tag rose">CHAMPION LOGO: FORKPIN (V1 ORIGINAL)</span>
-          <span class="folio-tag hl">STATUS: VERCEL APP LIVE &amp; READY</span>
-          <span class="folio-tag violet">SUPERMARKETS: 5 UK CHAINS</span>
-          <a href="https://pinterest-to-plate.vercel.app" target="_blank" class="folio-tag violet" style="text-decoration:none;font-weight:700;">VERCEL LIVE &#8599;</a>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         SECTION 08 // PORTFOLIO ARCHIVE & STAR CASE STUDIES
+         SECTION 05 // COLLAPSIBLE PORTFOLIO ARCHIVE & STAR CASE STUDIES
+         (100% compatible with add_case_study.mjs)
          ====================================================================== -->
-    <section class="spread" id="sec-08" data-page="084" data-label="Portfolio">
+    <section class="spread" id="sec-08" data-page="005" data-label="Case Studies">
       <div class="spread-meta">
         <div class="spread-meta-left">
-          <span class="spread-num">084</span>
-          <span>SECTION 08 &mdash; EVIDENCE INDEX &amp; STAR CASE STUDIES</span>
+          <span class="spread-num">005</span>
+          <span>CASE STUDIES</span>
         </div>
-        <span>SEARCHABLE ARCHIVE // COMPATIBLE WITH <code>pvs-case-study</code> SKILL</span>
+        <span>CLICK TO EXPAND ARCHIVE</span>
       </div>
 
-      <div class="portfolio-header">
+      <div class="portfolio-toggle-head" id="portfolio-toggle-head" role="button" tabindex="0" aria-expanded="false">
         <div>
           <h2>ENTERPRISE SYSTEMS & CASE STUDY PORTFOLIO</h2>
-          <p>STAR-STRUCTURED EVIDENCE &amp; ARCHITECTURAL HIGHLIGHTS</p>
+          <p id="portfolio-summary-sub">5 SHIPPED STAR CASE STUDIES (CS 05&ndash;CS 09)</p>
         </div>
-        <div class="portfolio-badge">SOLUTIONS ARCHITECT TRACK</div>
+        <button type="button" class="folio-btn" id="portfolio-toggle-btn">Show Case Studies &#9662;</button>
       </div>
 
-      <div class="portfolio-toolbar">
-        <div class="portfolio-search-wrap">
-          <input type="search" id="cs-search-input" class="portfolio-search" placeholder="Filter case studies (e.g. Aconex, Revit, Edocs, ISO 19650, pyRevit)..." aria-label="Filter case studies">
-        </div>
-        <div class="portfolio-tools-right">
-          <div class="seg-bar" id="cs-filter-bar">
-            <button type="button" class="seg-btn active" data-cs-filter="all">All</button>
-            <button type="button" class="seg-btn" data-cs-filter="star">STAR Details</button>
-            <button type="button" class="seg-btn" data-cs-filter="foundational">Foundational</button>
+      <div class="portfolio-collapsible collapsed" id="portfolio-collapsible">
+        <div class="portfolio-toolbar">
+          <div class="portfolio-search-wrap">
+            <input type="search" id="cs-search-input" class="portfolio-search" placeholder="Filter case studies (e.g. Aconex, Revit, Edocs, ISO 19650)..." aria-label="Filter case studies">
           </div>
-          <button type="button" class="mini-btn" id="cs-expand-toggle">Expand all STAR</button>
-          <button type="button" class="mini-btn" id="cs-export-csv">Download CSV &darr;</button>
+          <div class="portfolio-tools-right">
+            <div class="seg-bar" id="cs-filter-bar">
+              <button type="button" class="seg-btn active" data-cs-filter="all">All</button>
+              <button type="button" class="seg-btn" data-cs-filter="star">STAR</button>
+              <button type="button" class="seg-btn" data-cs-filter="foundational">Foundational</button>
+            </div>
+            <button type="button" class="mini-btn" id="cs-expand-toggle">Expand all</button>
+            <button type="button" class="mini-btn" id="cs-export-csv">CSV &darr;</button>
+          </div>
         </div>
-      </div>
 
-      <div class="card full" id="portfolio-card" style="margin-bottom: 20px;">
+        <div class="card full" id="portfolio-card" style="margin-bottom: 20px;">
         <details class="cs-details">
           <summary>
             <div class="cs-num">CS 05</div>
@@ -3142,6 +2810,7 @@
       <div id="cs-empty-state" style="display:none;padding:24px;border:1px solid var(--rule);background:var(--paper-raised);font-family:var(--font-mono);font-size:12px;color:var(--ink-3);text-align:center;">
         No case studies match your current search filter.
       </div>
+      </div>
     </section>
 
     <footer class="folio-footer">
@@ -3169,34 +2838,22 @@
       gazette: 'Gazette Mono'
     };
 
-    const SPRINT_META = [
-      { id: 'lil_excel_pq', code: 'T02', label: 'Excel Power Query & Data Model', tier: 'Vital 20%', hours: 5.4, vital: true },
-      { id: 'lil_postman',  code: 'T03', label: 'Postman & REST APIs (CDE/BCF)', tier: 'Vital 20%', hours: 2.5, vital: true },
-      { id: 'lil_solibri',  code: 'T01', label: 'Solibri Office QA/QC & ITO',    tier: 'Tier 2',    hours: 2.5, vital: false },
-      { id: 'lil_sql',      code: 'T04', label: 'SQL & PostgreSQL',              tier: 'Bonus',     hours: 3.5, vital: false },
-      { id: 'lil_python',   code: 'T05', label: 'Python & Pandas DataFrames',    tier: 'Bonus',     hours: 4.0, vital: false }
-    ];
-
     const PIPELINE_STAGES = [
       {
-        num: '01', short: 'Aconex CDE', title: 'STAGE 01 // ACONEX PULL & INGEST', status: 'PROVEN VIA CS 06 (V2)',
-        desc: 'Unattended overnight Playwright SSO model puller + offline Glider HTML Job Hub feeding ISO 19650-2 dated folder filing, All models IFC packaging, and automated 2-page PDF QA reports.'
+        num: '01', short: 'Aconex Ingest', title: '01 // ACONEX PULL & FILING', status: 'SHIPPED · CS 06',
+        desc: 'Overnight Playwright SSO model puller + offline Glider HTML Job Hub feeding ISO 19650-2 dated folders, All models IFC sets, and 2-page PDF QA reports.'
       },
       {
-        num: '02', short: 'Azure Logic', title: 'STAGE 02 // AZURE LOGIC APPS', status: 'M12–24 QUEUED',
-        desc: 'Event-driven webhook trigger & serverless orchestration layer converting CDE upload events into normalized JSON payloads without manual polling.'
+        num: '02', short: 'Revit Audit', title: '02 // REVIT HEALTH AUDIT', status: 'SHIPPED · CS 08',
+        desc: 'Read-only Revit MCP skill + team pyRevit toolbar diagnosing heavy models down to family-level bloat and generating BEP/LOIN-safe cleanup briefs.'
       },
       {
-        num: '03', short: 'Solibri / Revizto', title: 'STAGE 03 // SOLIBRI & REVIZTO QA', status: 'LIVE + CS 08',
-        desc: 'Automated IFC ruleset validation, Uniclass/NRM classification checks, clash matrix detection, and upstream native Revit (.rvt/.rfa) health audits.'
+        num: '03', short: 'Power BI QA', title: '03 // POWER BI & QA REPORTS', status: 'ACTIVE · PDR 02',
+        desc: 'Power Query / Power BI multi-project QA compliance dashboards aggregating ISO 19650 naming defects, Revit telemetry, and COBie checks.'
       },
       {
-        num: '04', short: 'SharePoint', title: 'STAGE 04 // SHAREPOINT REPORTS', status: 'PROVEN VIA PDF ENGINE',
-        desc: 'Standardized executive PDF/HTML QA reports and COBie/ITO datasets published directly to governed project repositories with full revision audit trails.'
-      },
-      {
-        num: '05', short: 'Middleware', title: 'STAGE 05 // TASK & ACCESS ORCHESTRATION', status: 'PROVEN VIA CS 07 & CS 09',
-        desc: 'Bi-directional BCF/REST issue sync & bulk CDE administration routing validated workflows across Asana, Edocs, Asite, and Edocs Global Admin with zero manual re-keying.'
+        num: '04', short: 'CDE Admin', title: '04 // CDE SYNC & BULK ADMIN', status: 'SHIPPED · CS 07 & 09',
+        desc: 'Edocs ↔ Asite Template-Copier Chrome extension (329 sections in seconds) and Edocs Global Admin bulk permission runner (895k steps, 0 failures).'
       }
     ];
 
@@ -3207,19 +2864,19 @@
         desc: 'Architectural delivery foundation: Stage 4+ technical packages, 3D laser scan heritage delivery, and multi-disciplinary coordination.'
       },
       {
-        id: 'glider', label: 'Glider DDM (Confirmed)', short: 'Glider DDM', horizon: 'Month 0 (Live)',
+        id: 'glider', label: 'Glider DDM (Live)', short: 'Glider DDM', horizon: 'Month 0 (Live)',
         min: 35, max: 37, current: true,
-        desc: 'Month 0 live baseline. Deliver enterprise ISO 19650 CDE governance, ship zero-friction automation tools (CS 06–09), and lock in Power Query + REST API foundations.'
+        desc: 'Month 0 live baseline. Deliver ISO 19650 CDE work, roll out shipped tools (CS 06–09), and lock in Power Query + REST APIs.'
       },
       {
         id: 'senior', label: 'Senior DDM / Info Specialist', short: 'Senior DDM', horizon: 'Month 12–24',
         min: 55, max: 65, current: false,
-        desc: 'Glider PDR & SDDM target: reach AI-First L4 Multiplier (3+ colleagues adopting tools), ship Power BI multi-project QA dashboards, co-author EIR/BEP/MIDP + tender capability checks, earn BRE/BSI ISO 19650 cert, and bridge into Azure/Python IFC pipelines.'
+        desc: 'Glider PDR & SDDM target: AI-First L4 Multiplier (3+ colleagues adopting tools), Power BI multi-project QA dashboards, EIR/BEP/MIDP + tenders, BRE/BSI ISO 19650 cert, and REST/Python workflows.'
       },
       {
         id: 'sa', label: 'ConTech Solutions Architect', short: 'Solutions Arch', horizon: 'Year 3 Target',
         min: 85, max: 95, current: false,
-        desc: 'Primary 3-year target (£85k–£110k+ band): design cloud-native ConTech integrations, API ecosystems, and enterprise digital twin governance across Tier-1 portfolios.'
+        desc: 'Primary 3-year target (£85k–£110k+): design cloud-native ConTech integrations, API ecosystems, and digital delivery systems across Tier-1 portfolios.'
       },
       {
         id: 'enterprise', label: 'Enterprise Architect / Director', short: 'Director', horizon: 'Year 10 Target',
@@ -3229,7 +2886,6 @@
     ];
 
     let activeStageId = 'glider';
-    let trajSortMode = 'chrono';
     let activePipeIdx = 0;
 
     /* ---------------- THEME & CONTROL PANEL ---------------- */
@@ -3334,7 +2990,11 @@
 
     function setStreakCount(n) {
       const clamped = Math.max(0, Math.min(28, n));
-      try { localStorage.setItem(STORAGE_PREFIX + 'streak_count', String(clamped)); } catch (e) {}
+      if (window.HabakukFocus) {
+        window.HabakukFocus.setStreak(clamped);
+      } else {
+        try { localStorage.setItem(STORAGE_PREFIX + 'streak_count', String(clamped)); } catch (e) {}
+      }
       renderStreak();
       refreshAllVisuals();
     }
@@ -3352,7 +3012,11 @@
         box.onclick = function() {
           this.classList.toggle('active');
           const activeBoxes = container.querySelectorAll('.streak-day.active').length;
-          try { localStorage.setItem(STORAGE_PREFIX + 'streak_count', String(activeBoxes)); } catch (e) {}
+          if (window.HabakukFocus) {
+            window.HabakukFocus.setStreak(activeBoxes);
+          } else {
+            try { localStorage.setItem(STORAGE_PREFIX + 'streak_count', String(activeBoxes)); } catch (e) {}
+          }
           document.getElementById('streak-count').textContent = activeBoxes;
           refreshAllVisuals();
         };
@@ -3362,32 +3026,19 @@
       if (countEl) countEl.textContent = savedStreak;
     }
 
-    /* ---------------- FIG. 01 FULL OS MATRIX & KPI STRIP ---------------- */
+    /* ---------------- FIG. 01 FULL OS MATRIX ---------------- */
     function updateOverviewAndMatrix() {
-      const streakDone = document.querySelectorAll('#streak-grid .streak-day.active').length || getStreakCount();
+      const streakDone = document.querySelectorAll('#streak-grid .streak-day.active').length;
       const queueTasks = Array.from(document.querySelectorAll('#tooling-queue-list .task-item'));
       const queueDone = queueTasks.filter((el) => el.classList.contains('done')).length;
-      const queueNextOpen = Array.from(document.querySelectorAll('#tooling-queue-list [data-tier-group="next"] .task-item:not(.done)')).length;
-
-      const sprintTasks = Array.from(document.querySelectorAll('#linkedin_sprint .task-item'));
-      const sprintDone = sprintTasks.filter((el) => el.classList.contains('done')).length;
-
       const csAll = document.querySelectorAll('#portfolio-card .case-study-row, #portfolio-card details.cs-details').length;
-      const csStar = document.querySelectorAll('#portfolio-card details.cs-details').length;
 
-      // Update 4-column KPI strip
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-      setTxt('kpi-streak', String(streakDone));
-      setTxt('kpi-streak-pct', Math.round((streakDone / 28) * 100) + '%');
-      setTxt('kpi-stack', queueDone + '/' + queueTasks.length);
-      setTxt('kpi-stack-pct', Math.round((queueDone / Math.max(1, queueTasks.length)) * 100) + '%');
-      setTxt('kpi-sprint', sprintDone + '/' + sprintTasks.length);
-      setTxt('kpi-sprint-pct', Math.round((sprintDone / Math.max(1, sprintTasks.length)) * 100) + '%');
-      setTxt('kpi-cases', String(csAll));
-      setTxt('kpi-cases-star', csStar + ' STAR');
       setTxt('os-cs-label', String(csAll));
+      setTxt('os-stack-label', String(queueTasks.length));
+      const pSub = document.getElementById('portfolio-summary-sub');
+      if (pSub) pSub.textContent = csAll + ' SHIPPED STAR CASE STUDIES (CS 05–CS ' + String(4 + csAll).padStart(2, '0') + ')';
 
-      // Build Full OS Unit Matrix
       const matrix = document.getElementById('os-unit-matrix');
       if (matrix) {
         const units = [];
@@ -3397,41 +3048,21 @@
         queueTasks.forEach((t) => {
           const isDone = t.classList.contains('done');
           const isNext = t.closest('[data-tier-group="next"]') !== null;
-          const name = (t.querySelector('.task-text')?.textContent || 'Skill').trim();
+          const name = (t.querySelector('.task-text strong, .task-text')?.textContent || 'Skill').trim();
           units.push({ cls: isDone ? 'st-done' : (isNext ? 'st-next' : 'st-open'), tip: 'Stack: ' + name + (isDone ? ' (Done)' : ' (Queued)') });
-        });
-        sprintTasks.forEach((t) => {
-          const isDone = t.classList.contains('done');
-          const name = (t.querySelector('.task-text')?.textContent || 'Sprint').trim();
-          units.push({ cls: isDone ? 'st-done' : 'st-open', tip: 'Sprint: ' + name + (isDone ? ' (Done)' : ' (Pending)') });
         });
         document.querySelectorAll('#portfolio-card > .case-study-row, #portfolio-card > details.cs-details').forEach((el) => {
           const lbl = (el.querySelector('.cs-num')?.textContent || 'CS').trim();
-          const isStar = el.tagName.toLowerCase() === 'details';
-          units.push({ cls: 'st-shipped', tip: 'Case Study ' + lbl + (isStar ? ' — Shipped STAR' : ' — Proposed') });
+          units.push({ cls: 'st-shipped', tip: 'Case Study ' + lbl + ' — Shipped' });
         });
 
         const totalUnits = units.length;
-        const completedUnits = streakDone + queueDone + sprintDone + csAll;
+        const completedUnits = streakDone + queueDone + csAll;
         setTxt('os-units-done', completedUnits + '/' + totalUnits);
-        setTxt('os-units-sub', Math.round((completedUnits / Math.max(1, totalUnits)) * 100) + '% OS EXECUTION UNITS ACTIVE OR SHIPPED');
+        setTxt('os-units-sub', Math.round((completedUnits / Math.max(1, totalUnits)) * 100) + '% TRACKED UNITS DONE OR SHIPPED');
 
         matrix.innerHTML = units.map((u) =>
           `<div class="os-unit-cell ${u.cls}" title="${u.tip.replace(/"/g, '&quot;')}"></div>`
-        ).join('');
-      }
-
-      // Data table for FIG. 01
-      const tb1 = document.getElementById('tbl-fig-01-body');
-      if (tb1) {
-        const rows = [
-          ['28-Day Habit Streak', streakDone, 28],
-          ['Tooling & Cert Queue', queueDone, queueTasks.length],
-          ['LinkedIn Learning Sprint', sprintDone, sprintTasks.length],
-          ['Shipped Case Studies', csAll, csAll]
-        ];
-        tb1.innerHTML = rows.map(([name, d, tot]) =>
-          `<tr><td>${name}</td><td class="num">${d}</td><td class="num">${tot}</td><td class="num">${Math.round((d / Math.max(1, tot)) * 100)}%</td></tr>`
         ).join('');
       }
     }
@@ -3447,16 +3078,16 @@
       const doneCount = nowTasks.filter((t) => t.classList.contains('done')).length + nextTasks.filter((t) => t.classList.contains('done')).length;
       const nowOpen = nowTasks.filter((t) => !t.classList.contains('done')).length;
       const nextOpen = nextTasks.filter((t) => !t.classList.contains('done')).length;
-      const total = doneCount + nowOpen + nextOpen + parkedCount;
+      const total = Math.max(1, doneCount + nowOpen + nextOpen + parkedCount);
 
       const segs = [
         { key: 'Done', count: doneCount, color: 'var(--sig-4)' },
-        { key: 'Active NOW', count: nowOpen, color: 'var(--sig-5)' },
-        { key: 'Bridge NEXT', count: nextOpen, color: 'var(--sig-1)' },
-        { key: 'Parked LATER', count: parkedCount, color: 'var(--rule-strong)' }
+        { key: 'Now', count: nowOpen, color: 'var(--sig-5)' },
+        { key: 'Next', count: nextOpen, color: 'var(--sig-1)' },
+        { key: 'Later', count: parkedCount, color: 'var(--rule-strong)' }
       ];
 
-      const W = 560, H = 138, barX = 4, barY = 44, barW = 552, barH = 34;
+      const W = 560, H = 122, barX = 4, barY = 38, barW = 552, barH = 30;
       let cursor = barX;
       let rects = '';
       let labels = '';
@@ -3468,9 +3099,9 @@
         const cx = cursor + w / 2;
         rects += `<rect x="${cursor.toFixed(1)}" y="${barY}" width="${Math.max(2, w - 1.5).toFixed(1)}" height="${barH}" fill="${s.color}">
           <title>${s.key}: ${s.count} (${Math.round(pct)}%)</title></rect>`;
-        if (w > 46) {
-          labels += `<text x="${cx.toFixed(1)}" y="${barY - 12}" text-anchor="middle" fill="var(--ink)" font-family="var(--font-mono)" font-size="11" font-weight="700">${Math.round(pct)}%</text>`;
-          labels += `<line x1="${cx.toFixed(1)}" y1="${barY - 7}" x2="${cx.toFixed(1)}" y2="${barY}" stroke="var(--rule-strong)" stroke-width="1"/>`;
+        if (w > 42) {
+          labels += `<text x="${cx.toFixed(1)}" y="${barY - 10}" text-anchor="middle" fill="var(--ink)" font-family="var(--font-mono)" font-size="11" font-weight="700">${Math.round(pct)}%</text>`;
+          labels += `<line x1="${cx.toFixed(1)}" y1="${barY - 6}" x2="${cx.toFixed(1)}" y2="${barY}" stroke="var(--rule-strong)" stroke-width="1"/>`;
         }
         cursor += w;
       });
@@ -3478,8 +3109,8 @@
       let legendSvg = '';
       segs.forEach((s, idx) => {
         const lx = 4 + idx * 138;
-        legendSvg += `<rect x="${lx}" y="102" width="10" height="10" fill="${s.color}"/>
-          <text x="${lx + 15}" y="111" fill="var(--ink-2)" font-family="var(--font-mono)" font-size="10.5">${s.key} (${s.count})</text>`;
+        legendSvg += `<rect x="${lx}" y="90" width="10" height="10" fill="${s.color}"/>
+          <text x="${lx + 15}" y="99" fill="var(--ink-2)" font-family="var(--font-mono)" font-size="10.5">${s.key} (${s.count})</text>`;
       });
 
       box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="100% stacked skill breakdown">
@@ -3488,20 +3119,11 @@
         <line x1="${barX}" y1="${barY + barH + 10}" x2="${barX + barW}" y2="${barY + barH + 10}" stroke="var(--rule)" stroke-width="1"/>
         ${legendSvg}
       </svg>`;
-
-      const tb2 = document.getElementById('tbl-fig-02-body');
-      if (tb2) {
-        tb2.innerHTML = segs.map((s) =>
-          `<tr><td>${s.key}</td><td class="num">${s.count}</td><td class="num">${Math.round((s.count / total) * 100)}%</td></tr>`
-        ).join('') + `<tr style="font-weight:700;"><td>Total Stack Tracked</td><td class="num">${total}</td><td class="num">100%</td></tr>`;
-      }
     }
 
-    /* ---------------- FIG. 03: LINKEDIN SPRINT PARETO CHART (SVG) ---------------- */
+    /* ---------------- INLINE LINKEDIN SPRINT PROGRESS ---------------- */
     function updateLinkedInSprintProgress() {
-      const sprintCard = document.getElementById('linkedin_sprint');
-      if (!sprintCard) return;
-      const items = sprintCard.querySelectorAll('.task-item');
+      const items = document.querySelectorAll('#tooling-queue-list [data-sprint="power"]');
       let completed = 0;
       items.forEach((item) => { if (item.classList.contains('done')) completed++; });
       const total = items.length;
@@ -3513,75 +3135,24 @@
         bar.style.background = completed === total ? 'var(--sig-4)' : 'var(--sig-1)';
       }
 
-      const text = document.getElementById('lil-progress-text');
-      if (text) text.textContent = completed + ' of ' + total + ' tracks completed (' + pct + '%)';
-
       const badge = document.getElementById('lil-status-badge');
       if (badge) {
-        if (completed === total) {
-          badge.textContent = 'SPRINT COMPLETE // READY TO CANCEL';
+        if (completed === total && total > 0) {
+          badge.textContent = 'POWER TWO DONE · CANCEL 18 JAN';
           badge.className = 'folio-tag hl';
         } else {
-          badge.textContent = completed + ' / ' + total + ' TRACKS (' + pct + '%)';
+          badge.textContent = completed + ' / ' + total + ' POWER TWO';
           badge.className = 'folio-tag violet';
         }
       }
-
-      // Render FIG. 03 SVG Horizontal Pareto Bars with hatched bonus pattern
-      const svgBox = document.getElementById('fig03-svg-box');
-      if (svgBox) {
-        const W = 920, rowH = 34, topPad = 14, labelW = 280, rightPad = 90;
-        const maxH = 6.0;
-        const plotW = W - labelW - rightPad;
-        const H = topPad + SPRINT_META.length * rowH + 26;
-
-        let gridLines = '';
-        [0, 1, 2, 3, 4, 5, 6].forEach((hr) => {
-          const x = labelW + (hr / maxH) * plotW;
-          gridLines += `<line x1="${x.toFixed(1)}" y1="${topPad}" x2="${x.toFixed(1)}" y2="${H - 22}" stroke="var(--rule)" stroke-width="1"/>
-            <text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="var(--ink-3)" font-family="var(--font-mono)" font-size="10">${hr}h</text>`;
-        });
-
-        let bars = '';
-        const tbRows = [];
-        SPRINT_META.forEach((m, i) => {
-          const el = document.querySelector(`[data-task-id="${m.id}"]`);
-          const isDone = el ? el.classList.contains('done') : false;
-          const y = topPad + i * rowH;
-          const bw = (m.hours / maxH) * plotW;
-          const fill = isDone ? 'var(--sig-4)' : (m.vital ? 'var(--sig-5)' : 'url(#folio-hatch)');
-          const stroke = isDone ? 'var(--sig-4)' : (m.vital ? 'var(--sig-5)' : 'var(--rule-strong)');
-          const statusTxt = isDone ? 'DONE' : (m.vital ? 'VITAL 20%' : m.tier.toUpperCase());
-
-          bars += `
-            <text x="4" y="${y + 18}" fill="var(--ink)" font-family="var(--font-sans)" font-size="12.5" font-weight="${m.vital ? '600' : '400'}">${m.code} &middot; ${m.label}</text>
-            <rect x="${labelW}" y="${y + 4}" width="${bw.toFixed(1)}" height="20" fill="${fill}" stroke="${stroke}" stroke-width="1"/>
-            <text x="${(labelW + bw + 8).toFixed(1)}" y="${y + 18}" fill="${isDone ? 'var(--sig-4)' : 'var(--ink-2)'}" font-family="var(--font-mono)" font-size="11" font-weight="600">${m.hours.toFixed(1)}h &middot; ${statusTxt}</text>
-          `;
-          tbRows.push(`<tr><td>${m.code}: ${m.label}</td><td>${m.tier}</td><td class="num">${m.hours.toFixed(1)}h</td><td>${isDone ? 'Completed' : 'Pending'}</td></tr>`);
-        });
-
-        svgBox.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="LinkedIn Learning sprint effort breakdown">
-          <defs>
-            <pattern id="folio-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <line x1="0" y1="0" x2="0" y2="7" stroke="var(--hatch-ink)" stroke-width="2.2"/>
-            </pattern>
-          </defs>
-          ${gridLines}
-          ${bars}
-        </svg>`;
-
-        const tb3 = document.getElementById('tbl-fig-03-body');
-        if (tb3) tb3.innerHTML = tbRows.join('');
-      }
     }
 
-    /* ---------------- FIG. 04: INTERACTIVE ARCHITECTURE PIPELINE (SVG) ---------------- */
+    /* ---------------- FIG. 04: SHIPPED AUTOMATION PIPELINE (SVG) ---------------- */
     function renderFig04() {
       const box = document.getElementById('fig04-svg-box');
       if (!box) return;
-      const W = 620, H = 104;
-      const nodeW = 108, nodeH = 58, gap = 17, startX = 6, y = 22;
+      const W = 560, H = 96;
+      const nodeW = 122, nodeH = 56, gap = 20, startX = 6, y = 20;
 
       let svg = '';
       PIPELINE_STAGES.forEach((st, idx) => {
@@ -3602,12 +3173,12 @@
 
         svg += `<g class="pipe-node" data-pipe-idx="${idx}" style="cursor:pointer;">
           <rect x="${x}" y="${y}" width="${nodeW}" height="${nodeH}" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>
-          <text x="${x + 9}" y="${y + 19}" fill="${numColor}" font-family="var(--font-mono)" font-size="10" font-weight="700">${st.num}</text>
-          <text x="${x + 9}" y="${y + 39}" fill="${txtColor}" font-family="var(--font-sans)" font-size="10.5" font-weight="600">${st.short}</text>
+          <text x="${x + 10}" y="${y + 19}" fill="${numColor}" font-family="var(--font-mono)" font-size="10" font-weight="700">${st.num}</text>
+          <text x="${x + 10}" y="${y + 39}" fill="${txtColor}" font-family="var(--font-sans)" font-size="11" font-weight="600">${st.short}</text>
         </g>`;
       });
 
-      box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Automated ConTech pipeline diagram">${svg}</svg>`;
+      box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Shipped ConTech automation pipeline">${svg}</svg>`;
 
       box.querySelectorAll('.pipe-node').forEach((g) => {
         g.addEventListener('click', () => {
@@ -3622,14 +3193,12 @@
       document.getElementById('pipe-stage-desc').textContent = curr.desc;
     }
 
-    /* ---------------- FIG. 05A & 05B: CAREER TRAJECTORY & DUMBBELLS (SVG) ---------------- */
+    /* ---------------- COMPACT CAREER TRAJECTORY CHART (SVG) ---------------- */
     function renderTrajectoryCharts() {
       const boxA = document.getElementById('fig05a-svg-box');
-      const boxB = document.getElementById('fig05b-svg-box');
-      if (!boxA || !boxB) return;
+      if (!boxA) return;
 
-      // FIG. 05A: Trajectory Area / Line with Range Whiskers
-      const WA = 580, HA = 250, padL = 52, padR = 26, padT = 24, padB = 40, xInset = 24;
+      const WA = 560, HA = 215, padL = 48, padR = 22, padT = 22, padB = 34, xInset = 24;
       const plotW = WA - padL - padR - xInset * 2;
       const plotH = HA - padT - padB;
       const maxVal = 175;
@@ -3665,7 +3234,7 @@
             <line x1="${x.toFixed(1)}" y1="${yMin.toFixed(1)}" x2="${x.toFixed(1)}" y2="${yMax.toFixed(1)}" stroke="${isSel ? 'var(--sig-5)' : 'var(--sig-1)'}" stroke-width="${isSel ? '3' : '2'}"/>
             <circle cx="${x.toFixed(1)}" cy="${yMid.toFixed(1)}" r="${isSel ? '7' : '5'}" fill="${isSel ? 'var(--sig-5)' : 'var(--paper)'}" stroke="${isSel ? 'var(--sig-5)' : 'var(--sig-1)'}" stroke-width="2.2"/>
             <text x="${x.toFixed(1)}" y="${(yMax - 9).toFixed(1)}" text-anchor="middle" fill="${isSel ? 'var(--sig-5)' : 'var(--ink-2)'}" font-family="var(--font-mono)" font-size="10" font-weight="700">&pound;${s.max}k</text>
-            <text x="${x.toFixed(1)}" y="${HA - 14}" text-anchor="middle" fill="${isSel ? 'var(--ink)' : 'var(--ink-3)'}" font-family="var(--font-mono)" font-size="9.5" font-weight="${isSel ? '700' : '400'}">${s.short}</text>
+            <text x="${x.toFixed(1)}" y="${HA - 10}" text-anchor="middle" fill="${isSel ? 'var(--ink)' : 'var(--ink-3)'}" font-family="var(--font-mono)" font-size="9.5" font-weight="${isSel ? '700' : '400'}">${s.short}</text>
           </g>
         `;
       });
@@ -3677,48 +3246,6 @@
         ${nodesA}
       </svg>`;
 
-      // FIG. 05B: Folio Section 03 Style Animated Dumbbell Chart
-      const sorted = CAREER_STAGES.slice();
-      if (trajSortMode === 'top') sorted.sort((a, b) => b.max - a.max);
-
-      const WB = 580, rowHB = 44, topB = 14, lblB = 186, rightB = 72;
-      const plotWB = WB - lblB - rightB;
-      const HB = topB + sorted.length * rowHB + 26;
-      const xB = (v) => lblB + (v / 170) * plotWB;
-
-      let gridB = '';
-      [0, 40, 80, 120, 160].forEach((v) => {
-        const x = xB(v);
-        gridB += `<line x1="${x.toFixed(1)}" y1="${topB}" x2="${x.toFixed(1)}" y2="${HB - 22}" stroke="var(--rule)" stroke-width="1"/>
-          <text x="${x.toFixed(1)}" y="${HB - 6}" text-anchor="middle" fill="var(--ink-3)" font-family="var(--font-mono)" font-size="10">&pound;${v}k</text>`;
-      });
-
-      let rowsB = '';
-      sorted.forEach((s, i) => {
-        const y = topB + i * rowHB + 20;
-        const x1 = xB(s.min);
-        const x2 = xB(s.max);
-        const isSel = s.id === activeStageId;
-        const col = isSel ? 'var(--sig-5)' : (s.current ? 'var(--sig-4)' : 'var(--sig-1)');
-
-        rowsB += `
-          <g class="traj-node" data-stage-id="${s.id}" style="cursor:pointer;">
-            ${isSel ? `<rect x="0" y="${y - 17}" width="${WB}" height="34" fill="var(--paper)" opacity="0.65"/>` : ''}
-            <text x="6" y="${y + 4}" fill="${isSel ? 'var(--ink)' : 'var(--ink-2)'}" font-family="var(--font-sans)" font-size="12.5" font-weight="${isSel ? '700' : '500'}">${s.label}</text>
-            <line x1="${x1.toFixed(1)}" y1="${y}" x2="${x2.toFixed(1)}" y2="${y}" stroke="${col}" stroke-width="3"/>
-            <circle cx="${x1.toFixed(1)}" cy="${y}" r="5.5" fill="var(--paper-raised)" stroke="${col}" stroke-width="2"/>
-            <circle cx="${x2.toFixed(1)}" cy="${y}" r="5.5" fill="${col}"/>
-            <text x="${WB - 6}" y="${y + 4}" text-anchor="end" fill="${col}" font-family="var(--font-mono)" font-size="11" font-weight="700">&pound;${s.min}&ndash;${s.max}k</text>
-          </g>
-        `;
-      });
-
-      boxB.innerHTML = `<svg viewBox="0 0 ${WB} ${HB}" role="img" aria-label="Salary band dumbbell comparison">
-        ${gridB}
-        ${rowsB}
-      </svg>`;
-
-      // Wire cross-highlighting click handlers
       document.querySelectorAll('.traj-node').forEach((n) => {
         n.addEventListener('click', () => {
           activeStageId = n.getAttribute('data-stage-id');
@@ -3726,22 +3253,10 @@
         });
       });
 
-      // Update detail inspector
       const active = CAREER_STAGES.find((s) => s.id === activeStageId) || CAREER_STAGES[1];
       document.getElementById('stage-title').textContent = (active.current ? '✓ ' : '') + active.label + ' — ' + active.horizon;
       document.getElementById('stage-salary').textContent = '£' + active.min + 'k–£' + active.max + 'k' + (active.id === 'enterprise' ? '+' : '');
       document.getElementById('stage-desc').textContent = active.desc;
-
-      // Data table for FIG. 05
-      const tb5 = document.getElementById('tbl-fig-05-body');
-      if (tb5) {
-        tb5.innerHTML = CAREER_STAGES.map((s) => {
-          const mid = (s.min + s.max) / 2;
-          const uplift = Math.round(((mid - 36) / 36) * 100);
-          const upTxt = uplift === 0 ? 'Baseline' : (uplift > 0 ? '+' + uplift + '%' : uplift + '%');
-          return `<tr><td>${s.label}</td><td>${s.horizon}</td><td class="num">&pound;${s.min}k</td><td class="num">&pound;${s.max}k</td><td class="num">${upTxt}</td></tr>`;
-        }).join('');
-      }
     }
 
     /* ---------------- PORTFOLIO SEARCH, FILTER & CSV EXPORT ---------------- */
@@ -3878,9 +3393,10 @@
         });
       });
 
-      // Streak +/- buttons
+      // Streak +/-/reset buttons
       document.getElementById('streak-inc')?.addEventListener('click', () => setStreakCount(getStreakCount() + 1));
       document.getElementById('streak-dec')?.addEventListener('click', () => setStreakCount(getStreakCount() - 1));
+      document.getElementById('streak-reset')?.addEventListener('click', () => setStreakCount(0));
 
       // Tooling tier filter
       document.querySelectorAll('#stack-filter-bar .seg-btn').forEach((btn) => {
@@ -3893,24 +3409,22 @@
         });
       });
 
-      // Trajectory sort
-      document.querySelectorAll('#traj-sort-bar .seg-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          trajSortMode = btn.getAttribute('data-sort');
-          document.querySelectorAll('#traj-sort-bar .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
-          renderTrajectoryCharts();
-        });
+      // Collapsible Portfolio Section
+      const pHead = document.getElementById('portfolio-toggle-head');
+      const pBody = document.getElementById('portfolio-collapsible');
+      const pBtn = document.getElementById('portfolio-toggle-btn');
+      const setPortfolioOpen = (open) => {
+        if (!pBody || !pHead || !pBtn) return;
+        pBody.classList.toggle('collapsed', !open);
+        pHead.setAttribute('aria-expanded', open ? 'true' : 'false');
+        pBtn.innerHTML = open ? 'Hide Case Studies &#9652;' : 'Show Case Studies &#9662;';
+      };
+      const togglePortfolio = () => setPortfolioOpen(pBody.classList.contains('collapsed'));
+      pHead?.addEventListener('click', togglePortfolio);
+      pHead?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePortfolio(); }
       });
-
-      // Show/hide data tables
-      document.querySelectorAll('[data-toggle-table]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = document.getElementById(btn.getAttribute('data-toggle-table'));
-          if (!target) return;
-          const isOpen = target.classList.toggle('open');
-          btn.innerHTML = isOpen ? 'Hide data table &uarr;' : 'Show data table &darr;';
-        });
-      });
+      if (window.location.hash === '#sec-08') setPortfolioOpen(true);
 
       // Portfolio search, filter, expand/collapse, CSV
       document.getElementById('cs-search-input')?.addEventListener('input', filterCaseStudies);
@@ -3926,10 +3440,62 @@
       document.getElementById('cs-expand-toggle')?.addEventListener('click', (e) => {
         allExpanded = !allExpanded;
         document.querySelectorAll('#portfolio-card details.cs-details').forEach((d) => { d.open = allExpanded; });
-        e.target.textContent = allExpanded ? 'Collapse all STAR' : 'Expand all STAR';
+        e.target.textContent = allExpanded ? 'Collapse all' : 'Expand all';
       });
 
       document.getElementById('cs-export-csv')?.addEventListener('click', exportCaseStudiesCsv);
+
+      // Interactive Anti-Procrastination Rules wired to HabakukFocus
+      if (window.HabakukFocus) {
+        const naInput = document.getElementById('pvs-next-action-input');
+        const naSave = document.getElementById('pvs-next-action-save');
+        const tReadout = document.getElementById('pvs-timer-readout');
+        const tToggle = document.getElementById('pvs-timer-toggle');
+        const tReset = document.getElementById('pvs-timer-reset');
+        const todayBtn = document.getElementById('pvs-today-done-btn');
+
+        if (naInput) naInput.value = window.HabakukFocus.getNextAction();
+        const saveAction = () => {
+          if (!naInput) return;
+          window.HabakukFocus.saveNextAction(naInput.value);
+          if (naSave) {
+            naSave.textContent = 'Saved ✓';
+            setTimeout(() => { naSave.textContent = 'Save'; }, 1400);
+          }
+        };
+        naSave?.addEventListener('click', saveAction);
+        naInput?.addEventListener('keydown', (e) => { if (e.key === 'Enter') saveAction(); });
+
+        tToggle?.addEventListener('click', () => {
+          const st = window.HabakukFocus.getState();
+          if (st.running) window.HabakukFocus.pause();
+          else window.HabakukFocus.start();
+        });
+        tReset?.addEventListener('click', () => window.HabakukFocus.reset());
+        todayBtn?.addEventListener('click', () => window.HabakukFocus.toggleDoneToday());
+
+        window.HabakukFocus.subscribe((st) => {
+          if (tReadout) {
+            tReadout.textContent = st.completed ? 'DONE ✓' : st.formatted;
+            tReadout.classList.toggle('done', st.completed || st.doneToday);
+          }
+          if (tToggle) {
+            tToggle.textContent = st.running ? 'Pause' : (st.completed ? 'Run Again' : 'Start 2m');
+          }
+          if (todayBtn) {
+            todayBtn.textContent = st.doneToday ? 'Done Today ✓ (+1 Added)' : 'Yes — Log Today (+1)';
+            todayBtn.classList.toggle('active-ok', st.doneToday);
+          }
+          if (naInput && document.activeElement !== naInput && naInput.value !== st.nextAction) {
+            naInput.value = st.nextAction;
+          }
+        });
+
+        window.addEventListener('habakuk:streakchange', () => {
+          renderStreak();
+          refreshAllVisuals();
+        });
+      }
     }
 
     function updateSprintCountdown() {
@@ -3940,8 +3506,8 @@
       const endMid = new Date(2027, 0, 18); // 18 Jan 2027
       const days = Math.max(0, Math.round((endMid - todayMid) / 86400000));
       pill.innerHTML = days > 0
-        ? (days + (days === 1 ? ' Day Left' : ' Days Left') + ' &bull; Paid Month Ends 18 Jan')
-        : 'Renewal Date Reached (18 Jan) &bull; Cancel / Review';
+        ? (days + (days === 1 ? ' Day Left' : ' Days Left') + ' &bull; Cancel LinkedIn 18 Jan')
+        : 'LinkedIn Cutoff (18 Jan) &bull; Cancel / Review';
     }
 
     function initOS() {
@@ -3954,6 +3520,9 @@
       applyTheme(savedTheme);
       applyDensity(savedDensity);
 
+      if (window.HabakukFocus) {
+        window.HabakukFocus.init({ showHubBar: false, leavePrompt: true });
+      }
       loadTaskState();
       renderStreak();
       syncActiveLever();
@@ -3971,11 +3540,8 @@
 
     window.onload = function() {
       initOS();
-      if (window.DailyRhythm && window.DailyRhythm.init) {
-        window.DailyRhythm.init('daily-rhythm-container');
-      }
     };
   </script>
-  <script src="../daily-rhythm.js?v=20261217"></script>
+  <script src="../focus-timer.js?v=20261224b"></script>
 </body>
 </html>

@@ -28,7 +28,6 @@
 
   const PILLARS = [
     { id: 'hub',     code: '000', label: 'Hub',     path: 'index.html' },
-    { id: 'today',   code: '00T', label: 'Today',   path: 'today.html' },
     { id: 'apps',    code: '00A', label: 'Apps',    path: 'apps/index.html' },
     { id: 'pvs',     code: '001', label: 'PVS',     path: 'pvs/index.html' },
     { id: 'spanish', code: '010', label: 'Spanish', path: 'spanish/index.html' },
