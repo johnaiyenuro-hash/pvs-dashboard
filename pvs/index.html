@@ -2087,7 +2087,7 @@
           <a href="./index.html" style="padding:8px 10px;border:1px solid var(--sig-5);background:var(--paper);color:var(--sig-5);text-decoration:none;font-family:var(--font-mono);font-size:11px;font-weight:600;display:flex;justify-content:space-between;"><span>PVS</span><span style="opacity:0.6;">001</span></a>
           <a href="../spanish/index.html" style="padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);text-decoration:none;font-family:var(--font-mono);font-size:11px;font-weight:600;display:flex;justify-content:space-between;"><span>Spanish</span><span style="opacity:0.6;">010</span></a>
           <a href="../p2p/index.html" style="padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);text-decoration:none;font-family:var(--font-mono);font-size:11px;font-weight:600;display:flex;justify-content:space-between;"><span>P2P</span><span style="opacity:0.6;">020</span></a>
-          <a href="../cash/index.html" style="padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);text-decoration:none;font-family:var(--font-mono);font-size:11px;font-weight:600;display:flex;justify-content:space-between;"><span>Cash</span><span style="opacity:0.6;">030</span></a>
+          <a href="../cash/index.html" style="padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);text-decoration:none;font-family:var(--font-mono);font-size:11px;font-weight:600;display:flex;justify-content:space-between;"><span>AI Work</span><span style="opacity:0.6;">030</span></a>
           <a href="../health/index.html" style="padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);text-decoration:none;font-family:var(--font-mono);font-size:11px;font-weight:600;display:flex;justify-content:space-between;"><span>Health</span><span style="opacity:0.6;">040</span></a>
         </div>
       </div>
@@ -2369,14 +2369,14 @@
         <div class="spread-col-right">
           <h2 class="display-h2">Anti-Procrastination<br>Rules</h2>
           <p class="editorial-lead">
-            Built into your daily flow &mdash; run the 2-minute start to add +1 streak, and set your next action before leaving.
+            Built into your daily flow &mdash; run the 2-minute start to add +1 streak, or jot your next action below.
           </p>
 
           <div class="rule-item">
             <div class="rule-num">01</div>
             <div class="rule-text">
               Leave every session with one clear next action.
-              <span class="rule-sub">// prompts automatically when leaving &mdash; synced with hub</span>
+              <span class="rule-sub">// synced with hub</span>
               <div class="rule-interactive-row">
                 <input type="text" id="pvs-next-action-input" class="rule-input" placeholder="e.g. Finish 20m of Power Query module 3...">
                 <button type="button" class="mini-btn" id="pvs-next-action-save">Save</button>
@@ -3521,7 +3521,7 @@
       applyDensity(savedDensity);
 
       if (window.HabakukFocus) {
-        window.HabakukFocus.init({ showHubBar: false, leavePrompt: true });
+        window.HabakukFocus.init({ showHubBar: false });
       }
       loadTaskState();
       renderStreak();
@@ -3542,6 +3542,6 @@
       initOS();
     };
   </script>
-  <script src="../focus-timer.js?v=20261224b"></script>
+  <script src="../focus-timer.js?v=20261224d"></script>
 </body>
 </html>

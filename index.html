@@ -196,7 +196,7 @@
   </style>
 </head>
 <body>
-  <script src="folio-theme.js?v=20261224c"></script>
+  <script src="folio-theme.js?v=20261224d"></script>
 
   <main class="folio-main">
     <!-- SECTION 00 // LAUNCHPAD OVERVIEW -->
@@ -395,11 +395,11 @@
   </main>
 
   <script src="daily-rhythm.js?v=20261224b"></script>
-  <script src="focus-timer.js?v=20261224b"></script>
+  <script src="focus-timer.js?v=20261224d"></script>
   <script>
     const PILLARS_MAP = {
       spanish: 'Spanish',
-      cash: 'Surplus Cash',
+      cash: 'AI Work',
       health: 'Health'
     };
 
@@ -477,7 +477,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       if (window.FolioOS) window.FolioOS.init({ appId: 'hub', pageCode: '000', label: 'Master Launchpad', rootPrefix: './' });
       if (window.DailyRhythm) window.DailyRhythm.init('daily-rhythm-container');
-      if (window.HabakukFocus) window.HabakukFocus.init({ showHubBar: true, autoStart: true, leavePrompt: true });
+      if (window.HabakukFocus) window.HabakukFocus.init({ showHubBar: true, autoStart: true });
       applyPillarVisibility();
       hydrateLiveKpis();
       window.addEventListener('habakuk:streakchange', hydrateLiveKpis);

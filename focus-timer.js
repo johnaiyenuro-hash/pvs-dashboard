@@ -1,6 +1,6 @@
 /**
- * HABAKUK OS // INTERACTIVE FOCUS TIMER & NEXT-ACTION PROMPT
- * Powers Rule 01 (Next Action on leave) & Rule 02 (2-Minute Start -> +1 Streak)
+ * HABAKUK OS // 2-MINUTE START TIMER & NEXT-ACTION SYNC
+ * Powers Rule 01 (Next Action) & Rule 02 (2-Minute Start -> +1 Streak)
  * Syncs across Launchpad (index.html) and PVS (pvs/index.html) via localStorage:
  *   - habakuk_os_streak_count
  *   - habakuk_os_2min_done_YYYY-MM-DD
@@ -16,12 +16,6 @@
   let remainingSec = DURATION_SEC;
   let timerInterval = null;
   let timerRunning = false;
-  let timerStartedThisSession = false;
-  let timerEngagedSeconds = 0;
-  let navigatingInternally = false;
-  let nextActionSavedThisSession = false;
-  let leavePromptShownThisSession = false;
-  let pageLoadedAt = Date.now();
   const listeners = new Set();
 
   function getTodayKey() {
@@ -108,7 +102,6 @@
     try {
       localStorage.setItem(NEXT_ACTION_KEY, JSON.stringify({ text: clean, updatedAt: Date.now() }));
     } catch (e) {}
-    if (clean) nextActionSavedThisSession = true;
     window.dispatchEvent(new CustomEvent('habakuk:nextactionchange', { detail: { text: clean } }));
     notify();
   }
@@ -143,11 +136,9 @@
     if (timerRunning) return;
     if (remainingSec <= 0) remainingSec = DURATION_SEC;
     timerRunning = true;
-    timerStartedThisSession = true;
     notify();
     timerInterval = setInterval(() => {
       remainingSec -= 1;
-      timerEngagedSeconds += 1;
       if (remainingSec <= 0) {
         remainingSec = 0;
         clearInterval(timerInterval);
@@ -229,11 +220,9 @@
         color: var(--ink-2);
         font-family: var(--font-sans);
         font-size: 12.5px;
-        cursor: pointer;
         border-left: 1px solid var(--rule);
         padding-left: 12px;
       }
-      .hf-next-preview:hover { color: var(--ink); }
       .hf-next-preview strong { color: var(--ink); font-weight: 600; }
       .hf-actions {
         display: flex;
@@ -264,125 +253,8 @@
         color: var(--ink-3);
       }
       .hf-btn.ghost:hover { background: transparent; color: var(--ink); }
-
-      /* Leave / Next-Action Modal */
-      .hf-modal-backdrop {
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.62);
-        z-index: 200;
-        display: none;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-      }
-      .hf-modal-backdrop.open { display: flex; }
-      .hf-modal {
-        width: min(480px, 100%);
-        background: var(--paper-raised);
-        border: 1px solid var(--rule-strong);
-        border-top: 3px solid var(--sig-5);
-        padding: 22px 24px;
-        color: var(--ink);
-        font-family: var(--font-sans);
-      }
-      .hf-modal-eyebrow {
-        font-family: var(--font-mono);
-        font-size: 10.5px;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--sig-5);
-        margin-bottom: 6px;
-      }
-      .hf-modal h3 {
-        font-size: 18px;
-        font-weight: 700;
-        margin-bottom: 6px;
-        letter-spacing: -0.02em;
-      }
-      .hf-modal p {
-        font-size: 13px;
-        color: var(--ink-2);
-        margin-bottom: 14px;
-        line-height: 1.45;
-      }
-      .hf-modal-input {
-        width: 100%;
-        padding: 10px 12px;
-        background: var(--paper);
-        border: 1px solid var(--rule-strong);
-        color: var(--ink);
-        font-family: var(--font-sans);
-        font-size: 14px;
-        margin-bottom: 14px;
-      }
-      .hf-modal-input:focus {
-        outline: 1px solid var(--sig-5);
-        border-color: var(--sig-5);
-      }
-      .hf-modal-foot {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-      }
-      .hf-modal-hint {
-        font-family: var(--font-mono);
-        font-size: 10.5px;
-        color: var(--ink-3);
-      }
     `;
     document.head.appendChild(style);
-  }
-
-  function ensureModal() {
-    if (document.getElementById('habakuk-leave-modal')) return;
-    const backdrop = document.createElement('div');
-    backdrop.id = 'habakuk-leave-modal';
-    backdrop.className = 'hf-modal-backdrop';
-    backdrop.setAttribute('role', 'dialog');
-    backdrop.setAttribute('aria-modal', 'true');
-    backdrop.innerHTML = `
-      <div class="hf-modal">
-        <div class="hf-modal-eyebrow">Rule 01 &middot; Before You Go</div>
-        <h3>What&rsquo;s your one next action?</h3>
-        <p>Write one concrete next step so next time you open the hub, you start right away.</p>
-        <input type="text" id="hf-modal-input" class="hf-modal-input" placeholder="e.g. Finish 15m of Oz du Soleil Power Query module 3...">
-        <div class="hf-modal-foot">
-          <span class="hf-modal-hint">Enter to save &middot; Esc to skip</span>
-          <div class="hf-actions">
-            <button type="button" class="hf-btn" id="hf-modal-skip">Skip</button>
-            <button type="button" class="hf-btn primary" id="hf-modal-save">Save Next Action</button>
-          </div>
-        </div>
-      </div>
-    `;
-    document.body.appendChild(backdrop);
-
-    const input = document.getElementById('hf-modal-input');
-    const close = () => backdrop.classList.remove('open');
-    const saveAndClose = () => {
-      saveNextAction(input.value);
-      close();
-    };
-
-    document.getElementById('hf-modal-skip').addEventListener('click', close);
-    document.getElementById('hf-modal-save').addEventListener('click', saveAndClose);
-    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') saveAndClose();
-      if (e.key === 'Escape') close();
-    });
-  }
-
-  function openNextActionModal() {
-    ensureModal();
-    const backdrop = document.getElementById('habakuk-leave-modal');
-    const input = document.getElementById('hf-modal-input');
-    input.value = getNextAction();
-    backdrop.classList.add('open');
-    setTimeout(() => { input.focus(); input.select(); }, 30);
   }
 
   function mountHubBar(opts) {
@@ -397,12 +269,11 @@
         <div class="hf-left">
           <span class="hf-pill" id="hf-bar-pill">2-Min Start</span>
           <span class="hf-clock" id="hf-bar-clock">02:00</span>
-          <span class="hf-next-preview" id="hf-bar-next" title="Click to update your next action"></span>
+          <span class="hf-next-preview" id="hf-bar-next" style="display:none;"></span>
         </div>
         <div class="hf-actions">
           <button type="button" class="hf-btn primary" id="hf-bar-toggle">Pause</button>
           <button type="button" class="hf-btn" id="hf-bar-reset">Reset</button>
-          <button type="button" class="hf-btn" id="hf-bar-action">Next Action</button>
           <button type="button" class="hf-btn ghost" id="hf-bar-dismiss" title="Hide bar">&times;</button>
         </div>
       </div>
@@ -437,9 +308,10 @@
       }
 
       if (st.nextAction) {
+        nextEl.style.display = '';
         nextEl.innerHTML = `<strong>Next:</strong> ${escapeHtml(st.nextAction)}`;
       } else {
-        nextEl.innerHTML = `<span style="color:var(--ink-3);">Set a next action &rarr;</span>`;
+        nextEl.style.display = 'none';
       }
     };
 
@@ -450,8 +322,6 @@
       else startTimer();
     });
     document.getElementById('hf-bar-reset').addEventListener('click', resetTimer);
-    document.getElementById('hf-bar-action').addEventListener('click', openNextActionModal);
-    document.getElementById('hf-bar-next').addEventListener('click', openNextActionModal);
     document.getElementById('hf-bar-dismiss').addEventListener('click', () => {
       pauseTimer();
       bar.style.display = 'none';
@@ -464,42 +334,6 @@
     }
   }
 
-  function enableLeavePrompt() {
-    ensureModal();
-
-    // Exit-intent: when pointer exits top edge of page after engaging, prompt once per session
-    document.addEventListener('mouseout', (e) => {
-      if (leavePromptShownThisSession || nextActionSavedThisSession) return;
-      if (e.relatedTarget !== null) return;
-      if (e.clientY > 6) return;
-      const elapsed = Date.now() - pageLoadedAt;
-      if (elapsed < 8000 && !timerStartedThisSession) return;
-      leavePromptShownThisSession = true;
-      openNextActionModal();
-    });
-
-    // Allow smooth same-origin navigation between Hub, PVS, Today, etc. without browser popup
-    document.addEventListener('click', (e) => {
-      const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-      if (!link) return;
-      try {
-        const targetUrl = new URL(link.getAttribute('href'), window.location.href);
-        if (targetUrl.origin === window.location.origin) {
-          navigatingInternally = true;
-          setTimeout(() => { navigatingInternally = false; }, 1500);
-        }
-      } catch (err) {}
-    });
-
-    // Browser safety net only when leaving/closing the tab after >=15s of timer engagement without saving a next action
-    window.addEventListener('beforeunload', (e) => {
-      if (!navigatingInternally && timerEngagedSeconds >= 15 && !nextActionSavedThisSession) {
-        e.preventDefault();
-        e.returnValue = '';
-      }
-    });
-  }
-
   function escapeHtml(str) {
     return String(str || '').replace(/[&<>"']/g, (m) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -508,13 +342,9 @@
 
   function init(opts) {
     const cfg = opts || {};
-    pageLoadedAt = Date.now();
     injectStyles();
     if (cfg.showHubBar) {
       mountHubBar({ autoStart: cfg.autoStart !== false });
-    }
-    if (cfg.leavePrompt !== false) {
-      enableLeavePrompt();
     }
     window.addEventListener('storage', (e) => {
       if (e.key === STREAK_KEY || e.key === NEXT_ACTION_KEY || e.key === getDoneTodayKey()) {
@@ -536,7 +366,6 @@
     toggleDoneToday,
     isDoneToday,
     getNextAction,
-    saveNextAction,
-    openNextActionModal
+    saveNextAction
   };
 })(window, document);

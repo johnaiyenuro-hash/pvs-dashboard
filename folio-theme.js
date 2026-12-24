@@ -32,7 +32,7 @@
     { id: 'pvs',     code: '001', label: 'PVS',     path: 'pvs/index.html' },
     { id: 'spanish', code: '010', label: 'Spanish', path: 'spanish/index.html' },
     { id: 'p2p',     code: '020', label: 'P2P',     path: 'p2p/index.html' },
-    { id: 'cash',    code: '030', label: 'Cash',    path: 'cash/index.html' },
+    { id: 'cash',    code: '030', label: 'AI Work', path: 'cash/index.html' },
     { id: 'health',  code: '040', label: 'Health',  path: 'health/index.html' }
   ];
 
