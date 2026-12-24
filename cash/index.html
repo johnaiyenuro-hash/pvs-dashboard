@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>HABAKUK OS // Surplus Cash Engine (Relay + AI Networks)</title>
-  <link rel="stylesheet" href="../folio-theme.css?v=20261204">
+  <title>HABAKUK OS // AI Expert Networks</title>
+  <link rel="stylesheet" href="../folio-theme.css?v=20261224">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -62,7 +62,6 @@
       padding: 20px 22px;
     }
 
-    .panel.accent-amber { border-left: 3px solid var(--sig-5); }
     .panel.accent-emerald { border-left: 3px solid var(--sig-4); }
     .panel.accent-violet { border-left: 3px solid var(--sig-1); }
 
@@ -94,86 +93,6 @@
       line-height: 1.5;
     }
 
-    /* Progress Bars */
-    .meter-wrap {
-      margin-top: 14px;
-      padding: 14px 16px;
-      background: var(--paper);
-      border: 1px solid var(--rule);
-    }
-
-    .meter-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
-    .meter-track {
-      height: 8px;
-      background: var(--paper-inset);
-      border: 1px solid var(--rule);
-      overflow: hidden;
-    }
-
-    .meter-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--sig-4);
-      transition: width 0.25s ease, background-color 0.25s ease;
-    }
-
-    .meter-fill.warn { background: var(--sig-5); }
-    .meter-fill.alert { background: var(--sig-2); }
-
-    /* Forms */
-    .form-row {
-      display: grid;
-      grid-template-columns: 1.1fr 0.8fr 0.7fr 0.7fr 1.4fr auto;
-      gap: 10px;
-      align-items: end;
-      margin-top: 16px;
-    }
-
-    .form-row-payout {
-      display: grid;
-      grid-template-columns: 1.2fr 1.1fr 0.8fr 0.7fr 1.2fr auto;
-      gap: 10px;
-      align-items: end;
-      margin-top: 14px;
-    }
-
-    .field label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-3);
-      margin-bottom: 5px;
-    }
-
-    .field input,
-    .field select {
-      width: 100%;
-      background: var(--paper);
-      border: 1px solid var(--rule-strong);
-      color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      padding: 8px 10px;
-      outline: none;
-    }
-
-    .field input:focus,
-    .field select:focus {
-      border-color: var(--band);
-    }
-
     .btn-primary {
       background: var(--band);
       color: var(--band-ink);
@@ -185,6 +104,9 @@
       letter-spacing: 0.05em;
       padding: 9px 14px;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
       white-space: nowrap;
       transition: opacity 0.15s ease;
     }
@@ -214,57 +136,6 @@
       border-color: var(--band);
       color: var(--band);
       background: var(--paper-hover);
-    }
-
-    .btn-del {
-      background: transparent;
-      border: 1px solid var(--rule);
-      color: var(--ink-3);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 2px 7px;
-      cursor: pointer;
-    }
-
-    .btn-del:hover {
-      border-color: var(--sig-2);
-      color: var(--sig-2);
-    }
-
-    /* Tables */
-    .ledger-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 16px;
-      font-size: 12.5px;
-    }
-
-    .ledger-table th {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-3);
-      text-align: left;
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--rule-strong);
-      background: var(--paper-inset);
-    }
-
-    .ledger-table td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--rule);
-      font-family: var(--font-mono);
-      color: var(--ink);
-    }
-
-    .ledger-table tr:last-child td { border-bottom: none; }
-
-    .empty-row {
-      text-align: center;
-      color: var(--ink-3);
-      padding: 18px 10px !important;
-      font-style: italic;
     }
 
     /* Platform Cards */
@@ -448,252 +319,73 @@
 
     @media (max-width: 960px) {
       .grid-2, .platform-grid { grid-template-columns: 1fr; }
-      .form-row, .form-row-payout { grid-template-columns: 1fr 1fr; }
       .platform-controls { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <script src="../folio-theme.js?v=20261224"></script>
+  <script src="../folio-theme.js?v=20261224c"></script>
 
   <main class="folio-main">
-    <!-- SECTION 00 // SURPLUS CASH ENGINE OVERVIEW -->
+    <!-- SECTION 00 // OVERVIEW -->
     <section class="spread" id="overview">
       <div class="spread-meta">
         <div class="spread-meta-left">
           <span class="spread-num">030</span>
-          <span>SURPLUS CASH ENGINE // SPAIN MOVE GAP CLOSER</span>
+          <span>AI EXPERT NETWORKS</span>
         </div>
-        <span>TARGET GAP: £3,500 &bull; RELAY FLOOR + MULTI-PLATFORM AI</span>
       </div>
 
       <div class="hero-row">
         <div>
-          <h1 class="display-h1">Surplus Cash Engine</h1>
+          <h1 class="display-h1">AI Expert Networks</h1>
           <p class="editorial-lead">
-            Dual-channel cash accelerator for the <strong>Autumn 2027 Barcelona move</strong>: guaranteed immediate cash via <strong>Relay Courier</strong> (H&amp;R insurance deducted at source) paired with <strong>5 UK-accepting AI Expert Networks</strong> (DataAnnotation, Micro1, AfterQuery, Alignerr/Outlier, Begun).
+            UK-accepting STEM &amp; AEC contract platforms, CV upgrade, and screening prep.
           </p>
         </div>
 
-        <nav class="jump-bar" aria-label="Surplus cash sections">
-          <a href="#relay" class="jump-link">Relay Logger</a>
-          <a href="#ai_networks" class="jump-link">AI Networks (5)</a>
-          <a href="#zara_playbook" class="jump-link">Zara &amp; CV Prep</a>
-          <a href="./john_aiyenuro_resume_ai.html" target="_blank" class="jump-link">Upgraded AI CV</a>
-          <a href="../spanish/index.html#dnv_next_steps_2027" class="jump-link">Spanish DNV &rarr;</a>
+        <nav class="jump-bar" aria-label="Page sections">
+          <a href="#ai_networks" class="jump-link">Platforms (5)</a>
+          <a href="#zara_playbook" class="jump-link">Prep &amp; CV</a>
+          <a href="./john_aiyenuro_resume_ai.html" target="_blank" class="jump-link">AI Resume</a>
           <a href="../index.html" class="jump-link accent">&larr; Launchpad</a>
         </nav>
       </div>
-
-      <div class="kpi-strip">
-        <div class="kpi-cell">
-          <div class="kpi-eyebrow">Spain Gap Closed</div>
-          <div class="kpi-val">
-            <span id="kpi-gap-total">£0</span>
-            <span class="kpi-delta" id="kpi-gap-pct">0%</span>
-          </div>
-          <div class="kpi-foot">Target: <strong>£3,500</strong> net surplus for Option A</div>
-        </div>
-        <div class="kpi-cell">
-          <div class="kpi-eyebrow">Relay Trading Allowance</div>
-          <div class="kpi-val">
-            <span id="kpi-relay-gross">£0</span>
-            <span class="kpi-delta" id="kpi-relay-left">£1k left</span>
-          </div>
-          <div class="kpi-foot">First £1,000/yr gross = 0% tax / no Self-Assessment</div>
-        </div>
-        <div class="kpi-cell">
-          <div class="kpi-eyebrow">AI Networks Active</div>
-          <div class="kpi-val">
-            <span id="kpi-ai-active">0 / 5</span>
-            <span class="kpi-delta" id="kpi-ai-earned">£0</span>
-          </div>
-          <div class="kpi-foot">DataAnnotation · Micro1 · AfterQuery · Alignerr · Begun</div>
-        </div>
-        <div class="kpi-cell">
-          <div class="kpi-eyebrow">Relay Real Net Rate</div>
-          <div class="kpi-val">
-            <span id="kpi-relay-rate">&mdash;</span>
-            <span class="kpi-delta" id="kpi-relay-shifts">0 shifts</span>
-          </div>
-          <div class="kpi-foot">After fuel &amp; tax reserve (H&amp;R auto-deducted)</div>
-        </div>
-      </div>
     </section>
 
-    <!-- SECTION 01 // RELAY COURIER — GUARANTEED CASH FLOOR -->
-    <section class="spread" id="relay">
-      <div class="spread-meta">
-        <div class="spread-meta-left">
-          <span class="spread-num">031</span>
-          <span>CHANNEL 1: RELAY COURIER // GUARANTEED CASH FLOOR</span>
-        </div>
-        <span>2.5H SHIFTS (£40–£50 AFTER H&amp;R) &bull; £1,000 TAX-FREE SWEET SPOT</span>
-      </div>
-
-      <div class="panel accent-amber">
-        <div class="panel-eyebrow">
-          <span>Relay Shift Logger &amp; UK Trading Allowance Guardrail</span>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn-ghost" onclick="quickLogRelay(45, 2.5, 6)">+ Quick £45 / 2.5h (£6 fuel)</button>
-            <button type="button" class="btn-ghost" onclick="exportRelayCsv()">Export CSV</button>
-          </div>
-        </div>
-        <div class="panel-title">Log Every Relay Run &amp; Track the £1,000 Tax-Free Threshold</div>
-        <p class="panel-desc">
-          Relay automatically deducts Hire &amp; Reward insurance from your payout. Under the UK <strong>£1,000 Trading Allowance</strong> (6 Apr – 5 Apr tax year), your first £1,000 gross (~22 shifts) is <strong>100% tax-free with no Self-Assessment return required</strong>. Above £1,000 gross, this tracker automatically sets aside 26% (20% income tax + 6% Class 4 NI) on net profit so HMRC never surprises you.
-        </p>
-
-        <!-- Trading Allowance Meter -->
-        <div class="meter-wrap">
-          <div class="meter-head">
-            <span>UK £1,000 Tax-Free Trading Allowance Used: <strong id="allowanceLabel">£0.00 / £1,000.00</strong></span>
-            <span id="allowanceStatus" style="color:var(--sig-4);font-weight:700;">TAX-FREE ZONE (0% TAX)</span>
-          </div>
-          <div class="meter-track">
-            <div class="meter-fill" id="allowanceBar"></div>
-          </div>
-        </div>
-
-        <!-- Shift Entry Form -->
-        <form id="relayForm" class="form-row" onsubmit="handleAddRelayShift(event)">
-          <div class="field">
-            <label for="relayDate">Date</label>
-            <input type="date" id="relayDate" required>
-          </div>
-          <div class="field">
-            <label for="relayPay">Payout (£)</label>
-            <input type="number" id="relayPay" step="0.01" min="0" value="45" required>
-          </div>
-          <div class="field">
-            <label for="relayHours">Hours</label>
-            <input type="number" id="relayHours" step="0.25" min="0.25" value="2.5" required>
-          </div>
-          <div class="field">
-            <label for="relayFuel">Fuel (£)</label>
-            <input type="number" id="relayFuel" step="0.50" min="0" value="6" required>
-          </div>
-          <div class="field">
-            <label for="relayNote">Notes</label>
-            <input type="text" id="relayNote" placeholder="e.g. Reading evening route">
-          </div>
-          <button type="submit" class="btn-primary">+ Log Shift</button>
-        </form>
-
-        <!-- Shift History Ledger -->
-        <div style="overflow-x:auto;">
-          <table class="ledger-table">
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Hours</th>
-                <th>Relay Payout</th>
-                <th>Fuel</th>
-                <th>Est. Tax Reserve</th>
-                <th>Net Cash Kept</th>
-                <th>Net £/hr</th>
-                <th>Note</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody id="relayTableBody">
-              <tr><td colspan="9" class="empty-row">No Relay shifts logged yet. Click "+ Quick £45 / 2.5h" or enter your first shift above.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 02 // AI EXPERT NETWORKS — MULTI-PLATFORM PIPELINE -->
+    <!-- SECTION 01 // AI EXPERT NETWORKS -->
     <section class="spread" id="ai_networks">
       <div class="spread-meta">
         <div class="spread-meta-left">
-          <span class="spread-num">032</span>
-          <span>CHANNEL 2: AI EXPERT NETWORKS // MULTI-PLATFORM PIPELINE</span>
+          <span class="spread-num">031</span>
+          <span>PLATFORMS</span>
         </div>
-        <span>DIVERSIFIED BEYOND MERCOR &bull; UK-ACCEPTING STEM / AEC TRACKS</span>
+        <span>UK-ACCEPTING STEM / AEC TRACKS</span>
       </div>
 
       <div class="platform-grid" id="platformGrid"></div>
-
-      <!-- AI Payout Logger -->
-      <div class="panel accent-emerald" style="margin-top:18px;">
-        <div class="panel-eyebrow">
-          <span>AI Platform Payout Ledger (Counts Directly Toward £3,500 Spain Gap)</span>
-          <span id="aiPayoutSubtotal" style="color:var(--sig-4);font-weight:700;">TOTAL AI NET: £0.00</span>
-        </div>
-        <div class="panel-title">Log Completed AI Contract Payouts</div>
-        <form id="aiPayoutForm" class="form-row-payout" onsubmit="handleAddAiPayout(event)">
-          <div class="field">
-            <label for="aiPlatform">Platform</label>
-            <select id="aiPlatform">
-              <option value="DataAnnotation.tech">DataAnnotation.tech</option>
-              <option value="Micro1">Micro1</option>
-              <option value="AfterQuery">AfterQuery</option>
-              <option value="Alignerr / Outlier">Alignerr / Outlier</option>
-              <option value="Begun / Mercor">Begun / Mercor</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="aiDate">Date</label>
-            <input type="date" id="aiDate" required>
-          </div>
-          <div class="field">
-            <label for="aiNetGbp">Net GBP (£)</label>
-            <input type="number" id="aiNetGbp" step="0.01" min="0" placeholder="e.g. 320" required>
-          </div>
-          <div class="field">
-            <label for="aiHours">Hours</label>
-            <input type="number" id="aiHours" step="0.5" min="0.5" placeholder="e.g. 6" required>
-          </div>
-          <div class="field">
-            <label for="aiNote">Project / Track</label>
-            <input type="text" id="aiNote" placeholder="e.g. STEM rubric eval">
-          </div>
-          <button type="submit" class="btn-primary">+ Log Payout</button>
-        </form>
-
-        <div style="overflow-x:auto;">
-          <table class="ledger-table">
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Platform</th>
-                <th>Hours</th>
-                <th>Net Cash (£)</th>
-                <th>Net £/hr</th>
-                <th>Project / Track</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody id="aiPayoutTableBody">
-              <tr><td colspan="7" class="empty-row">No AI contract payouts logged yet.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
     </section>
 
-    <!-- SECTION 03 // MICRO1 ("ZARA") & AI SCREENING PLAYBOOK -->
+    <!-- SECTION 02 // MICRO1 ("ZARA") & CV PLAYBOOK -->
     <section class="spread" id="zara_playbook">
       <div class="spread-meta">
         <div class="spread-meta-left">
-          <span class="spread-num">033</span>
-          <span>PRE-FLIGHT PLAYBOOK // MICRO1 ZARA &amp; CV UPGRADE</span>
+          <span class="spread-num">032</span>
+          <span>SCREENING &amp; CV PREP</span>
         </div>
-        <span>ARB + BIM AUTOMATION CV READY &bull; BEAT AI SCREENING</span>
+        <span>MICRO1 ZARA &bull; PROFILE SNIPPETS</span>
       </div>
 
       <div class="grid-2">
         <!-- Left: Action Checklist -->
         <div class="panel accent-violet">
           <div class="panel-eyebrow">
-            <span>Pre-Application Execution Checklist</span>
+            <span>Application Checklist</span>
             <span id="playbookProgress" style="color:var(--sig-1);font-weight:700;">0 / 7 DONE</span>
           </div>
-          <div class="panel-title">Step-by-Step AI Network Conversion Checklist</div>
+          <div class="panel-title">AI Network Conversion Steps</div>
           <p class="panel-desc" style="margin-bottom:10px;">
-            Your upgraded ARB + BIM Automation CV is ready below (print to PDF). Work through these steps in order.
+            Your upgraded ARB + BIM Automation CV is ready below (print to PDF).
           </p>
 
           <div id="playbookList">
@@ -756,19 +448,19 @@
 
           <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
             <a href="./john_aiyenuro_resume_ai.html" target="_blank" class="btn-primary">Open Upgraded AI Resume (Print PDF) &rarr;</a>
-            <a href="../pvs/index.html" class="btn-ghost">View CS 01–08 Proof &rarr;</a>
+            <a href="../pvs/index.html#sec-08" class="btn-ghost">View CS 05–09 Proof &rarr;</a>
           </div>
         </div>
 
         <!-- Right: Copy-Ready Snippets -->
         <div class="panel accent-emerald">
           <div class="panel-eyebrow">
-            <span>Copy-Ready Profile Bio &amp; Zara Verbal Anchors</span>
+            <span>Copy-Ready Bio &amp; Zara Anchors</span>
             <span>1-CLICK COPY</span>
           </div>
-          <div class="panel-title">High-Signal Positioning for Expert AI Networks</div>
+          <div class="panel-title">Profile Positioning</div>
           <p class="panel-desc">
-            Paste these directly into DataAnnotation, Micro1, AfterQuery, and Alignerr profiles to trigger high-tier AEC + Automation matching.
+            Paste directly into DataAnnotation, Micro1, AfterQuery, and Alignerr profiles.
           </p>
 
           <div class="snippet-box">
@@ -791,33 +483,19 @@ Defensible Deep-Dive Anchors:
 • BIM / IFC4 / Clash QA: Revit model health audits, IFC4/COBie schema mapping, ±2mm heritage laser-scan point-cloud tolerances.
 • Automation &amp; Data Pipelines: Excel Power Query unpivoting/relational validation, Python/pyRevit audit scripts, Chrome extension DOM automation for CDE syncing.</div>
           </div>
-
-          <div class="snippet-box" style="border-left:3px solid var(--sig-5);">
-            <div class="snippet-head">
-              <span class="snippet-label">Decision Rule: Relay vs. AI vs. Glider</span>
-            </div>
-            <div class="snippet-text">1. Run Relay shifts cleanly up to <strong>£1,000 gross</strong> (~22 shifts = ~£750–£850 net, 0% tax, H&amp;R deducted at source).
-2. Use evening energy after that on <strong>AI Expert Networks (£40–£65/hr net)</strong> and <strong>Glider £40k+ push</strong> — every +£1,000/yr at Glider removes FX stress on your Autumn 2027 Barcelona DNV permanently.</div>
-          </div>
         </div>
       </div>
     </section>
 
     <footer class="folio-footer">
-      <span>HABAKUK OS v29 // SURPLUS CASH ENGINE &bull; ZERO-GIT LOCALSTORAGE STATE</span>
-      <span>PRESS [T] TO SWITCH THEME ACROSS ALL PAGES</span>
+      <span>HABAKUK OS // AI EXPERT NETWORKS</span>
+      <span>PRESS [T] TO SWITCH THEME</span>
     </footer>
   </main>
 
   <div class="toast" id="toast">Copied!</div>
 
   <script>
-    const SPAIN_GAP_TARGET = 3500;
-    const TRADING_ALLOWANCE = 1000;
-    const POST_ALLOWANCE_TAX_RATE = 0.26;
-
-    const KEY_RELAY = 'surplus_relay_shifts_v1';
-    const KEY_AI_PAYOUTS = 'surplus_ai_payouts_v1';
     const KEY_PLATFORMS = 'surplus_ai_platforms_v1';
     const KEY_PLAYBOOK = 'surplus_playbook_v1';
 
@@ -869,8 +547,6 @@ Defensible Deep-Dive Anchors:
       }
     ];
 
-    function todayISO() { return new Date().toISOString().slice(0, 10); }
-
     function readJSON(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
@@ -891,121 +567,6 @@ Defensible Deep-Dive Anchors:
       window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
-    function fmtGBP(n) {
-      return '£' + Number(n || 0).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-
-    function fmtGBPShort(n) {
-      return '£' + Math.round(Number(n || 0)).toLocaleString('en-GB');
-    }
-
-    function getRelayShifts() { return readJSON(KEY_RELAY, []); }
-    function saveRelayShifts(arr) { writeJSON(KEY_RELAY, arr); }
-
-    function computeRelayMetrics(shifts) {
-      const sorted = [...shifts].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-      let cumGross = 0;
-      let totalNet = 0;
-      let totalHours = 0;
-      const enriched = sorted.map((s) => {
-        const pay = Number(s.pay) || 0;
-        const fuel = Number(s.fuel) || 0;
-        const hrs = Number(s.hours) || 2.5;
-        const profitBeforeTax = Math.max(0, pay - fuel);
-        const prevGross = cumGross;
-        cumGross += pay;
-        let taxableFraction = 0;
-        if (cumGross > TRADING_ALLOWANCE) {
-          const taxableGross = cumGross - Math.max(prevGross, TRADING_ALLOWANCE);
-          taxableFraction = pay > 0 ? Math.min(1, taxableGross / pay) : 0;
-        }
-        const estTax = profitBeforeTax * taxableFraction * POST_ALLOWANCE_TAX_RATE;
-        const netKept = profitBeforeTax - estTax;
-        totalNet += netKept;
-        totalHours += hrs;
-        return { ...s, estTax, netKept, netPerHr: hrs > 0 ? netKept / hrs : 0 };
-      });
-      return { enriched: enriched.reverse(), totalGross: cumGross, totalNet, totalHours };
-    }
-
-    function handleAddRelayShift(e) {
-      e.preventDefault();
-      const shifts = getRelayShifts();
-      shifts.push({
-        id: 'r_' + Date.now(),
-        date: document.getElementById('relayDate').value || todayISO(),
-        pay: parseFloat(document.getElementById('relayPay').value) || 0,
-        hours: parseFloat(document.getElementById('relayHours').value) || 2.5,
-        fuel: parseFloat(document.getElementById('relayFuel').value) || 0,
-        note: (document.getElementById('relayNote').value || '').trim()
-      });
-      saveRelayShifts(shifts);
-      document.getElementById('relayNote').value = '';
-      renderAll();
-      showToast('Relay shift logged');
-    }
-
-    function quickLogRelay(pay, hours, fuel) {
-      const shifts = getRelayShifts();
-      shifts.push({ id: 'r_' + Date.now(), date: todayISO(), pay, hours, fuel, note: 'Quick logged run' });
-      saveRelayShifts(shifts);
-      renderAll();
-      showToast(`Logged £${pay} Relay shift`);
-    }
-
-    function deleteRelayShift(id) {
-      saveRelayShifts(getRelayShifts().filter((s) => s.id !== id));
-      renderAll();
-      showToast('Shift removed');
-    }
-
-    function exportRelayCsv() {
-      const { enriched } = computeRelayMetrics(getRelayShifts());
-      if (!enriched.length) { showToast('No shifts to export yet'); return; }
-      const header = 'Date,Hours,RelayPayoutGBP,FuelGBP,EstTaxReserveGBP,NetKeptGBP,NetPerHrGBP,Note';
-      const rows = enriched.map((s) => [
-        s.date, s.hours, Number(s.pay).toFixed(2), Number(s.fuel).toFixed(2),
-        s.estTax.toFixed(2), s.netKept.toFixed(2), s.netPerHr.toFixed(2),
-        '"' + String(s.note || '').replace(/"/g, '""') + '"'
-      ].join(','));
-      const blob = new Blob([[header, ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `relay-shifts-${todayISO()}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Relay CSV exported');
-    }
-
-    function getAiPayouts() { return readJSON(KEY_AI_PAYOUTS, []); }
-    function saveAiPayouts(arr) { writeJSON(KEY_AI_PAYOUTS, arr); }
-
-    function handleAddAiPayout(e) {
-      e.preventDefault();
-      const arr = getAiPayouts();
-      arr.push({
-        id: 'ai_' + Date.now(),
-        platform: document.getElementById('aiPlatform').value,
-        date: document.getElementById('aiDate').value || todayISO(),
-        netGbp: parseFloat(document.getElementById('aiNetGbp').value) || 0,
-        hours: parseFloat(document.getElementById('aiHours').value) || 1,
-        note: (document.getElementById('aiNote').value || '').trim()
-      });
-      saveAiPayouts(arr);
-      document.getElementById('aiNetGbp').value = '';
-      document.getElementById('aiHours').value = '';
-      document.getElementById('aiNote').value = '';
-      renderAll();
-      showToast('AI payout logged');
-    }
-
-    function deleteAiPayout(id) {
-      saveAiPayouts(getAiPayouts().filter((p) => p.id !== id));
-      renderAll();
-      showToast('Payout removed');
-    }
-
     function getPlatformState() { return readJSON(KEY_PLATFORMS, {}); }
     function savePlatformState(map) { writeJSON(KEY_PLATFORMS, map); }
 
@@ -1014,7 +575,6 @@ Defensible Deep-Dive Anchors:
       if (!map[id]) map[id] = { status: 'Not Started', note: '' };
       map[id][field] = value;
       savePlatformState(map);
-      updateKpisOnly();
     }
 
     function renderPlatforms() {
@@ -1088,122 +648,10 @@ Defensible Deep-Dive Anchors:
       }
     }
 
-    function renderRelayTable(metrics) {
-      const tbody = document.getElementById('relayTableBody');
-      if (!metrics.enriched.length) {
-        tbody.innerHTML = '<tr><td colspan="9" class="empty-row">No Relay shifts logged yet. Click "+ Quick £45 / 2.5h" or enter your first shift above.</td></tr>';
-      } else {
-        tbody.innerHTML = metrics.enriched.map((s) => `
-          <tr>
-            <td>${s.date}</td>
-            <td>${Number(s.hours).toFixed(2)}h</td>
-            <td>${fmtGBP(s.pay)}</td>
-            <td>${fmtGBP(s.fuel)}</td>
-            <td style="color:${s.estTax > 0 ? 'var(--sig-2)' : 'var(--ink-3)'};">${fmtGBP(s.estTax)}</td>
-            <td style="color:var(--sig-4);font-weight:700;">${fmtGBP(s.netKept)}</td>
-            <td>${fmtGBP(s.netPerHr)}/h</td>
-            <td style="color:var(--ink-2);">${s.note || '&mdash;'}</td>
-            <td><button type="button" class="btn-del" onclick="deleteRelayShift('${s.id}')">&times;</button></td>
-          </tr>
-        `).join('');
-      }
-
-      const pct = Math.min(100, (metrics.totalGross / TRADING_ALLOWANCE) * 100);
-      const bar = document.getElementById('allowanceBar');
-      const lbl = document.getElementById('allowanceLabel');
-      const status = document.getElementById('allowanceStatus');
-      if (lbl) lbl.textContent = `${fmtGBP(metrics.totalGross)} / £1,000.00`;
-      if (bar) {
-        bar.style.width = pct.toFixed(1) + '%';
-        bar.className = 'meter-fill' + (metrics.totalGross > TRADING_ALLOWANCE ? ' alert' : (metrics.totalGross >= 800 ? ' warn' : ''));
-      }
-      if (status) {
-        if (metrics.totalGross > TRADING_ALLOWANCE) {
-          status.textContent = 'OVER £1,000 — 26% TAX RESERVE ACTIVE (SELF-ASSESSMENT REQ)';
-          status.style.color = 'var(--sig-2)';
-        } else if (metrics.totalGross >= 800) {
-          status.textContent = `NEAR CAP — ${fmtGBP(TRADING_ALLOWANCE - metrics.totalGross)} TAX-FREE LEFT`;
-          status.style.color = 'var(--sig-5)';
-        } else {
-          status.textContent = `TAX-FREE ZONE (${fmtGBP(TRADING_ALLOWANCE - metrics.totalGross)} LEFT)`;
-          status.style.color = 'var(--sig-4)';
-        }
-      }
-    }
-
-    function renderAiPayoutTable(payouts) {
-      const tbody = document.getElementById('aiPayoutTableBody');
-      const totalAi = payouts.reduce((acc, p) => acc + (Number(p.netGbp) || 0), 0);
-      const sub = document.getElementById('aiPayoutSubtotal');
-      if (sub) sub.textContent = `TOTAL AI NET: ${fmtGBP(totalAi)}`;
-
-      if (!payouts.length) {
-        tbody.innerHTML = '<tr><td colspan="7" class="empty-row">No AI contract payouts logged yet.</td></tr>';
-        return totalAi;
-      }
-
-      const sorted = [...payouts].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-      tbody.innerHTML = sorted.map((p) => {
-        const rate = p.hours > 0 ? (p.netGbp / p.hours) : 0;
-        return `
-          <tr>
-            <td>${p.date}</td>
-            <td><strong>${p.platform}</strong></td>
-            <td>${Number(p.hours).toFixed(1)}h</td>
-            <td style="color:var(--sig-4);font-weight:700;">${fmtGBP(p.netGbp)}</td>
-            <td>${fmtGBP(rate)}/h</td>
-            <td style="color:var(--ink-2);">${p.note || '&mdash;'}</td>
-            <td><button type="button" class="btn-del" onclick="deleteAiPayout('${p.id}')">&times;</button></td>
-          </tr>
-        `;
-      }).join('');
-      return totalAi;
-    }
-
-    function updateKpisOnly() {
-      const relayMetrics = computeRelayMetrics(getRelayShifts());
-      const payouts = getAiPayouts();
-      const totalAi = payouts.reduce((acc, p) => acc + (Number(p.netGbp) || 0), 0);
-      const totalGapClosed = relayMetrics.totalNet + totalAi;
-      const gapPct = Math.min(100, Math.round((totalGapClosed / SPAIN_GAP_TARGET) * 100));
-
-      const pState = getPlatformState();
-      const activeCount = DEFAULT_PLATFORMS.filter((p) => {
-        const s = (pState[p.id] && pState[p.id].status) || 'Not Started';
-        return s !== 'Not Started' && s !== 'Paused';
-      }).length;
-
-      document.getElementById('kpi-gap-total').textContent = fmtGBPShort(totalGapClosed);
-      document.getElementById('kpi-gap-pct').textContent = gapPct + '%';
-
-      document.getElementById('kpi-relay-gross').textContent = fmtGBPShort(relayMetrics.totalGross);
-      const left = Math.max(0, TRADING_ALLOWANCE - relayMetrics.totalGross);
-      const leftEl = document.getElementById('kpi-relay-left');
-      leftEl.textContent = relayMetrics.totalGross > TRADING_ALLOWANCE ? 'Over Cap' : `${fmtGBPShort(left)} left`;
-      leftEl.className = 'kpi-delta' + (relayMetrics.totalGross > TRADING_ALLOWANCE ? ' warn' : '');
-
-      document.getElementById('kpi-ai-active').textContent = `${activeCount} / ${DEFAULT_PLATFORMS.length}`;
-      document.getElementById('kpi-ai-earned').textContent = fmtGBPShort(totalAi);
-
-      const avgRate = relayMetrics.totalHours > 0 ? (relayMetrics.totalNet / relayMetrics.totalHours) : 0;
-      document.getElementById('kpi-relay-rate').textContent = relayMetrics.totalHours > 0 ? `${fmtGBP(avgRate)}/h` : '—';
-      document.getElementById('kpi-relay-shifts').textContent = `${relayMetrics.enriched.length} shift${relayMetrics.enriched.length === 1 ? '' : 's'}`;
-    }
-
-    function renderAll() {
-      const relayMetrics = computeRelayMetrics(getRelayShifts());
-      renderRelayTable(relayMetrics);
-      renderAiPayoutTable(getAiPayouts());
-      updateKpisOnly();
-    }
-
     window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('relayDate').value = todayISO();
-      document.getElementById('aiDate').value = todayISO();
       renderPlatforms();
       loadPlaybook();
-      renderAll();
-      if (window.FolioOS) window.FolioOS.init({ appId: 'cash', pageCode: '030', label: 'Cash Engine', rootPrefix: '../' });
+      if (window.FolioOS) window.FolioOS.init({ appId: 'cash', pageCode: '030', label: 'AI Networks', rootPrefix: '../' });
     });
   </script>
 </body>
